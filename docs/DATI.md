@@ -118,7 +118,7 @@ link alla notizia e la data dell'aggiornamento):
 |---|---|
 | `club`, `giocatore` | Come nelle rose; un nome che non si trova nelle rose blocca il calcolo, per non perdere un'assenza per un refuso |
 | `problema`, `rientro` | In breve, con parole nostre, e il rientro come lo dà la notizia |
-| `rientro_stimato` | La nostra lettura in data: "dicembre" = 15/12, "nel 2027" = 15/2, crociato "nel 2027" = 31/3; vuota se la notizia non dà tempi |
+| `rientro_stimato` | La nostra lettura in data: "dicembre" = 15/12, "seconda metà di dicembre" = 22/12, "fine dicembre o inizio gennaio" = 5/1, "gennaio" = 20/1, "febbraio" = 15/2, "primavera" = 31/3, "stagione compromessa" = 31/5; vuota se la notizia non dà tempi |
 | `fonte`, `aggiornato` | Link alla notizia e data |
 
 **Modificarlo dall'app.** Nella pagina Mercato, scheda *Rosa e infortuni*, si possono aggiungere,

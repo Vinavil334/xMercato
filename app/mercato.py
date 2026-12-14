@@ -153,7 +153,9 @@ def candidates_table(candidates: pd.DataFrame) -> None:
 
 
 def squad_table(squad: pd.DataFrame, absences: pd.DataFrame) -> None:
-    back = absences.set_index("giocatore")["rientro"] if len(absences) else pd.Series(dtype=str)
+    # A player can appear twice after an edit in the app: the last row is the newest.
+    latest = absences.drop_duplicates("giocatore", keep="last")
+    back = latest.set_index("giocatore")["rientro"] if len(latest) else pd.Series(dtype=str)
     table = pd.DataFrame(
         {
             "Giocatore": squad["giocatore"],
