@@ -56,3 +56,49 @@ def test_similar_same_slot_nearest_first():
     assert out["tm_id"].tolist()[-1] == 3
     assert set(out["tm_id"].tolist()[:2]) == {2, 4}
     assert careers.similar(players, 99).empty
+
+
+def test_percentiles_within_role():
+    players = pd.DataFrame(
+        {
+            "tm_id": [1, 2, 3, 4],
+            "slot": ["ATT", "ATT", "ATT", "DC"],
+            "eta": [20, 25, 30, 22],
+            "valore": [10, 20, 30, 100],
+            "quota_minuti": [0.2, 0.5, 0.8, 0.9],
+            "quota_titolare": [0.1, 0.5, 0.9, 0.9],
+            "gol90": [0.1, 0.3, 0.5, 0.0],
+            "assist90": [0.1, 0.2, np.nan, 0.0],
+            "ga90_previsti": [0.2, 0.4, 0.6, 0.05],
+        }
+    )
+    out = careers.percentiles(players, [3, 4], "ATT").set_index(["tm_id", "asse"])
+    assert out.loc[(3, "Valore"), "percentile"] == 100 * (2 + 0.5) / 3
+    assert out.loc[(4, "Valore"), "percentile"] == 100  # compared with the forwards
+    assert np.isnan(out.loc[(3, "Assist/90"), "percentile"])
+    young = careers.percentiles(players, [1], "POR")
+    assert young.empty or young["percentile"].isna().all()
+    dc = careers.percentiles(players, [4], "DC").set_index("asse")
+    assert dc.loc["Giovane", "valore_asse"] == 22
+
+
+def test_app_players_joins_squads_candidates_and_seasons(tmp_path):
+    record = careers.careers(_seasons(), CLUBS, None, pd.Series([1, 2]), since=2019)
+    record.to_csv(tmp_path / "carriere_gennaio_2027.csv", index=False)
+    pd.DataFrame(
+        {"club": ["Atalanta"], "giocatore": ["Uno"], "slot": ["ATT"], "eta": [25.0],
+         "valore": [12.0], "scadenza": ["2028-06-30"], "tm_id": [1.0]}
+    ).to_csv(tmp_path / "rosa_gennaio_2027.csv", index=False)  # fmt: skip
+    pd.DataFrame(
+        {"giocatore": ["Uno", "Due"], "tm_id": [1, 2], "club_attuale": ["Atalanta", "Altro"],
+         "campionato_2025_26": ["Serie A", "GR1"], "slot": ["ATT", "ATT"], "eta": [25.0, 22.0],
+         "valore_mln": [12.0, 1.0], "scadenza": ["2028-06-30", ""]}
+    ).to_csv(tmp_path / "candidati_gennaio_2027.csv", index=False)  # fmt: skip
+    assert careers.latest_tag(tmp_path) == "gennaio_2027"
+    players, seasons = careers.app_players(tmp_path, "gennaio_2027")
+    assert players["tm_id"].tolist() == [1, 2]
+    one = players.set_index("tm_id").loc[1]
+    assert one["club"] == "Atalanta"
+    assert one["gol90"] == 90 * 7 / 2350
+    assert {"quota_titolare", "assist90", "ga90_previsti"} <= set(players.columns)
+    assert len(seasons) == len(record)

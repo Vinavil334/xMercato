@@ -149,3 +149,17 @@ def test_giocatore_page_opens_a_player():
     at.run()
     assert not at.exception
     assert squad["giocatore"].iloc[0] in " ".join(h.proto.body for h in at.get("html"))
+
+
+def test_confronto_page_draws_a_radar():
+    page = str(Path(APP).with_name("confronto.py"))
+    at = AppTest.from_file(page, default_timeout=60).run()
+    assert not at.exception
+    if not list(MARKET.glob("carriere_*.csv")):
+        assert at.error
+        return
+    squad = pd.read_csv(sorted(MARKET.glob("rosa_*.csv"))[-1]).dropna(subset=["tm_id"])
+    forward = int(squad.loc[squad["slot"] == "ATT", "tm_id"].iloc[0])
+    at.multiselect[0].select(forward).run()
+    assert not at.exception
+    assert len(at.dataframe) == 1
