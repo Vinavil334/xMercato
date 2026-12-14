@@ -32,10 +32,18 @@ class Settings:
     age_slope: float = 0.0  # change of the rate per year away from the peak (log scale)
 
 
+# Chosen on 2016-2018 and tested on later seasons (docs/STUDIO.md).
+CHOSEN = {
+    "npxg": Settings(k=1350, age_slope=0.01),
+    "xa": Settings(k=2700, age_slope=0.01),
+    "ga": Settings(k=3600, age_slope=0.01),
+}
+
+
 def per90(table: pd.DataFrame) -> pd.DataFrame:
     """Add ``ga`` (goals + assists) and the per-90 rate of every metric."""
     out = table.assign(ga=table["gol"] + table["assist"])
-    for metric in METRICS:
+    for metric in [m for m in METRICS if m in out]:
         out[f"{metric}_90"] = 90 * out[metric] / out["minuti"].where(out["minuti"] > 0)
     return out
 
@@ -137,3 +145,40 @@ def tune(
     grid = pd.DataFrame(grid).sort_values("mae", ignore_index=True)
     best = grid.iloc[0]
     return Settings(k=float(best["k"]), age_slope=float(best["age_slope"])), grid
+
+
+def serie_a_table(player_seasons: pd.DataFrame, players: pd.DataFrame) -> pd.DataFrame:
+    """Serie A rows of the Transfermarkt player-season table, in the shape ``project`` wants.
+
+    Only goals and assists: the Understat xG stop in 2023/24, too early for current players.
+    """
+    from xmercato.recommend.slots import slot_of
+
+    it = player_seasons[player_seasons["competition_id"] == "IT1"]
+    table = (
+        it.groupby(["player_id", "season"])
+        .agg(minuti=("minuti", "sum"), gol=("gol", "sum"), assist=("assist", "sum"),
+             posizione=("posizione", "last"))
+        .reset_index()
+        .rename(columns={"player_id": "tm_id"})
+    )  # fmt: skip
+    info = players.set_index("player_id")
+    table["slot"] = slot_of(table["posizione"]).fillna(
+        slot_of(table["tm_id"].map(info["sub_position"]))
+    )
+    born = pd.to_datetime(table["tm_id"].map(info["date_of_birth"]), errors="coerce")
+    start = pd.to_datetime(table["season"].astype(str) + "-09-01")
+    table["eta"] = ((start - born).dt.days / 365.25).round(1)
+    return per90(table)
+
+
+def current(player_seasons: pd.DataFrame, players: pd.DataFrame, season: int) -> pd.DataFrame:
+    """Goals + assists per 90 expected in ``season`` for everyone with recent Serie A minutes."""
+    table = serie_a_table(player_seasons, players)
+    out = project(table, season, "ga", CHOSEN["ga"])
+    past = table[(table["season"] < season) & (table["season"] >= season - len(WEIGHTS))]
+    minutes = past.groupby("tm_id")["minuti"].sum()
+    out["minuti_base"] = out["tm_id"].map(minutes).astype(int)
+    return out.rename(columns={"proiezione": "ga90", "ultima": "ga90_ultima"})[
+        ["tm_id", "ga90", "ga90_ultima", "media_ruolo", "minuti_base"]
+    ].round(3)

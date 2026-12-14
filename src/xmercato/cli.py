@@ -342,6 +342,9 @@ def _mercato_suggerisci(args: argparse.Namespace) -> None:
     )
     candidates.to_csv(out / f"candidati_{tag}.csv", index=False)
     parts.save(out, tag)
+    proj = projections.current(data.player_seasons, data.players, int(args.stagione[:4]))
+    proj.to_csv(out / f"proiezioni_{tag}.csv", index=False)
+    info["proiezioni"] = True
     (out / f"info_{tag}.json").write_text(json.dumps(info, indent=2) + "\n")
     top = needs[needs["rango"] <= 2][["club", "slot", "punteggio", "motivo"]]
     with pd.option_context("display.width", 200, "display.max_colwidth", 120):

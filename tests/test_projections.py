@@ -40,3 +40,20 @@ def test_tune_returns_a_setting_from_the_grid():
     best, grid = projections.tune(_table(), range(2018, 2020), "npxg", ks=(0, 900), slopes=(0.0,))
     assert best.k in (0, 900)
     assert len(grid) == 2
+
+
+def test_current_from_the_player_season_table():
+    ps = pd.DataFrame(
+        {"player_id": [1, 1, 1, 2], "season": [2023, 2024, 2025, 2025],
+         "competition_id": ["IT1", "IT1", "IT1", "GB1"], "minuti": [2000, 2500, 1800, 3000],
+         "gol": [10, 12, 8, 20], "assist": [3, 4, 2, 5],
+         "posizione": ["Centre-Forward"] * 4}
+    )  # fmt: skip
+    players = pd.DataFrame(
+        {"player_id": [1, 2], "sub_position": ["Centre-Forward"] * 2,
+         "date_of_birth": ["1998-01-01", "1999-01-01"]}
+    )  # fmt: skip
+    out = projections.current(ps, players, 2026)
+    assert list(out["tm_id"]) == [1]  # the Premier League player has no Serie A history
+    assert out.loc[0, "minuti_base"] == 6300
+    assert 0.3 < out.loc[0, "ga90"] < 0.8

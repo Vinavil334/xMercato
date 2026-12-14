@@ -16,6 +16,7 @@ on:
     paths:
       - "rose/**"
       - "src/xmercato/recommend/**"
+      - "src/xmercato/models/projections.py"
       - ".github/workflows/aggiorna-mercato.yml"
 
 permissions:
