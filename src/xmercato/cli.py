@@ -529,6 +529,23 @@ def _mercato_suggerisci(args: argparse.Namespace) -> None:
     print(f"Scritti {out}/fabbisogni_{tag}.csv e {out}/candidati_{tag}.csv")
 
 
+def _mercato_nuovi_risultati(args: argparse.Namespace) -> None:
+    """Exit 0 if the history has results newer than the latest market update, else 1."""
+    past = history.read(args.storico)
+    latest = past.loc[past["season"] == past["season"].max(), "date"].max().date().isoformat()
+    saved = max(
+        (
+            json.loads(p.read_text()).get("risultati_al", "")
+            for p in Path(args.cartella).glob("info_*.json")
+        ),
+        default="",
+    )
+    print(f"Risultati fino al {latest}; mercato aggiornato con quelli fino al {saved or 'mai'}.")
+    if latest <= saved:
+        print("Niente di nuovo.")
+        sys.exit(1)
+
+
 def _mercato_marcatori(args: argparse.Namespace) -> None:
     token = football_data_org.token_from_env()
     if not token:
@@ -769,6 +786,13 @@ def main(argv: list[str] | None = None) -> None:
         "--marcatori", help="Scorers (`xmercato mercato marcatori`): adds forwards' form"
     )
     sug.set_defaults(func=_mercato_suggerisci)
+
+    nuovi = mercato_sub.add_parser(
+        "nuovi-risultati", help="Exit 0 if there are results newer than the last market update"
+    )
+    nuovi.add_argument("--storico", default="data/storico/serie_a.csv")
+    nuovi.add_argument("--cartella", default="mercato")
+    nuovi.set_defaults(func=_mercato_nuovi_risultati)
 
     marc = mercato_sub.add_parser("marcatori", help="This season's scorers from football-data.org")
     marc.add_argument("--stagione", type=int, default=None, help="Start year (default: current)")
