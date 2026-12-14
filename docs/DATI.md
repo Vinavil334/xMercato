@@ -298,3 +298,14 @@ data/                 # ignorata da git
 ├── marts/            # tabelle per i modelli: giocatore-stagione, club-stagione, partite
 └── outputs/          # previsioni pubblicabili, lette dall'app
 ```
+
+## Aggiornamenti automatici
+
+- **Ogni mattina** il workflow *Previsioni* rifà le probabilità della prossima giornata e la verifica di
+  quelle passate; il workflow *Aggiorna mercato* controlla se lo storico ha risultati più recenti
+  dell'ultimo aggiornamento (`xmercato mercato nuovi-risultati`) e, solo in quel caso, rifà
+  fabbisogni, candidati, proiezioni e carriere. Quindi il mercato si aggiorna dopo ogni giornata,
+  anche infrasettimanale, appena football-data.co.uk pubblica i risultati.
+- **Ogni venerdì mattina** un'attività programmata di Claude rilegge il bollettino infortuni DAZN e,
+  se è cambiato, aggiorna `rose/indisponibili_*.csv` con una PR; l'unione fa ripartire il mercato.
+  Nessuno scraping automatico: le fonti di infortuni gratuite e strutturate non esistono.

@@ -1,13 +1,14 @@
 name: Aggiorna mercato
 
-# Every Tuesday (and after changes to squads, injuries or market code): rebuilds the needs and candidates of the market page with the latest
+# Every morning after a matchday (and after changes to squads, injuries or market code): rebuilds the needs and candidates of the market page with the latest
 # results (department form) and, if the FOOTBALL_DATA_TOKEN secret is set, the scorers
 # from football-data.org (form of the forwards). Commits mercato/ to main when it changed;
 # the app on Streamlit Community Cloud picks the new files up by itself.
 
 on:
   schedule:
-    - cron: "17 5 * * 2"
+    # Daily; the scheduled run stops early unless new results came in since the last update.
+    - cron: "17 5 * * *"
   workflow_dispatch:
   # Also when the squads, the injury list or the market code change on main (the bot's own
   # commits only touch mercato/, so they do not start it again).
@@ -42,7 +43,17 @@ jobs:
           year=$(date -u +%Y); month=$(date -u +%-m)
           [ "$month" -ge 7 ] && season=$year || season=$((year - 1))
           echo "SEASON=$season" >> "$GITHUB_ENV"
+      - name: Risultati
+        run: uv run xmercato storico --da $((SEASON - 3)) --a "$SEASON" --out data/storico/serie_a.csv
+      - name: Ci sono risultati nuovi?
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if uv run xmercato mercato nuovi-risultati --storico data/storico/serie_a.csv; then
+            echo "go=1" >> "$GITHUB_OUTPUT"
+          fi
       - name: Tabelle Transfermarkt
+        if: steps.gate.outputs.go
         run: |
           mkdir -p "$RUNNER_TEMP/tm"
           for t in appearances game_lineups games competitions player_valuations players clubs transfers; do
@@ -50,9 +61,8 @@ jobs:
               "https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/$t.csv.gz"
           done
           uv run xmercato mercato dati --tm "$RUNNER_TEMP/tm" --out data/mercato > /dev/null
-      - name: Risultati
-        run: uv run xmercato storico --da $((SEASON - 3)) --a "$SEASON" --out data/storico/serie_a.csv
       - name: Marcatori (football-data.org)
+        if: steps.gate.outputs.go
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
         run: |
@@ -63,11 +73,12 @@ jobs:
             echo "Nessun secret FOOTBALL_DATA_TOKEN: solo il rendimento dei reparti."
           fi
       - name: Fabbisogni e candidati
+        if: steps.gate.outputs.go
         run: |
           uv run xmercato mercato suggerisci --storico data/storico/serie_a.csv $SCORERS \
             | tail -n 45 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Salva in main
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && steps.gate.outputs.go
         run: |
           if git diff --quiet -- mercato/; then
             echo "Nessuna novità."; exit 0
@@ -76,4 +87,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add mercato/
           git commit -m "Mercato: aggiornamento del $(date -u +%d/%m/%Y)"
-          git push
+          git pull --rebase origin main && git push
