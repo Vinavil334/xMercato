@@ -6,6 +6,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -54,7 +56,7 @@ def careers(
 def by_season(career: pd.DataFrame) -> pd.DataFrame:
     """One row per player and season (clubs added up), with minutes share and per-90s."""
     if career.empty:
-        return career.assign(quota_minuti=[], ga90=[])
+        return career.assign(quota_minuti=[], quota_titolare=[], ga90=[], gol90=[], assist90=[])
     agg = career.groupby(["tm_id", "stagione"]).agg(
         club=("club", lambda s: " / ".join(dict.fromkeys(s))),
         campionato=("campionato", lambda s: " / ".join(dict.fromkeys(s))),
@@ -67,11 +69,14 @@ def by_season(career: pd.DataFrame) -> pd.DataFrame:
         valore_fine=("valore_fine", "last"),
     )
     agg["quota_minuti"] = (agg["minuti"] / (90 * agg["partite_club"])).clip(0, 1)
-    agg["ga90"] = np.where(
-        agg["minuti"] >= 270,
-        90 * (agg["gol"] + agg["assist"]) / agg["minuti"].clip(lower=1),
-        np.nan,
-    )
+    agg["quota_titolare"] = (agg["titolare"] / agg["partite_club"]).clip(0, 1)
+    enough = agg["minuti"] >= 270
+    for name, goals in (
+        ("ga90", agg["gol"] + agg["assist"]),
+        ("gol90", agg["gol"]),
+        ("assist90", agg["assist"]),
+    ):
+        agg[name] = np.where(enough, 90 * goals / agg["minuti"].clip(lower=1), np.nan)
     return agg.reset_index()
 
 
@@ -103,3 +108,103 @@ def similar(players: pd.DataFrame, tm_id: int, n: int = 8) -> pd.DataFrame:
     diff = (z.loc[pool.index] - z.loc[tm_id]) ** 2 * pd.Series(FEATURES)
     pool["distanza"] = np.sqrt(diff.mean(axis=1, skipna=True))
     return pool.dropna(subset=["distanza"]).nsmallest(n, "distanza").reset_index()
+
+
+# What the radar shows for each role. Only what the data has: no tackles or saves.
+OUTFIELD = {
+    "quota_minuti": "Minuti",
+    "quota_titolare": "Da titolare",
+    "gol90": "Gol/90",
+    "assist90": "Assist/90",
+    "ga90_previsti": "G+A/90 previsti",
+    "valore": "Valore",
+}
+RADAR_AXES = {
+    "POR": {"quota_minuti": "Minuti", "quota_titolare": "Da titolare", "valore": "Valore",
+            "giovane": "Giovane"},
+    "DC": {"quota_minuti": "Minuti", "quota_titolare": "Da titolare", "gol90": "Gol/90",
+           "assist90": "Assist/90", "valore": "Valore", "giovane": "Giovane"},
+}  # fmt: skip
+for _slot in ("TD", "TS", "CC"):
+    RADAR_AXES[_slot] = RADAR_AXES["DC"]
+for _slot in ("TRQ", "ALI", "ATT"):
+    RADAR_AXES[_slot] = OUTFIELD
+
+
+def percentiles(players: pd.DataFrame, ids: list[int], slot: str) -> pd.DataFrame:
+    """Percentile (0-100) of each of ``ids`` among the players of ``slot``, on the radar axes.
+
+    Long table: ``tm_id``, ``asse`` (label), ``percentile``, ``valore_asse`` (raw value).
+    "Giovane" is the age percentile turned around. Missing values stay missing.
+    """
+    axes = RADAR_AXES.get(slot, OUTFIELD)
+    pool = players[players["slot"] == slot].drop_duplicates("tm_id").set_index("tm_id")
+    pool = pool.assign(giovane=-pool["eta"])
+    everyone = players.drop_duplicates("tm_id").set_index("tm_id")
+    everyone = everyone.assign(giovane=-everyone["eta"])
+    rows = []
+    for field, label in axes.items():
+        ref = pool[field].dropna().to_numpy()
+        for tm_id in ids:
+            value = everyone.at[tm_id, field] if tm_id in everyone.index else np.nan
+            pct = np.nan
+            if len(ref) and pd.notna(value):
+                pct = 100 * (np.sum(ref < value) + 0.5 * np.sum(ref == value)) / len(ref)
+            raw = -value if field == "giovane" else value
+            rows.append({"tm_id": tm_id, "asse": label, "percentile": pct, "valore_asse": raw})
+    return pd.DataFrame(rows)
+
+
+def latest_tag(folder: Path) -> str | None:
+    """The most recent window with a ``carriere_<tag>.csv`` file."""
+    tags = sorted(
+        (p.stem.removeprefix("carriere_") for p in Path(folder).glob("carriere_*.csv")),
+        key=lambda t: (t.split("_")[-1], t.startswith("estate")),
+    )
+    return tags[-1] if tags else None
+
+
+def app_players(folder: Path, tag: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Everyone shown in the app, one row each, and their seasons."""
+    record = pd.read_csv(folder / f"carriere_{tag}.csv")
+    squad = pd.read_csv(folder / f"rosa_{tag}.csv").dropna(subset=["tm_id"])
+    ours = pd.DataFrame(
+        {
+            "tm_id": squad["tm_id"].astype(int),
+            "giocatore": squad["giocatore"],
+            "club": squad["club"],
+            "campionato": "Serie A",
+            "slot": squad["slot"],
+            "eta": squad["eta"],
+            "valore": squad["valore"],
+            "scadenza": squad["scadenza"],
+        }
+    )
+    path = folder / f"candidati_{tag}.csv"
+    others = pd.DataFrame(columns=ours.columns)
+    if path.exists():
+        cand = pd.read_csv(path).drop_duplicates("tm_id")
+        others = pd.DataFrame(
+            {
+                "tm_id": cand["tm_id"].astype(int),
+                "giocatore": cand["giocatore"],
+                "club": cand["club_attuale"],
+                "campionato": cand["campionato_2025_26"],
+                "slot": cand["slot"],
+                "eta": cand["eta"],
+                "valore": cand["valore_mln"],
+                "scadenza": cand["scadenza"],
+            }
+        )
+    players = pd.concat([ours, others[~others["tm_id"].isin(ours["tm_id"])]], ignore_index=True)
+    last = by_season(record).groupby("tm_id").tail(1).set_index("tm_id")
+    for col in ("quota_minuti", "quota_titolare", "ga90", "gol90", "assist90"):
+        players[col] = players["tm_id"].map(last[col]) if len(last) else np.nan
+    proj = folder / f"proiezioni_{tag}.csv"
+    if proj.exists():
+        players["ga90_previsti"] = players["tm_id"].map(
+            pd.read_csv(proj).set_index("tm_id")["ga90"]
+        )
+    else:
+        players["ga90_previsti"] = np.nan
+    return players, record

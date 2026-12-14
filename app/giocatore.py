@@ -10,7 +10,6 @@ from __future__ import annotations
 from pathlib import Path
 
 import altair as alt
-import numpy as np
 import pandas as pd
 import streamlit as st
 
@@ -24,59 +23,9 @@ GREEN = app_style.ACCENTS["bene"]
 KEY = "giocatore_id"
 
 
-def latest_tag() -> str | None:
-    tags = sorted(
-        (p.stem.removeprefix("carriere_") for p in FOLDER.glob("carriere_*.csv")),
-        key=lambda t: (t.split("_")[-1], t.startswith("estate")),
-    )
-    return tags[-1] if tags else None
-
-
 @st.cache_data
 def load(tag: str) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Everyone shown in the app, one row each, and their seasons."""
-    record = pd.read_csv(FOLDER / f"carriere_{tag}.csv")
-    squad = pd.read_csv(FOLDER / f"rosa_{tag}.csv").dropna(subset=["tm_id"])
-    ours = pd.DataFrame(
-        {
-            "tm_id": squad["tm_id"].astype(int),
-            "giocatore": squad["giocatore"],
-            "club": squad["club"],
-            "campionato": "Serie A",
-            "slot": squad["slot"],
-            "eta": squad["eta"],
-            "valore": squad["valore"],
-            "scadenza": squad["scadenza"],
-        }
-    )
-    path = FOLDER / f"candidati_{tag}.csv"
-    others = pd.DataFrame(columns=ours.columns)
-    if path.exists():
-        cand = pd.read_csv(path).drop_duplicates("tm_id")
-        others = pd.DataFrame(
-            {
-                "tm_id": cand["tm_id"].astype(int),
-                "giocatore": cand["giocatore"],
-                "club": cand["club_attuale"],
-                "campionato": cand["campionato_2025_26"],
-                "slot": cand["slot"],
-                "eta": cand["eta"],
-                "valore": cand["valore_mln"],
-                "scadenza": cand["scadenza"],
-            }
-        )
-    players = pd.concat([ours, others[~others["tm_id"].isin(ours["tm_id"])]], ignore_index=True)
-    last = careers.by_season(record).groupby("tm_id").tail(1).set_index("tm_id")
-    for col in ("quota_minuti", "ga90"):
-        players[col] = players["tm_id"].map(last[col]) if len(last) else np.nan
-    proj = FOLDER / f"proiezioni_{tag}.csv"
-    if proj.exists():
-        players["ga90_previsti"] = players["tm_id"].map(
-            pd.read_csv(proj).set_index("tm_id")["ga90"]
-        )
-    else:
-        players["ga90_previsti"] = np.nan
-    return players, record
+    return careers.app_players(FOLDER, tag)
 
 
 def season_label(year: int) -> str:
@@ -111,7 +60,7 @@ def open_similar() -> None:
 
 
 app_style.inject()
-tag = latest_tag()
+tag = careers.latest_tag(FOLDER)
 if tag is None:
     st.error("Mancano le carriere in `mercato/`: arrivano col prossimo aggiornamento del mercato.")
     st.stop()
@@ -120,7 +69,7 @@ players = players.sort_values(["giocatore", "club"], ignore_index=True)
 label = (
     players["giocatore"] + " · " + players["club"].fillna("") + " · " + players["slot"].fillna("")
 )
-names = dict(zip(players["tm_id"], label, strict=True))
+names = dict(zip(players["tm_id"].astype(int).tolist(), label, strict=True))
 
 wanted = st.query_params.get("id")
 if KEY not in st.session_state:

@@ -627,6 +627,12 @@ def main() -> None:
             url_path="giocatori",
         ),
         st.Page(
+            str(Path(__file__).with_name("confronto.py")),
+            title="Confronto",
+            icon=":material/compare_arrows:",
+            url_path="confronto",
+        ),
+        st.Page(
             str(Path(__file__).with_name("previsioni.py")),
             title="Previsioni",
             icon=":material/fact_check:",
