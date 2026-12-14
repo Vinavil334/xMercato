@@ -1,10 +1,10 @@
 club,slot,giocatore,valore,partite,gol_assist,nei_marcatori,attesi_per_partita,partite_valutate
 Atalanta,TRQ,Charles De Ketelaere,30.0,15.0,6,True,0.3437279980112534,15
 Atalanta,TRQ,Lazar Samardžić,16.0,15.0,1,True,0.30116605124364254,15
-Atalanta,TRQ,Eljif Elmas,13.0,14.0,4,True,0.2882988769887345,14
-Atalanta,ATT,Nikola Krstović,30.0,15.0,11,True,0.4455019097645255,15
+Atalanta,TRQ,Eljif Elmas,13.0,14.0,5,True,0.2882988769887345,14
+Atalanta,ATT,Nikola Krstović,30.0,15.0,12,True,0.4455019097645255,15
 Atalanta,ALI,Jonathan Rowe,28.0,,0,False,0.3672522300893885,7
-Atalanta,ATT,Gianluca Scamacca,25.0,13.0,1,True,0.4245794866946178,13
+Atalanta,ATT,Gianluca Scamacca,25.0,13.0,2,True,0.4245794866946178,13
 Atalanta,TRQ,Giacomo Raspadori,22.0,7.0,1,True,0.3220248700951356,7
 Atalanta,TRQ,Kamaldeen Sulemana,17.0,,0,False,0.30503008433267803,7
 Bologna,TRQ,Jens Odgaard,12.0,,0,False,0.2834868358622087,7
@@ -66,14 +66,14 @@ Inter,ATT,Pio Esposito,45.0,15.0,9,True,0.4958018176466762,15
 Inter,ATT,Ange-Yoan Bonny,35.0,13.0,2,True,0.4639939191544962,13
 Inter,ALI,Mattia Mosconi,,,0,False,,7
 Juventus,ALI,Kenan Yıldız,75.0,,0,False,0.5062780859154516,7
-Juventus,ATT,Nick Woltemade,55.0,12.0,4,True,0.5227585411143607,12
-Juventus,ALI,Francisco Conceição,30.0,10.0,3,True,0.37560159444938457,10
-Juventus,ALI,Kerim Alajbegovic,22.0,14.0,3,True,0.3394988309082285,14
-Juventus,ALI,Nico González,22.0,8.0,1,True,0.3394988309082285,8
+Juventus,ATT,Nick Woltemade,55.0,13.0,5,True,0.5227585411143607,13
+Juventus,ALI,Francisco Conceição,30.0,11.0,3,True,0.37560159444938457,11
+Juventus,ALI,Kerim Alajbegovic,22.0,15.0,3,True,0.3394988309082285,15
+Juventus,ALI,Nico González,22.0,9.0,1,True,0.3394988309082285,9
 Juventus,ATT,Randal Kolo Muani,20.0,13.0,4,True,0.400305010066092,13
 Juventus,ATT,Jeff Ekhator,18.0,,0,False,0.38933076771700803,7
-Juventus,ALI,Edon Zhegrova,10.0,13.0,5,True,0.2625825844859794,13
-Juventus,ALI,Jérémie Boga,8.0,11.0,2,True,0.2441684282626154,11
+Juventus,ALI,Edon Zhegrova,10.0,14.0,5,True,0.2625825844859794,14
+Juventus,ALI,Jérémie Boga,8.0,12.0,2,True,0.2441684282626154,12
 Juventus,ATT,Arkadiusz Milik,1.5,,0,False,0.20211379769013202,7
 Lazio,TRQ,Adrian Przyborek,6.0,,0,False,0.24503600217401517,7
 Lazio,ATT,Andrea Pinamonti,15.0,13.0,3,True,0.3710463499451231,13
@@ -97,15 +97,15 @@ Milan,TRQ,Christian Pulisic,40.0,15.0,7,True,0.36516405972814986,15
 Milan,ATT,Gonçalo Ramos,30.0,15.0,5,True,0.4455019097645255,15
 Milan,ALI,Samuel Chukwueze,18.0,,0,False,0.31801085334094087,7
 Milan,ATT,Francesco Camarda,15.0,,0,False,0.3710463499451231,7
-Monza,ALI,Andrea Colpani,6.0,14.0,1,True,0.2223209725381208,14
+Monza,ALI,Andrea Colpani,6.0,15.0,1,True,0.2223209725381208,15
 Monza,TRQ,Patrick Ciurria,1.0,,0,False,0.16811018315275175,7
 Monza,TRQ,Foe Ondoa,0.4,,0,False,0.138647489218,7
-Monza,ALI,Jay Robinson,8.0,14.0,4,True,0.2441684282626154,14
+Monza,ALI,Jay Robinson,8.0,15.0,4,True,0.2441684282626154,15
 Monza,ATT,Cyril Ngonge,7.0,,0,False,0.3034600284039357,7
-Monza,ALI,Exequiel Zeballos,7.0,10.0,1,True,0.23377273562728038,10
+Monza,ALI,Exequiel Zeballos,7.0,11.0,1,True,0.23377273562728038,11
 Monza,ATT,Patrick Cutrone,5.0,,0,False,0.27768230955883766,7
 Monza,TRQ,Dany Mota,5.0,,0,False,0.23581912938395222,7
-Monza,ATT,Gustavo Varela,3.0,13.0,13,True,0.24267071451863573,13
+Monza,ATT,Gustavo Varela,3.0,14.0,13,True,0.24267071451863573,14
 Monza,TRQ,Omari Forson,2.0,,0,False,0.19448988505919948,7
 Monza,ATT,Keita Baldé,0.9,,0,False,0.17663026419458244,7
 Napoli,TRQ,Antonio Vergara,15.0,10.0,1,True,0.2971063337448729,10
