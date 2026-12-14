@@ -73,6 +73,23 @@ _CSS = """
   font-size: 1.7rem; font-weight: 700; line-height: 1.15; margin: 0.15rem 0 0;
 }
 .xm-card-note { font-size: 0.85rem; opacity: 0.75; margin: 0.1rem 0 0; }
+
+/* Phones: two cards per row, a smaller hero, tighter page margins. */
+@media (max-width: 640px) {
+  .xm-hero { padding: 1rem 1.1rem 0.9rem; border-radius: 0.8rem; }
+  .xm-hero::after { width: 160px; height: 160px; right: -50px; top: -50px; }
+  .xm-hero::before { display: none; }
+  .xm-title { font-size: 1.85rem; }
+  .xm-sub { font-size: 0.9rem; }
+  .xm-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .xm-card { padding: 0.55rem 0.7rem; }
+  .xm-card-label { font-size: 0.66rem; }
+  .xm-card-value { font-size: 1.35rem; }
+  .xm-card-note { font-size: 0.75rem; }
+  [data-testid="stMainBlockContainer"] {
+    padding-left: 0.8rem; padding-right: 0.8rem; padding-top: 4rem;
+  }
+}
 </style>
 """
 
