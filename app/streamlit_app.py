@@ -620,6 +620,12 @@ def main() -> None:
             icon=":material/swap_horiz:",
             url_path="mercato",
         ),
+        st.Page(
+            str(Path(__file__).with_name("previsioni.py")),
+            title="Previsioni",
+            icon=":material/fact_check:",
+            url_path="previsioni",
+        ),
     ]
     st.navigation(pages).run()
 

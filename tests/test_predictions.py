@@ -62,3 +62,23 @@ def test_scored_matches_results_and_bookmakers():
     assert out.loc[0, "esito"] in {"1", "X", "2"}
     assert out.loc[0, "previsto"] == "1"
     assert out.loc[0, "log_loss"] > 0
+
+
+def test_backfill_uses_only_earlier_matches_and_is_marked():
+    history = _history()
+    before = pd.Timestamp("2025-11-01T00:00:00Z")
+    assert predictions.backfill(history, 2025, pd.Timestamp("2000-01-01", tz="UTC")).empty
+    out = predictions.backfill(history, 2025, before)
+    played = history[history["date"] < "2025-11-01"]
+    assert len(out) == len(played)
+    assert (out["tipo"] == predictions.REBUILT).all()
+    assert (out["match_id"] < 0).all()
+    assert (out[["p_home", "p_draw", "p_away"]].sum(axis=1).round(3) == 1).all()
+    # Later results change nothing: each week sees only the matches before it.
+    again = predictions.backfill(played, 2025, before)
+    pd.testing.assert_frame_equal(out, again)
+    first_week = predictions.backfill(history, 2025, played["date"].iloc[0] + pd.Timedelta(days=1))
+    assert first_week["p_home"].iloc[0] == out["p_home"].iloc[0]
+    checked = predictions.scored(out, history)
+    assert len(checked) == len(out)
+    assert set(predictions.CHECK_COLUMNS) <= set(checked.columns)

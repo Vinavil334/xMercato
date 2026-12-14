@@ -344,17 +344,45 @@ def _previsioni(args: argparse.Namespace) -> None:
     todo = predictions.next_matchday(fixtures, now)
     folder = Path(args.cartella)
     folder.mkdir(parents=True, exist_ok=True)
-    if todo.empty:
-        print("Nessuna partita da giocare: niente previsioni.")
-        return
-    new = predictions.predict(past, season, todo, now)
-    new.to_csv(folder / "prossima_giornata.csv", index=False)
     path = folder / "archivio.csv"
     archive = pd.read_csv(path) if path.exists() else None
-    predictions.update_archive(archive, new, now).to_csv(path, index=False)
-    with pd.option_context("display.width", 160):
-        print(f"Giornata {int(new['giornata'].iloc[0])}:")
-        print(new[["home", "away", "p_home", "p_draw", "p_away"]].to_string(index=False))
+    archive = _with_backfill(archive, past, season)
+    if todo.empty:
+        print("Nessuna partita da giocare: niente previsioni nuove.")
+    else:
+        new = predictions.predict(past, season, todo, now)
+        new.to_csv(folder / "prossima_giornata.csv", index=False)
+        archive = predictions.update_archive(archive, new, now)
+        with pd.option_context("display.width", 160):
+            print(f"Giornata {int(new['giornata'].iloc[0])}:")
+            print(new[["home", "away", "p_home", "p_draw", "p_away"]].to_string(index=False))
+    archive.to_csv(path, index=False)
+    checked = predictions.scored(archive, past)
+    if checked.empty:
+        return
+    checked[predictions.CHECK_COLUMNS].to_csv(folder / "verifica.csv", index=False)
+    for kind, rows in checked.groupby("tipo"):
+        hit = (rows["esito"] == rows["previsto"]).mean()
+        print(
+            f"{kind}: {len(rows)} partite, esito più probabile azzeccato {hit:.0%}, "
+            f"log loss {rows['log_loss'].mean():.4f} (bookmaker {rows['log_loss_book'].mean():.4f})"
+        )
+
+
+def _with_backfill(archive: pd.DataFrame | None, past: pd.DataFrame, season: int) -> pd.DataFrame:
+    """The archive, with this season's earlier matches rebuilt once if it has none."""
+    if archive is None:
+        archive = pd.DataFrame(columns=predictions.COLUMNS)
+    archive = archive.reindex(columns=predictions.COLUMNS)
+    archive["tipo"] = archive["tipo"].fillna(predictions.PUBLISHED)
+    if (archive["tipo"] == predictions.REBUILT).any():
+        return archive
+    published = pd.to_datetime(archive["utc"], utc=True)
+    first = published.min() if len(published) else pd.Timestamp.now(tz="UTC")
+    rebuilt = predictions.backfill(past, season, first.normalize())
+    if archive.empty:
+        return rebuilt
+    return pd.concat([rebuilt, archive], ignore_index=True)
 
 
 def _dixon_coles(args: argparse.Namespace) -> None:
