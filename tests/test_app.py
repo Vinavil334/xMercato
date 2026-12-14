@@ -163,3 +163,27 @@ def test_confronto_page_draws_a_radar():
     at.multiselect[0].select(forward).run()
     assert not at.exception
     assert len(at.dataframe) == 1
+
+
+def test_simulatore_moves_a_player(monkeypatch):
+    if not list(MARKET.glob("carriere_*.csv")):
+        pytest.skip("no market files")
+    # Every season download gets the first half of the bundled one.
+    sample = ORIGINAL_LOAD(football_data.SAMPLE_SEASON).iloc[:190]  # half a season to play
+    monkeypatch.setattr(football_data, "load_results", lambda source: sample.copy())
+    st.cache_data.clear()
+    page = str(Path(APP).with_name("simulatore.py"))
+    at = AppTest.from_file(page, default_timeout=120).run()
+    assert not at.exception
+    at.selectbox[0].set_value("Inter").run()
+    squad = pd.read_csv(sorted(MARKET.glob("rosa_*.csv"))[-1])
+    buy = int(squad.loc[(squad["club"] == "Napoli") & (squad["slot"] == "ATT"), "tm_id"].iloc[0])
+    at.multiselect[1].select(buy).run()
+    assert not at.exception
+    frames = [f.value for f in at.dataframe]
+    assert any("Priorità dopo" in f.columns for f in frames)
+    if at.warning:
+        return
+    touched = next(f for f in frames if "Differenza punti" in f.columns)
+    change = touched.set_index("Squadra")["Differenza punti"]
+    assert change["Inter"] > 0 > change["Napoli"]
