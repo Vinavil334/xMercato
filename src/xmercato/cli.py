@@ -33,7 +33,7 @@ from xmercato.evaluation import (
 )
 from xmercato.features import lineup_strength, player_ids, player_seasons, understat_seasons
 from xmercato.ingest import football_data, football_data_org, history, transfermarkt, understat
-from xmercato.models import forecast, projections
+from xmercato.models import forecast, minutes, projections
 from xmercato.recommend import availability, market
 from xmercato.recommend import data as market_data
 from xmercato.sim import season
@@ -216,6 +216,23 @@ def _proiezioni(args: argparse.Namespace) -> None:
             "errore medio (pesato sui minuti):"
         )
         print(pd.DataFrame(rows).to_string(index=False))
+
+    test = range(args.da, args.a + 1)
+    coef, err, n = minutes.evaluate(table, train, test)
+    print(
+        f"\nMinuti nella stagione dopo, per chi resta in Serie A "
+        f"({n} casi, {test.start}-{test.stop - 1}):"
+    )
+    names = [
+        "costante",
+        "anno scorso",
+        "due anni fa",
+        "tre anni fa",
+        "anni sotto i 25",
+        "anni sopra i 30",
+    ]
+    print("Coefficienti: " + ", ".join(f"{k} {v:+.3f}" for k, v in zip(names, coef, strict=True)))
+    print("Errore medio in minuti: " + ", ".join(f"{k} {v:.0f}" for k, v in err.items()))
 
 
 def _dixon_coles(args: argparse.Namespace) -> None:
