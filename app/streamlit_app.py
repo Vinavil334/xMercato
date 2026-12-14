@@ -22,6 +22,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+from xmercato import app_style
 from xmercato.ingest import football_data
 from xmercato.models import forecast, lineups
 from xmercato.recommend import availability
@@ -38,7 +39,6 @@ MODELS = {
 
 # One-hue sequential ramp, light to dark. On a dark page it is reversed, so that
 # "close to zero" always recedes into the background.
-BLUE_RAMP = ["#cde2fb", "#86b6ef", "#3987e5", "#1c5cab", "#0d366b"]
 HEATMAP_ROW = 26  # pixels per team
 MARKET = Path(__file__).resolve().parents[1] / "mercato"
 
@@ -297,7 +297,7 @@ def position_heatmap(table: pd.DataFrame) -> alt.Chart:
     long = long[long["Probabilità"] >= 0.001]  # cells that would show as 0.0% stay empty
 
     dark = getattr(st.context.theme, "type", "light") == "dark"
-    ramp = BLUE_RAMP[::-1] if dark else BLUE_RAMP
+    ramp = app_style.GREEN_RAMP_DARK if dark else app_style.GREEN_RAMP
     return (
         alt.Chart(long)
         .mark_rect(cornerRadius=2)
@@ -336,8 +336,57 @@ def position_heatmap(table: pd.DataFrame) -> alt.Chart:
 # ----------------------------------------------------------------------------- page
 
 
+def headline(summary: pd.DataFrame, played: int, todo: int, as_of: date) -> None:
+    """Hero and stat cards at the top of the page."""
+    app_style.hero(
+        "Simulatore della classifica",
+        "Come può finire la Serie A, giocando migliaia di volte le partite che mancano. "
+        "Cambia la forza di una squadra o fissa un risultato e guarda cosa succede.",
+        kicker="xMercato · Serie A",
+        chips=[
+            f"Risultati al {as_of:%d/%m/%Y}",
+            f"{played} partite giocate",
+            f"{todo} da simulare",
+        ],
+    )
+    by_title = summary.sort_values("p_title", ascending=False)
+    first, second = by_title.index[0], by_title.index[1]
+    # The Champions League race: the team whose top-four odds are closest to a coin toss.
+    race = (summary["p_top4"] - 0.5).abs().idxmin()
+    danger = summary["p_relegation"].idxmax()
+    app_style.cards(
+        [
+            (
+                "Favorita per lo scudetto",
+                f"{first} · {summary.loc[first, 'p_title']:.0%}",
+                f"poi {second} al {summary.loc[second, 'p_title']:.0%}",
+                "bene",
+            ),
+            (
+                "In bilico per la Champions",
+                f"{race} · {summary.loc[race, 'p_top4']:.0%}",
+                "probabilità di chiudere tra le prime quattro",
+                "neutro",
+            ),
+            (
+                "Più a rischio",
+                f"{danger} · {summary.loc[danger, 'p_relegation']:.0%}",
+                "probabilità di retrocedere",
+                "male",
+            ),
+            (
+                "Punti attesi della prima",
+                f"{summary['exp_points'].max():.0f}",
+                f"oggi ne ha {int(summary.loc[summary['exp_points'].idxmax(), 'points'])}",
+                "attenzione",
+            ),
+        ]
+    )
+
+
 def classifica() -> None:
-    st.title("Simulatore della classifica")
+    app_style.inject()
+    top = st.container()
 
     live_start = current_season_start(date.today())
     live_label = f"{live_start}/{(live_start + 1) % 100:02d} (in corso)"
@@ -409,9 +458,6 @@ def classifica() -> None:
             f"Nei risultati compaiono {len(teams)} squadre invece di 20: "
             "a inizio stagione le squadre che non hanno ancora giocato mancano dalla simulazione."
         )
-    st.caption(
-        f"Risultati fino al {as_of:%d/%m/%Y}: {len(played)} partite giocate, {len(todo)} da simulare."
-    )
 
     with st.container(border=True):
         head, reset = st.columns([5, 1], vertical_alignment="center")
@@ -432,6 +478,8 @@ def classifica() -> None:
     table = run(*args, *scenario, n_sims)
     summary = season.summarise(table)
     has_scenario = any(scenario)
+    with top:
+        headline(season.summarise(run(*args, (), (), (), n_sims)), len(played), len(todo), as_of)
 
     if has_scenario:
         st.subheader("Cosa cambia")

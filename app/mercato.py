@@ -15,7 +15,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from xmercato import publish
+from xmercato import app_style, publish
 from xmercato.ingest.football_data_org import ATTRIBUTION
 from xmercato.recommend import availability, market
 from xmercato.recommend.slots import LABELS
@@ -290,7 +290,8 @@ def save_box(absences: pd.DataFrame, path: Path | None, changed: bool) -> None:
 
 # --------------------------------------------------------------------------------- page
 
-st.title("Mercato")
+app_style.inject()
+hero_box = st.container()
 tags = available_windows()
 if not tags:
     st.error("Mancano i file in `mercato/`: generali con `uv run xmercato mercato suggerisci`.")
@@ -310,8 +311,23 @@ if key not in st.session_state:
     st.session_state[key] = read_absences(str(path) if path else None)
 original = read_absences(str(path) if path else None)
 
+with hero_box:
+    chips = [f"Finestra di {window_label(tag)}", f"Apre il {day(opens)}"]
+    if info.get("indisponibili_al"):
+        chips.append(f"Infortuni al {day(info['indisponibili_al'])}")
+    if info.get("risultati_al"):
+        chips.append(f"Risultati al {day(info['risultati_al'])}")
+    app_style.hero(
+        "Mercato",
+        "Dove la rosa di ogni squadra è più debole e quali giocatori potrebbero coprire il buco, "
+        "tenendo conto di rendimento, età, contratti e infortuni.",
+        kicker="xMercato · Serie A",
+        chips=chips,
+    )
+
 club = st.selectbox("Squadra", sorted(parts.squad["club"].unique()), key="club")
 squad_club = parts.squad[parts.squad["club"] == club]
+club_cards = st.container()
 
 today = min(pd.Timestamp(opens), pd.Timestamp.today().normalize())
 tab_needs, tab_squad, tab_candidates = st.tabs(["Fabbisogni", "Rosa e infortuni", "Candidati"])
@@ -327,6 +343,42 @@ with tab_squad:
 
 needs, squad = compute_needs(tag, window, opens, st.session_state[key], today.isoformat())
 club_needs = needs[needs["club"] == club].sort_values("rango")
+
+with club_cards:
+    mine = squad[squad["club"] == club]
+    hurt = st.session_state[key][st.session_state[key]["club"] == club]
+    hurt = hurt[hurt["rientro_stimato"].isna() | (hurt["rientro_stimato"] > today)]
+    top_need = club_needs.iloc[0] if len(club_needs) else None
+    app_style.cards(
+        [
+            (
+                "Primo fabbisogno",
+                LABELS.get(top_need["slot"], top_need["slot"]) if top_need is not None else "—",
+                f"urgenza {top_need['punteggio']:.2f}" if top_need is not None else "",
+                "male",
+            ),
+            (
+                "Rosa",
+                f"{len(mine)} giocatori",
+                f"età media {mine['eta'].mean():.1f} anni",
+                "neutro",
+            ),
+            (
+                "Valore della rosa",
+                f"{mine['valore'].sum():.0f} mln",
+                "valori Transfermarkt",
+                "bene",
+            ),
+            (
+                "Infortunati",
+                str(len(hurt)),
+                ", ".join(hurt["giocatore"].head(3)) + (" …" if len(hurt) > 3 else "")
+                if len(hurt)
+                else "nessuno al momento",
+                "attenzione",
+            ),
+        ]
+    )
 
 with tab_squad:
     if changed:

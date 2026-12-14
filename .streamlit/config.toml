@@ -1,5 +1,42 @@
 [theme]
-primaryColor = "#2a78d6"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "Barlow Condensed:https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap, sans-serif"
+headingFontSizes = ["2.6rem", "1.75rem", "1.35rem"]
+baseRadius = "0.6rem"
+showSidebarBorder = false
+
+[theme.light]
+primaryColor = "#0e8a5a"
+backgroundColor = "#f4f7f4"
+secondaryBackgroundColor = "#e6eee8"
+textColor = "#14202b"
+linkColor = "#0b6e48"
+borderColor = "#d3ddd6"
+dataframeHeaderBackgroundColor = "#e1ebe4"
+chartSequentialColors = ["#e3f4ea", "#c2e6d0", "#93d3b0", "#62bb8d", "#3fa274", "#21885d", "#136e4a", "#0c5639", "#073f29", "#042a1b"]
+
+[theme.light.sidebar]
+backgroundColor = "#0f2a3d"
+secondaryBackgroundColor = "#1a3b52"
+textColor = "#e8f0ee"
+primaryColor = "#3fcf8e"
+borderColor = "#2c4d63"
+
+[theme.dark]
+primaryColor = "#3fcf8e"
+backgroundColor = "#0c1822"
+secondaryBackgroundColor = "#152836"
+textColor = "#e6eef0"
+linkColor = "#5fdca3"
+borderColor = "#24394a"
+dataframeHeaderBackgroundColor = "#182f40"
+
+[theme.dark.sidebar]
+backgroundColor = "#08121a"
+secondaryBackgroundColor = "#122330"
+textColor = "#e6eef0"
+primaryColor = "#3fcf8e"
+borderColor = "#1d3242"
 
 [browser]
 gatherUsageStats = false
