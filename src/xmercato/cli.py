@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from xmercato import rose, rose_sync
+from xmercato import predictions, rose, rose_sync
 from xmercato.evaluation import (
     backtest,
     candidates_backtest,
@@ -329,6 +329,32 @@ def _buon_acquisto(args: argparse.Namespace) -> None:
         print(calib.round(3).to_string(), end="\n\n")
         print("Buoni acquisti per ruolo atteso, nella verifica:")
         print(rates.round(3).to_string())
+
+
+def _previsioni(args: argparse.Namespace) -> None:
+    token = football_data_org.token_from_env()
+    if not token:
+        raise SystemExit(
+            f"Serve la chiave di football-data.org in {football_data_org.TOKEN_VARIABLE}"
+        )
+    past = history.read(args.storico)
+    season = int(past["season"].max())
+    now = pd.Timestamp.now(tz="UTC")
+    fixtures = football_data_org.load_matches(token)
+    todo = predictions.next_matchday(fixtures, now)
+    folder = Path(args.cartella)
+    folder.mkdir(parents=True, exist_ok=True)
+    if todo.empty:
+        print("Nessuna partita da giocare: niente previsioni.")
+        return
+    new = predictions.predict(past, season, todo, now)
+    new.to_csv(folder / "prossima_giornata.csv", index=False)
+    path = folder / "archivio.csv"
+    archive = pd.read_csv(path) if path.exists() else None
+    predictions.update_archive(archive, new, now).to_csv(path, index=False)
+    with pd.option_context("display.width", 160):
+        print(f"Giornata {int(new['giornata'].iloc[0])}:")
+        print(new[["home", "away", "p_home", "p_draw", "p_away"]].to_string(index=False))
 
 
 def _dixon_coles(args: argparse.Namespace) -> None:
@@ -641,6 +667,11 @@ def main(argv: list[str] | None = None) -> None:
     ba.add_argument("--da", type=int, default=2021, help="First summer of the test")
     ba.add_argument("--a", type=int, default=2024, help="Last summer of the test")
     ba.set_defaults(func=_buon_acquisto)
+
+    prev = sub.add_parser("previsioni", help="1X2 of the next matchday, kept in an archive")
+    prev.add_argument("--storico", default="data/storico/serie_a.csv")
+    prev.add_argument("--cartella", default="previsioni")
+    prev.set_defaults(func=_previsioni)
 
     form = sub.add_parser("formazioni", help="What a weaker starting eleven costs (bookmakers)")
     form.add_argument("--storico", default="data/storico/serie_a.csv")

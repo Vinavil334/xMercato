@@ -1,4 +1,4 @@
-"""Scorers of the current season from the football-data.org API (free plan).
+"""Scorers and fixtures of the current season from the football-data.org API (free plan).
 
 The free plan of football-data.org covers Serie A and lists, for every player who has
 scored or assisted, his goals, assists, penalties and matches played. It needs a free
@@ -77,3 +77,30 @@ def load_scorers(
     """Everyone with a goal or an assist this season (one API call)."""
     query = f"?limit={limit}" + (f"&season={season}" if season else "")
     return parse_scorers(_get(f"/competitions/{competition}/scorers{query}", token))
+
+
+FIXTURE_COLUMNS = ["match_id", "matchday", "utc", "home", "away", "stato"]
+
+
+def parse_matches(payload: dict) -> pd.DataFrame:
+    """Flatten the ``/competitions/{code}/matches`` answer into one row per match."""
+    rows = [
+        {
+            "match_id": m.get("id"),
+            "matchday": m.get("matchday"),
+            "utc": m.get("utcDate"),
+            "home": (m.get("homeTeam") or {}).get("name"),
+            "away": (m.get("awayTeam") or {}).get("name"),
+            "stato": m.get("status"),
+        }
+        for m in payload.get("matches", [])
+    ]
+    out = pd.DataFrame(rows, columns=FIXTURE_COLUMNS)
+    out["utc"] = pd.to_datetime(out["utc"], utc=True)
+    return out
+
+
+def load_matches(token: str, competition: str = "SA", season: int | None = None) -> pd.DataFrame:
+    """Every match of the season, played or not, with its status (one API call)."""
+    query = f"?season={season}" if season else ""
+    return parse_matches(_get(f"/competitions/{competition}/matches{query}", token))

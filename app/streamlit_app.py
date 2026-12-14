@@ -41,6 +41,7 @@ MODELS = {
 # "close to zero" always recedes into the background.
 HEATMAP_ROW = 26  # pixels per team
 MARKET = Path(__file__).resolve().parents[1] / "mercato"
+PREDICTIONS = Path(__file__).resolve().parents[1] / "previsioni"
 
 
 # ----------------------------------------------------------------------------- data
@@ -486,6 +487,9 @@ def classifica() -> None:
         baseline = season.summarise(run(*args, (), (), (), n_sims))
         show_changes(summary, baseline)
 
+    if season_start == live_start:
+        show_next_round()
+
     st.subheader("Classifica finale prevista")
     show_table(summary)
 
@@ -527,6 +531,43 @@ def classifica() -> None:
         "Dati: [football-data.co.uk](https://www.football-data.co.uk). "
         "Codice: [github.com/Vinavil334/xMercato](https://github.com/Vinavil334/xMercato). "
         "Sono stime, non consigli per scommesse."
+    )
+
+
+def show_next_round() -> None:
+    """1X2 of the next matchday, as saved every morning by the "Previsioni" workflow."""
+    path = PREDICTIONS / "prossima_giornata.csv"
+    if not path.exists():
+        return
+    games = pd.read_csv(path)
+    kickoff = pd.to_datetime(games["utc"], utc=True)
+    games = games[kickoff > pd.Timestamp.now(tz="UTC") - pd.Timedelta(hours=3)]
+    if games.empty:
+        return
+    when = pd.to_datetime(games["utc"], utc=True).dt.tz_convert("Europe/Rome")
+    table = pd.DataFrame(
+        {
+            "Quando": when.dt.strftime("%d/%m %H:%M").to_numpy(),
+            "Partita": (games["home"] + " – " + games["away"]).to_numpy(),
+            "1": 100 * games["p_home"].to_numpy(),
+            "X": 100 * games["p_draw"].to_numpy(),
+            "2": 100 * games["p_away"].to_numpy(),
+            "Gol attesi": (
+                games["gol_casa"].map("{:.1f}".format)
+                + " – "
+                + games["gol_trasferta"].map("{:.1f}".format)
+            ).to_numpy(),
+        }
+    )
+    share = {
+        c: st.column_config.ProgressColumn(format="%.0f%%", min_value=0, max_value=100)
+        for c in ("1", "X", "2")
+    }
+    st.subheader(f"Prossima giornata · {int(games['giornata'].iloc[0])}ª")
+    st.dataframe(table, hide_index=True, width="stretch", column_config=share)
+    st.caption(
+        "Probabilità del modello della classifica, aggiornate ogni mattina con i risultati fino al "
+        "giorno prima. Orari italiani."
     )
 
 
