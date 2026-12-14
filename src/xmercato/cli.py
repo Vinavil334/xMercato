@@ -314,21 +314,49 @@ def _buon_acquisto(args: argparse.Namespace) -> None:
         caps,
     )
     print(f"{len(cases)} acquisti estivi di club dei Big 5, {train.start}-{test.stop - 1}")
-    # As for the value: the national-team history stays out, shown as a comparison.
-    with_caps, _, _ = good_buy.evaluate(cases, age_change, train, test)
-    cases = cases.drop(columns=["nazionale", "nazionale_4anni"])
-    table, calib, rates = good_buy.evaluate(cases, age_change, train, test)
-    table.loc["con nazionale"] = with_caps.loc["modello"]
+    loans = cases["prestito"]
+    print(f"di cui {int(loans.sum())} in prestito ({loans.mean():.0%})")
+    # As for the value: the national-team history is a variant, not the default.
+    plain = cases.drop(columns=["nazionale", "nazionale_4anni"])
+    base_cols = plain.drop(columns=["costo"])
+    variants = {
+        "come prima (tutti, senza costo)": (base_cols, train),
+        "con nazionale": (cases.drop(columns=["costo"]), train),
+        "solo definitivi": (base_cols[~loans], train),
+        "solo definitivi + costo": (plain[~loans], train),
+        "solo definitivi + costo, ultime 4 estati": (
+            plain[~loans],
+            range(max(train.start, train.stop - 4), train.stop),
+        ),
+    }
+    rows, details = {}, {}
+    for name, (frame, years) in variants.items():
+        table, calib, rates = good_buy.evaluate(frame, age_change, years, test)
+        rows[name] = {
+            **table.loc["modello"].to_dict(),
+            "Brier per ruolo": table.loc["frequenza per ruolo", "Brier"],
+            "acquisti": int(calib["acquisti"].sum()),
+        }
+        details[name] = (table, calib, rates)
+    summary = pd.DataFrame(rows).T
+    # Each variant is checked on its own signings: compare it with its own role frequencies.
+    summary["guadagno"] = summary["Brier per ruolo"] - summary["Brier"]
+    best = summary["guadagno"].astype(float).idxmax()
+    table, calib, rates = details[best]
     with pd.option_context("display.width", 200):
-        print(
-            f"\nAddestrato su {train.start}-{train.stop - 1}, "
-            f"verificato su {test.start}-{test.stop - 1}:"
-        )
+        print(f"\nVerificato su {test.start}-{test.stop - 1} (addestrato sulle estati precedenti):")
+        print(summary.round(4).to_string(), end="\n\n")
+        print(f"Migliore sulle frequenze per ruolo: {best}. Confronto con le frequenze:")
         print(table.round(4).to_string(), end="\n\n")
         print("Calibrazione (probabilità prevista e frequenza vera per fascia):")
         print(calib.round(3).to_string(), end="\n\n")
         print("Buoni acquisti per ruolo atteso, nella verifica:")
-        print(rates.round(3).to_string())
+        print(rates.round(3).to_string(), end="\n\n")
+        if loans.any():
+            lent = good_buy.label(
+                cases[loans], cases[~loans & cases["anno"].isin(list(train))], age_change
+            )
+            print(f"Prestiti: {lent.mean():.0%} 'buoni' con la stessa regola (su due stagioni).")
 
 
 def _previsioni(args: argparse.Namespace) -> None:

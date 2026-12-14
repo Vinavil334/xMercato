@@ -34,3 +34,18 @@ def test_logistic_fit_recovers_a_signal():
     y = (rng.random(5000) < 1 / (1 + np.exp(-(0.5 + 1.5 * x[:, 1])))).astype(float)
     b = good_buy.fit(x, y, ridge=0.0)
     assert abs(b[1] - 1.5) < 0.15
+
+
+def test_loans_are_moves_back_to_the_seller_within_a_season():
+    from xmercato.models import good_buy as gb
+
+    transfers = pd.DataFrame(
+        {
+            "player_id": [1, 1, 2, 3, 3],
+            "transfer_date": ["2022-07-10", "2023-06-30", "2022-07-15", "2022-07-20", "2025-07-01"],
+            "from_club_id": [10, 20, 10, 10, 20],
+            "to_club_id": [20, 10, 30, 20, 10],
+        }
+    )
+    moves = transfers.iloc[[0, 2, 3]]
+    assert gb._loans(transfers, moves).tolist() == [True, False, False]

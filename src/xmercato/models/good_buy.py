@@ -36,6 +36,30 @@ def _value_on(valuations: pd.DataFrame, ids: pd.Series, day: pd.Timestamp) -> np
     return ids.map(v["market_value_in_eur"]).to_numpy(dtype=float)
 
 
+LOAN_DAYS = 400
+
+
+def _loans(transfers: pd.DataFrame, moves: pd.DataFrame) -> pd.Series:
+    """True for each move followed by a move back to the selling club within ``LOAN_DAYS``."""
+    t = transfers.assign(date=pd.to_datetime(transfers["transfer_date"], errors="coerce"))
+    m = moves.assign(date=pd.to_datetime(moves["transfer_date"], errors="coerce")).reset_index(
+        drop=True
+    )
+    back = (
+        m[["player_id", "from_club_id", "to_club_id", "date"]]
+        .reset_index()
+        .merge(
+            t[["player_id", "from_club_id", "to_club_id", "date"]],
+            left_on=["player_id", "to_club_id", "from_club_id"],
+            right_on=["player_id", "from_club_id", "to_club_id"],
+            suffixes=("", "_poi"),
+        )
+    )
+    gap = (back["date_poi"] - back["date"]).dt.days
+    loans = set(back.loc[(gap > 0) & (gap <= LOAN_DAYS), "index"])
+    return pd.Series([i in loans for i in range(len(m))])
+
+
 def signings(
     transfers: pd.DataFrame,
     player_seasons: pd.DataFrame,
@@ -60,6 +84,15 @@ def signings(
         ids = moves["player_id"].reset_index(drop=True)
         buyer = moves["to_club_id"].reset_index(drop=True)
         frame = pd.DataFrame({"player_id": ids, "club_id": buyer, "anno": year})
+        # Known on the day: the fee, and whether it is a loan (he went back to the seller
+        # within about a season, which the clubs agreed when they signed).
+        fee = (
+            pd.to_numeric(moves["transfer_fee"], errors="coerce")
+            if "transfer_fee" in moves
+            else None
+        )
+        frame["costo"] = fee.to_numpy(dtype=float) if fee is not None else np.nan
+        frame["prestito"] = _loans(transfers, moves).to_numpy()
         frame["valore"] = _value_on(valuations, ids, day + pd.Timedelta(days=60))
         frame["valore_dopo"] = _value_on(valuations, ids, pd.Timestamp(f"{year + 2}-07-01"))
         frame["eta"] = ((day - ids.map(born)).dt.days / 365.25).to_numpy()
@@ -155,6 +188,10 @@ def design(df: pd.DataFrame) -> np.ndarray:
         (df["slot"] == s).astype(float) for s in ["POR", "DC", "TD", "TS", "TRQ", "ALI", "ATT"]
     ]
     cols += [(df["campionato_club"] == lg).astype(float) for lg in BIG5[1:]]
+    if "costo" in df:
+        fee = df["costo"].fillna(0)
+        cols.append((fee > 0).astype(float))
+        cols.append(np.log((fee + 25_000) / df["valore"].clip(lower=25_000)) * (fee > 0))
     if "nazionale" in df:
         cols.append(np.log1p(df["nazionale"]))
         cols.append(np.log1p(df["nazionale_4anni"]))
