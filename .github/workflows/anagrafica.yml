@@ -12,6 +12,7 @@ on:
       - "src/xmercato/features/player_ids.py"
       - "src/xmercato/features/understat_seasons.py"
       - "src/xmercato/models/projections.py"
+      - "src/xmercato/models/minutes.py"
       - "anagrafica/**"
       - ".github/workflows/anagrafica.yml"
 
