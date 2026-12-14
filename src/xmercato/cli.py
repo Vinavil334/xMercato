@@ -164,7 +164,12 @@ def _anagrafica(args: argparse.Namespace) -> None:
     print(links["metodo"].replace("", "non collegato").value_counts().to_string(), end="\n\n")
     missing = links[links["tm_id"].isna()].head(args.mostra)
     print(f"Non collegati con più xG (primi {len(missing)}):")
-    print(missing[["understat_id", "understat_nome", "giornate", "xg"]].to_string(index=False))
+    print(
+        missing[["understat_id", "understat_nome", "giornate", "xg", "candidato"]].to_string(
+            index=False
+        )
+    )
+    print("(candidato: nome, id Transfermarkt, quota di giornate in comune, somiglianza del nome)")
     dup = player_ids.duplicates(links)
     print(f"\nGiocatori Transfermarkt con più di un id Understat: {dup['tm_id'].nunique()}")
     if len(dup):

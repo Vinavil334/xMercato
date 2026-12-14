@@ -55,3 +55,21 @@ def test_unknown_name_stays_unlinked_until_corrected():
     assert fixed.loc[0, "tm_id"] == 13
     assert fixed.loc[0, "metodo"] == "correzione"
     assert fixed.loc[0, "tm_nome"] == "Marcus Thuram"
+
+
+def test_nickname_linked_on_the_surname():
+    players = pd.concat(
+        [PLAYERS, pd.DataFrame({"player_id": [14], "name": ["Papu Gómez"]})], ignore_index=True
+    )
+    appearances = pd.concat(
+        [APPEARANCES, pd.DataFrame({"game_id": [1, 2], "player_id": [14, 14]})], ignore_index=True
+    )
+    shots = _shots(
+        [
+            [4, "Alejandro Gomez", "2023-09-01 18:00:00", 0.4],
+            [4, "Alejandro Gomez", "2023-09-08", 0.2],
+        ]
+    )
+    links = player_ids.link(shots, appearances, GAMES, players)
+    assert links.loc[0, "tm_id"] == 14
+    assert links.loc[0, "metodo"] == "cognome"

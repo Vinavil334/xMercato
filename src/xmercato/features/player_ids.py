@@ -7,7 +7,9 @@ needs two things:
 * **the same matches**: a player who took a shot in a Serie A match on a given day must
   appear in the Transfermarkt line-ups of a Serie A match that day. Candidates are the
   Transfermarkt players who played on most of the days the Understat player shot;
-* **a similar name**, among those candidates (teammates, mostly).
+* **a similar name**, among those candidates (teammates, mostly). A nickname ("Papu
+  Gómez" for "Alejandro Gomez") is accepted when the surname matches exactly one candidate
+  who played on at least 80% of those days.
 
 The best candidate is kept when its name is close enough and clearly ahead of the second.
 Cases the rule cannot settle go in a hand-kept corrections file (``understat_id,tm_id``),
@@ -20,15 +22,16 @@ from pathlib import Path
 
 import pandas as pd
 
-from xmercato.rose_sync import similarity
+from xmercato.rose_sync import normalise, similarity
 
 MIN_SHARE = 0.6  # share of the Understat player's match days the candidate must have played
 MIN_NAME = 0.75  # name similarity needed for an automatic link
 MARGIN = 0.1  # the best name must beat the second best by this much
+SURNAME_SHARE = 0.8  # for a link on the surname alone (nicknames)
 
 COLUMNS = [
     "understat_id", "understat_nome", "tm_id", "tm_nome", "giornate", "in_comune",
-    "somiglianza", "metodo", "tiri", "xg",
+    "somiglianza", "metodo", "tiri", "xg", "candidato",
 ]  # fmt: skip
 
 
@@ -69,6 +72,11 @@ def tm_days(
     return days[["player_id", "date"]].drop_duplicates().rename(columns={"player_id": "tm_id"})
 
 
+def _surname(name: str) -> str:
+    parts = normalise(name).split()
+    return parts[-1] if parts else ""
+
+
 def read_corrections(path: str | Path | None) -> pd.DataFrame:
     if path is None or not Path(path).exists():
         return pd.DataFrame({"understat_id": pd.Series(dtype=int), "tm_id": pd.Series(dtype=int)})
@@ -85,7 +93,7 @@ def link(
 ) -> pd.DataFrame:
     """One row per Understat player: the linked Transfermarkt player, or none.
 
-    ``metodo`` is "automatico", "correzione" or "" (not linked); ``in_comune`` counts the
+    ``metodo`` is "automatico", "cognome", "correzione" or "" (not linked); ``in_comune`` counts the
     Understat match days on which the Transfermarkt player also played.
     """
     us = understat_days(shots)
@@ -117,11 +125,22 @@ def link(
     ranked = overlap.sort_values(
         ["understat_id", "somiglianza", "in_comune"], ascending=[True, False, False]
     )
+    ranked["cognome"] = [
+        _surname(a) == _surname(b)
+        for a, b in zip(ranked["understat_nome"], ranked["tm_nome"], strict=True)
+    ]
     rank = ranked.groupby("understat_id").cumcount()
     best = ranked[rank == 0].set_index("understat_id")
     second = ranked[rank == 1].set_index("understat_id")["somiglianza"]
     gap = best["somiglianza"] - second.reindex(best.index).fillna(0.0)
     ok = (best["somiglianza"] >= MIN_NAME) & (gap >= MARGIN)
+    # Nicknames ("Papu Gómez" for "Alejandro Gomez"): same surname as exactly one candidate,
+    # who also played on almost every day the Understat player shot.
+    same_surname = ranked[ranked["cognome"]]
+    unique = same_surname.groupby("understat_id").filter(lambda d: len(d) == 1)
+    unique = unique.set_index("understat_id")
+    by_surname = unique[unique["in_comune"] >= SURNAME_SHARE * unique["giornate"]]
+    by_surname = by_surname[~by_surname.index.isin(ok[ok].index)]
 
     out = per_player.copy()
     out["tm_id"] = best["tm_id"].where(ok)
@@ -129,6 +148,22 @@ def link(
     out["in_comune"] = best["in_comune"].where(ok)
     out["somiglianza"] = best["somiglianza"].where(ok)
     out["metodo"] = ok.reindex(out.index, fill_value=False).map({True: "automatico", False: ""})
+    for column in ("tm_id", "tm_nome", "in_comune", "somiglianza"):
+        out.loc[by_surname.index, column] = by_surname[column]
+    out.loc[by_surname.index, "metodo"] = "cognome"
+    # For players left unlinked, the closest candidate, to help write a correction.
+    unlinked = out["metodo"] == ""
+    hint = best.reindex(out.index)
+    out["candidato"] = (
+        hint["tm_nome"].fillna("")
+        + " ("
+        + hint["tm_id"].astype("Int64").astype(str)
+        + ", "
+        + (hint["in_comune"] / out["giornate"]).map("{:.0%}".format)
+        + ", "
+        + hint["somiglianza"].round(2).astype(str)
+        + ")"
+    ).where(unlinked & hint["tm_id"].notna(), "")
 
     if corrections is not None and len(corrections):
         fixed = corrections.set_index("understat_id")["tm_id"]
