@@ -88,6 +88,33 @@ cui il giocatore arriva.
   (trasferimenti pagati) sono pochi e distorti: si vede solo chi è stato venduto.
   Attenzione alle fughe di informazione: il valore di oggi contiene già notizie che le statistiche non vedono.
 
+#### Prima versione: valore tra 12 mesi (14/12/2026)
+
+`src/xmercato/models/value.py`, `uv run xmercato valore`, workflow *Valore*. Ogni 1° luglio dal 2015,
+per ogni giocatore dei campionati di prima divisione con un valore aggiornato negli ultimi nove mesi,
+il modello prevede il valore al 1° luglio successivo (73.099 casi). È una regressione sulla mediana
+della variazione del log del valore. Usa valore attuale, età (un termine per anno), ruolo,
+campionato, quota di minuti e gol+assist per 90 della stagione appena finita, e l'andamento del
+valore nell'anno prima. Stimato sulle estati 2015–2020, verificato sulle 2021–2025 (36.460 casi):
+
+| Fascia di valore | Giocatori | Modello | Uguale, corretto per l'età | Uguale |
+|---|---|---|---|---|
+| Tutti | 36.460 | **32,9%** | 33,3% | 40,0% |
+| Sotto 2 mln | 21.669 | 33,8% | **33,3%** | 40,0% |
+| 2–10 mln | 9.857 | 33,9% | **33,3%** | 42,9% |
+| 10–30 mln | 3.599 | **30,6%** | 33,0% | 38,5% |
+| Oltre 30 mln | 1.335 | **22,2%** | 22,5% | 25,0% |
+
+Errore tipico: mediana dell'errore assoluto in percentuale. **Il riferimento resta quasi imbattuto**:
+il modello guadagna solo tra 10 e 30 milioni (2,4 punti) e altrove pareggia. Il valore di oggi contiene
+già quasi tutto quello che le statistiche di base sanno: più minuti e più gol+assist alzano il
+valore futuro, ma di poco, e i giovani che giocano crescono di più. Una prima versione con la
+regressione sulla media andava peggio del riferimento sotto i 10 milioni, perché molti valori non si
+muovono affatto in un anno.
+
+**Cosa manca:** scadenza del contratto e presenze in nazionale nel tempo (il dataset ha solo quelle
+attuali), forza del club, e il "valore equo oggi".
+
 ### C. Suggerimenti di mercato
 
 Tre passaggi separati, ognuno verificabile da solo.

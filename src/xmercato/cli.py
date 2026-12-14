@@ -33,7 +33,7 @@ from xmercato.evaluation import (
 )
 from xmercato.features import lineup_strength, player_ids, player_seasons, understat_seasons
 from xmercato.ingest import football_data, football_data_org, history, transfermarkt, understat
-from xmercato.models import forecast, minutes, projections
+from xmercato.models import forecast, minutes, projections, value
 from xmercato.recommend import availability, market
 from xmercato.recommend import data as market_data
 from xmercato.sim import season
@@ -233,6 +233,40 @@ def _proiezioni(args: argparse.Namespace) -> None:
     ]
     print("Coefficienti: " + ", ".join(f"{k} {v:+.3f}" for k, v in zip(names, coef, strict=True)))
     print("Errore medio in minuti: " + ", ".join(f"{k} {v:.0f}" for k, v in err.items()))
+
+
+def _valore(args: argparse.Namespace) -> None:
+    data = market_data.load(args.dati)
+    valuations = transfermarkt.load_table("player_valuations", args.tm)
+    years = range(args.scelta_da, args.a + 1)
+    cases = value.snapshots(valuations, data.player_seasons, data.players, years)
+    print(f"{len(cases)} casi (giocatore e 1 luglio), {cases['anno'].min()}-{cases['anno'].max()}")
+    train = range(args.scelta_da, args.da)
+    test = range(args.da, args.a + 1)
+    result = value.evaluate(cases, train, test)
+    table = result.pivot_table(
+        index="fascia", columns="metodo", values="errore tipico %", sort=False
+    ).round(1)
+    counts = result.drop_duplicates("fascia").set_index("fascia")["giocatori"]
+    table.insert(0, "giocatori", counts)
+    with pd.option_context("display.width", 200):
+        print(
+            f"\nValore al 1 luglio dell'anno dopo, stimato su {train.start}-{train.stop - 1}, "
+            f"verificato su {test.start}-{test.stop - 1}."
+        )
+        print("Errore tipico (mediana dell'errore assoluto, in %):")
+        print(table.to_string(), end="\n\n")
+        mln = result.pivot_table(
+            index="fascia", columns="metodo", values="errore medio mln", sort=False
+        ).round(2)
+        print("Errore medio in milioni:")
+        print(mln.to_string())
+    coef = value.fit(cases[cases["anno"].isin(list(train))])
+    print(
+        f"\nCoefficienti principali: log valore {coef[1]:+.3f}, andamento dell'ultimo anno "
+        f"{coef[2]:+.3f}, quota minuti {coef[3]:+.3f}, gol+assist/90 {coef[4]:+.3f}, "
+        f"quota minuti sotto i 23 anni {coef[-1]:+.3f}"
+    )
 
 
 def _dixon_coles(args: argparse.Namespace) -> None:
@@ -529,6 +563,14 @@ def main(argv: list[str] | None = None) -> None:
     proj.add_argument("--da", type=int, default=2019)
     proj.add_argument("--a", type=int, default=2025)
     proj.set_defaults(func=_proiezioni)
+
+    val = sub.add_parser("valore", help="Market value in twelve months, checked on past summers")
+    val.add_argument("--dati", default="data/mercato", help="Output of `xmercato mercato dati`")
+    val.add_argument("--tm", required=True, help="Folder with the Transfermarkt tables (.csv.gz)")
+    val.add_argument("--scelta-da", type=int, default=2015)
+    val.add_argument("--da", type=int, default=2021, help="First summer of the test")
+    val.add_argument("--a", type=int, default=2025, help="Last summer of the test")
+    val.set_defaults(func=_valore)
 
     form = sub.add_parser("formazioni", help="What a weaker starting eleven costs (bookmakers)")
     form.add_argument("--storico", default="data/storico/serie_a.csv")
