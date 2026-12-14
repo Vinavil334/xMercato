@@ -332,15 +332,21 @@ def _buon_acquisto(args: argparse.Namespace) -> None:
     rows, details = {}, {}
     for name, (frame, years) in variants.items():
         table, calib, rates = good_buy.evaluate(frame, age_change, years, test)
-        rows[name] = table.loc["modello"]
+        rows[name] = {
+            **table.loc["modello"].to_dict(),
+            "Brier per ruolo": table.loc["frequenza per ruolo", "Brier"],
+            "acquisti": int(calib["acquisti"].sum()),
+        }
         details[name] = (table, calib, rates)
     summary = pd.DataFrame(rows).T
-    best = summary["Brier"].idxmin()
+    # Each variant is checked on its own signings: compare it with its own role frequencies.
+    summary["guadagno"] = summary["Brier per ruolo"] - summary["Brier"]
+    best = summary["guadagno"].astype(float).idxmax()
     table, calib, rates = details[best]
     with pd.option_context("display.width", 200):
         print(f"\nVerificato su {test.start}-{test.stop - 1} (addestrato sulle estati precedenti):")
         print(summary.round(4).to_string(), end="\n\n")
-        print(f"Migliore per Brier: {best}. Confronto con le frequenze:")
+        print(f"Migliore sulle frequenze per ruolo: {best}. Confronto con le frequenze:")
         print(table.round(4).to_string(), end="\n\n")
         print("Calibrazione (probabilità prevista e frequenza vera per fascia):")
         print(calib.round(3).to_string(), end="\n\n")
