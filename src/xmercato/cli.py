@@ -31,7 +31,7 @@ from xmercato.evaluation import (
     lineups_backtest,
     needs_backtest,
 )
-from xmercato.features import lineup_strength, player_seasons
+from xmercato.features import lineup_strength, player_ids, player_seasons
 from xmercato.ingest import football_data, football_data_org, history, transfermarkt, understat
 from xmercato.models import forecast
 from xmercato.recommend import availability, market
@@ -132,6 +132,48 @@ def _storico(args: argparse.Namespace) -> None:
     )
     print(summary.to_string(), end="\n\n")
     print(f"{len(table)} partite scritte in {out}")
+
+
+def _anagrafica(args: argparse.Namespace) -> None:
+    shots = understat.read_shots(args.tiri)
+    tm = {t: transfermarkt.load_table(t, args.tm) for t in ("appearances", "games", "players")}
+    corrections = player_ids.read_corrections(args.correzioni)
+    links = player_ids.link(shots, tm["appearances"], tm["games"], tm["players"], corrections)
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    links.to_csv(out, index=False)
+
+    days = player_ids.understat_days(shots)
+    days["season"] = days["date"].dt.year - (days["date"].dt.month < 7)
+    days["collegato"] = days["understat_id"].isin(links.loc[links["tm_id"].notna(), "understat_id"])
+    by_season = days.groupby("season").apply(
+        lambda d: pd.Series(
+            {"giocatori": d.groupby("understat_id")["collegato"].first().mean(),
+             "xg": d.loc[d["collegato"], "xg"].sum() / d["xg"].sum()}
+        ),
+        include_groups=False,
+    )  # fmt: skip
+    total = player_ids.coverage(links)
+    print(f"{len(links)} giocatori Understat, collegati: {links['tm_id'].notna().sum()}")
+    print(
+        f"Quota collegata: giocatori {total['giocatori']:.1%}, tiri {total['tiri']:.1%}, "
+        f"xG {total['xg']:.1%}\n"
+    )
+    print("Per stagione:")
+    print((100 * by_season).round(1).to_string(), end="\n\n")
+    print(links["metodo"].replace("", "non collegato").value_counts().to_string(), end="\n\n")
+    missing = links[links["tm_id"].isna()].head(args.mostra)
+    print(f"Non collegati con più xG (primi {len(missing)}):")
+    print(missing[["understat_id", "understat_nome", "giornate", "xg"]].to_string(index=False))
+    dup = player_ids.duplicates(links)
+    print(f"\nGiocatori Transfermarkt con più di un id Understat: {dup['tm_id'].nunique()}")
+    if len(dup):
+        print(
+            dup[["tm_id", "tm_nome", "understat_id", "understat_nome", "metodo"]].to_string(
+                index=False
+            )
+        )
+    print(f"\nScritto {out}")
 
 
 def _dixon_coles(args: argparse.Namespace) -> None:
@@ -406,6 +448,14 @@ def main(argv: list[str] | None = None) -> None:
     storico.add_argument("--out", default="data/storico/serie_a.csv")
     storico.add_argument("--tiri", help="Understat shots archive (.rds); without it, no xG")
     storico.set_defaults(func=_storico)
+
+    ana = sub.add_parser("anagrafica", help="Link Understat players to Transfermarkt players")
+    ana.add_argument("--tiri", required=True, help="Understat shots archive (.rds)")
+    ana.add_argument("--tm", required=True, help="Folder with the Transfermarkt tables (.csv.gz)")
+    ana.add_argument("--correzioni", default="anagrafica/correzioni_understat.csv")
+    ana.add_argument("--out", default="data/anagrafica/understat_tm.csv")
+    ana.add_argument("--mostra", type=int, default=40, help="Unlinked players to list")
+    ana.set_defaults(func=_anagrafica)
 
     form = sub.add_parser("formazioni", help="What a weaker starting eleven costs (bookmakers)")
     form.add_argument("--storico", default="data/storico/serie_a.csv")
