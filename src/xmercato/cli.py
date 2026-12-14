@@ -41,6 +41,7 @@ from xmercato.features import (
 from xmercato.ingest import football_data, football_data_org, history, transfermarkt, understat
 from xmercato.models import forecast, good_buy, league_factors, minutes, projections, value
 from xmercato.recommend import availability, careers, market
+from xmercato.recommend import candidates as candidates_mod
 from xmercato.recommend import data as market_data
 from xmercato.sim import season
 
@@ -535,6 +536,8 @@ def _mercato_suggerisci(args: argparse.Namespace) -> None:
     needs.drop(columns=["profondita", "divario_grezzo"]).to_csv(
         out / f"fabbisogni_{tag}.csv", index=False
     )
+    if args.tm:
+        candidates = _with_good_buy(candidates, parts.squad, data, args.tm, args.ultima)
     candidates.to_csv(out / f"candidati_{tag}.csv", index=False)
     parts.save(out, tag)
     proj = projections.current(data.player_seasons, data.players, int(args.stagione[:4]))
@@ -575,6 +578,36 @@ def _mercato_suggerisci(args: argparse.Namespace) -> None:
     with pd.option_context("display.width", 200, "display.max_colwidth", 120):
         print(top.to_string(index=False), end="\n\n")
     print(f"Scritti {out}/fabbisogni_{tag}.csv e {out}/candidati_{tag}.csv")
+
+
+def _with_good_buy(
+    candidates: pd.DataFrame, squad: pd.DataFrame, data, tm: str, last: int
+) -> pd.DataFrame:
+    """Candidates with the chance of a good buy (bought at market value) and its band."""
+    valuations = transfermarkt.load_table("player_valuations", tm)
+    transfers = transfermarkt.load_table("transfers", tm)
+    snaps = value.snapshots(valuations, data.player_seasons, data.players, range(2015, last))
+    age_change = value.age_baseline(snaps)
+    # Outcomes need two seasons after the summer: the last summer with one is ``last - 1``.
+    cases = good_buy.signings(
+        transfers, data.player_seasons, valuations, data.players, range(2015, last)
+    )
+    beta = good_buy.final_model(cases, age_change)
+    values = squad.assign(v=squad["valore"] * 1e6).groupby("club")["v"]
+    eleventh = values.apply(lambda v: v.nlargest(11).iloc[-1] if v.notna().sum() >= 11 else np.nan)
+    leagues = {name: code for code, name in candidates_mod.LEAGUE_GROUPS.items()}
+    frame = good_buy.candidate_cases(candidates, eleventh, leagues)
+    ok = frame[["valore", "eta", "rapporto_rosa"]].notna().all(axis=1)
+    p = np.full(len(frame), np.nan)
+    p[ok.to_numpy()] = good_buy.predict(good_buy.design(frame[ok]), beta)
+    out = candidates.assign(buon_acquisto=np.round(p, 3))
+    out["fascia_riuscita"] = np.where(ok, good_buy.band(np.nan_to_num(p)), "")
+    print(
+        f"::notice::Buon acquisto: modello su {int((~cases['prestito']).sum())} acquisti "
+        "definitivi; "
+        f"fasce dei candidati {out['fascia_riuscita'].value_counts().to_dict()}"
+    )
+    return out
 
 
 def _mercato_nuovi_risultati(args: argparse.Namespace) -> None:
@@ -820,6 +853,9 @@ def main(argv: list[str] | None = None) -> None:
     sug.add_argument("--ultima", type=int, default=2025, help="Last season with match data")
     sug.add_argument("--per-ruolo", type=int, default=40, help="Candidates per club and slot")
     sug.add_argument("--out", default="mercato")
+    sug.add_argument(
+        "--tm", help="Transfermarkt tables (.csv.gz): adds the chance of a good buy to candidates"
+    )
     sug.add_argument(
         "--storico",
         default="data/storico/serie_a.csv",

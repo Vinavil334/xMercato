@@ -49,3 +49,27 @@ def test_loans_are_moves_back_to_the_seller_within_a_season():
     )
     moves = transfers.iloc[[0, 2, 3]]
     assert gb._loans(transfers, moves).tolist() == [True, False, False]
+
+
+def test_candidate_cases_and_bands():
+    from xmercato.models import good_buy as gb
+
+    cand = pd.DataFrame(
+        {
+            "valore_mln": [10.0, 2.0],
+            "eta": [24.0, 31.0],
+            "club": ["Inter", "Lecce"],
+            "minuti_quota": [0.8, 0.1],
+            "gol": [8, 0],
+            "assist": [4, 0],
+            "campionato_2025_26": ["Liga", "GR1"],
+            "ruolo_previsto": ["titolare", "riserva"],
+            "slot": ["ATT", "DC"],
+        }
+    )
+    frame = gb.candidate_cases(cand, pd.Series({"Inter": 20e6, "Lecce": 1e6}), {"Liga": "ES1"})
+    assert frame["rapporto_rosa"].tolist() == [0.5, 2.0]
+    assert frame["campionato_prima"].tolist() == ["ES1", "altro"]
+    assert frame.loc[1, "ga90_prima"] == 0
+    assert gb.design(frame).shape[0] == 2
+    assert gb.band(np.array([0.1, 0.4, 0.7])).tolist() == ["bassa", "media", "alta"]
