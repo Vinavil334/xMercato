@@ -225,7 +225,21 @@ def _proiezioni(args: argparse.Namespace) -> None:
         print(pd.DataFrame(rows).to_string(index=False))
 
     test = range(args.da, args.a + 1)
-    coef, err, n = minutes.evaluate(table, train, test)
+    missed = None
+    if (Path(args.tm) / "game_lineups.csv.gz").exists():
+        extra = {
+            t: transfermarkt.load_table(t, args.tm)
+            for t in ("game_lineups", "competitions", "player_valuations")
+        }
+        seasons = player_seasons.build(
+            tm["appearances"], extra["game_lineups"], tm["games"], extra["competitions"],
+            extra["player_valuations"], first_season=args.scelta_da - 3,
+        )  # fmt: skip
+        missed = minutes.absences(seasons)
+        by_season = missed.groupby("season")["assente"].agg(["size", "median"]).round(3)
+        print("\nQuota di partite fuori dai convocati (Serie A), per stagione:")
+        print(by_season.T.to_string())
+    coef, err, n = minutes.evaluate(table, train, test, missed)
     print(
         f"\nMinuti nella stagione dopo, per chi resta in Serie A "
         f"({n} casi, {test.start}-{test.stop - 1}):"

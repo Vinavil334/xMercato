@@ -73,6 +73,11 @@ Sul 2019–2025 (2.505 casi) l'errore medio è di **659 minuti**, contro 690 di 
 della media: meglio, ma di poco. I minuti dipendono da cose che questi dati non vedono, come
 allenatore, concorrenza nel ruolo e infortuni, ed è qui che c'è più margine.
 
+*Storico infortuni (15/12/2026).* I dati gratuiti non hanno gli infortuni passati; il segnale più vicino
+è la quota di partite di campionato in cui il giocatore non era tra i convocati (in mediana circa il 30%
+a stagione: infortuni, squalifiche, scelte tecniche). Aggiunta al modello, stagione scorsa e media di tre,
+non cambia nulla: errore 659 minuti con e senza. Resta fuori dal modello e nella verifica come confronto.
+
 **Cosa manca:** gli altri campionati con i loro coefficienti, e minuti che tengano conto della rosa in
 cui il giocatore arriva.
 

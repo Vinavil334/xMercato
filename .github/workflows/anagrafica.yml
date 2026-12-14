@@ -30,7 +30,7 @@ jobs:
       - name: Scarica i dati
         run: |
           mkdir -p "$RUNNER_TEMP/tm"
-          for t in appearances games players; do
+          for t in appearances games players game_lineups competitions player_valuations; do
             curl -fsSL --retry 3 -o "$RUNNER_TEMP/tm/$t.csv.gz" \
               "https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/$t.csv.gz"
           done
