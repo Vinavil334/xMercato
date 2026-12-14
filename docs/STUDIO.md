@@ -433,6 +433,19 @@ AUC 0,598 invece di 0,602, Brier 0,232 invece di 0,231. Restano fuori.
 **Cosa manca:** ricalibrare sulle estati più recenti, separare i prestiti, usare le proiezioni (fase 2)
 per i giocatori che arrivano dalla Serie A, e portare la probabilità sui candidati dell'app.
 
+## Previsioni della prossima giornata, alla prova
+
+Ogni mattina il workflow *Previsioni* salva le probabilità 1X2 della giornata successiva (modello dei
+gol con Dixon-Coles, stagione in corso più le due precedenti). Una partita si congela al calcio d'inizio:
+`previsioni/archivio.csv` tiene quello che il modello diceva *prima*. Quando il risultato è nello storico,
+`previsioni/verifica.csv` lo confronta con l'esito e con le quote di chiusura dei bookmaker (margine tolto),
+e la pagina *Previsioni* dell'app ne mostra il riepilogo.
+
+Le partite di questa stagione giocate prima della prima previsione pubblicata (14/12/2026) sono
+**ricostruite** una volta sola, settimana per settimana, usando solo i risultati precedenti. Sono
+marcate come tali e si possono escludere nella pagina: sono oneste nel metodo, ma non sono state
+pubblicate prima delle partite.
+
 ## Domande aperte
 
 1. **Quanto tempo a settimana?** La roadmap ipotizza 5-6 ore.

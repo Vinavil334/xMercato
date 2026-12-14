@@ -18,7 +18,13 @@ from xmercato.models import forecast, poisson
 
 COLUMNS = [
     "match_id", "giornata", "utc", "home", "away", "p_home", "p_draw", "p_away",
-    "gol_casa", "gol_trasferta", "previsto_il",
+    "gol_casa", "gol_trasferta", "previsto_il", "tipo",
+]  # fmt: skip
+PUBLISHED, REBUILT = "pubblicata", "ricostruita"
+CHECK_COLUMNS = [
+    "utc", "giornata", "home", "away", "tipo", "previsto_il", "p_home", "p_draw", "p_away",
+    "p_home_book", "p_draw_book", "p_away_book", "home_goals", "away_goals", "esito",
+    "previsto", "log_loss", "log_loss_book",
 ]  # fmt: skip
 
 
@@ -59,6 +65,7 @@ def predict(
             "gol_casa": lam[:, 0].round(2),
             "gol_trasferta": lam[:, 1].round(2),
             "previsto_il": now.isoformat(timespec="minutes"),
+            "tipo": PUBLISHED,
         }
     )[COLUMNS]
 
@@ -69,13 +76,65 @@ def update_archive(
     """Add ``new`` to the archive; a match already there is replaced only before kick-off."""
     if archive is None or archive.empty:
         return new.copy()
-    archive = archive.copy()
+    archive = archive.reindex(columns=COLUMNS)
+    archive["tipo"] = archive["tipo"].fillna(PUBLISHED)
     kickoff = pd.to_datetime(archive["utc"], utc=True)
     frozen = archive[kickoff <= now]
     keep = archive[(kickoff > now) & ~archive["match_id"].isin(new["match_id"])]
     fresh = new[~new["match_id"].isin(frozen["match_id"])]
     out = pd.concat([frozen, keep, fresh], ignore_index=True)
     return out.sort_values(["utc", "match_id"], ignore_index=True)[COLUMNS]
+
+
+def backfill(
+    history: pd.DataFrame,
+    season: int,
+    before: pd.Timestamp,
+    config: forecast.ModelConfig = forecast.GOALS,
+) -> pd.DataFrame:
+    """Predictions rebuilt for the matches of ``season`` played before ``before``.
+
+    Each week is predicted from the matches played before it only, as the daily workflow
+    would have done; rows are marked "ricostruita" so they are never passed off as
+    predictions published at the time.
+    """
+    if before.tzinfo is not None:
+        before = before.tz_convert(None)
+    matches = history[(history["season"] == season) & (history["date"] < before)]
+    if matches.empty:
+        return pd.DataFrame(columns=COLUMNS)
+    out = []
+    matches = matches.assign(week=matches["date"].dt.to_period("W-MON"))
+    every = set(matches["home"]) | set(matches["away"])
+    for _, week in matches.groupby("week", sort=True):
+        strengths = forecast.fit_as_of(history, season, week["date"].min(), config, every)
+        lam = np.array(
+            [
+                strengths.expected_goals(h, a)
+                for h, a in zip(week["home"], week["away"], strict=True)
+            ]
+        )
+        probs = poisson.outcome_probabilities(lam[:, 0], lam[:, 1], rho=strengths.rho)
+        out.append(
+            pd.DataFrame(
+                {
+                    "utc": week["date"].dt.tz_localize("UTC").to_numpy(),
+                    "home": week["home"].to_numpy(),
+                    "away": week["away"].to_numpy(),
+                    "p_home": probs[:, 0].round(4),
+                    "p_draw": probs[:, 1].round(4),
+                    "p_away": probs[:, 2].round(4),
+                    "gol_casa": lam[:, 0].round(2),
+                    "gol_trasferta": lam[:, 1].round(2),
+                    "previsto_il": (week["date"].min() - pd.Timedelta(days=1)).strftime("%Y-%m-%d"),
+                    "tipo": REBUILT,
+                }
+            )
+        )
+    rebuilt = pd.concat(out, ignore_index=True).sort_values("utc", ignore_index=True)
+    rebuilt["match_id"] = -(rebuilt.index + 1)  # no football-data.org id: negative, never clash
+    rebuilt["giornata"] = pd.NA
+    return rebuilt[COLUMNS]
 
 
 def scored(archive: pd.DataFrame, history: pd.DataFrame) -> pd.DataFrame:
