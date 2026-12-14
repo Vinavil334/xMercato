@@ -86,7 +86,9 @@ _CSS = """
   .xm-card-label { font-size: 0.66rem; }
   .xm-card-value { font-size: 1.35rem; }
   .xm-card-note { font-size: 0.75rem; }
-  [data-testid="stMainBlockContainer"] { padding-left: 0.8rem; padding-right: 0.8rem; padding-top: 4rem; }
+  [data-testid="stMainBlockContainer"] {
+    padding-left: 0.8rem; padding-right: 0.8rem; padding-top: 4rem;
+  }
 }
 </style>
 """
