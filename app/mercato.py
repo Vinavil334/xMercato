@@ -17,7 +17,7 @@ import streamlit as st
 
 from xmercato import app_style, publish
 from xmercato.ingest.football_data_org import ATTRIBUTION
-from xmercato.recommend import availability, market
+from xmercato.recommend import availability, careers, market
 from xmercato.recommend.slots import LABELS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -125,7 +125,23 @@ def needs_table(needs: pd.DataFrame) -> None:
     )  # fmt: skip
 
 
-def candidates_table(candidates: pd.DataFrame, proj: pd.Series) -> None:
+@st.cache_data
+def load_level(tag: str) -> pd.Series:
+    """Goals + assists per 90 of last season, at Serie A level, by Transfermarkt id."""
+    if not (FOLDER / f"carriere_{tag}.csv").exists():
+        return pd.Series(dtype=float)
+    players, _ = careers.app_players(FOLDER, tag)
+    return players.drop_duplicates("tm_id").set_index("tm_id")["ga90_a"]
+
+
+LEVEL_HELP = (
+    "Gol più assist ogni 90 minuti nell'ultima stagione, riportati al livello della Serie A con "
+    "i coefficienti di campionato (da chi si è spostato tra quel campionato e la Serie A). "
+    "Vuoto sotto i 270 minuti."
+)
+
+
+def candidates_table(candidates: pd.DataFrame, proj: pd.Series, level: pd.Series) -> None:
     table = pd.DataFrame(
         {
             "#": candidates["rango"],
@@ -139,6 +155,7 @@ def candidates_table(candidates: pd.DataFrame, proj: pd.Series) -> None:
             "Minuti 25/26": 100 * candidates["minuti_quota"],
             "Gol": candidates["gol"],
             "Assist": candidates["assist"],
+            "G+A/90 livello A": candidates["tm_id"].map(level),
             "G+A/90 previsti": candidates["tm_id"].map(proj),
             "Contratto": candidates["scadenza"].replace("nan", ""),
             "Stato": candidates["stato"],
@@ -167,6 +184,7 @@ def candidates_table(candidates: pd.DataFrame, proj: pd.Series) -> None:
             ),
             "Scheda": st.column_config.LinkColumn(display_text="Transfermarkt"),
             "G+A/90 previsti": st.column_config.NumberColumn(format="%.2f", help=PROJECTION_HELP),
+            "G+A/90 livello A": st.column_config.NumberColumn(format="%.2f", help=LEVEL_HELP),
         },
     )  # fmt: skip
 
@@ -464,7 +482,7 @@ with tab_candidates:
     if shown.empty:
         st.info("Nessun candidato con questi filtri.")
     else:
-        candidates_table(shown, proj)
+        candidates_table(shown, proj, load_level(tag))
     if out.any():
         names = ", ".join(here.loc[out, "giocatore"])
         st.caption(f"Tolti perché infortunati oltre la finestra: {names}.")

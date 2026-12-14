@@ -446,6 +446,18 @@ Le partite di questa stagione giocate prima della prima previsione pubblicata (1
 marcate come tali e si possono escludere nella pagina: sono oneste nel metodo, ma non sono state
 pubblicate prima delle partite.
 
+## Coefficienti di campionato
+
+Quanto valgono in Serie A i gol + assist ogni 90 minuti fatti altrove: dai giocatori passati tra un
+campionato e la Serie A in stagioni consecutive (almeno 900 minuti in entrambe), il rapporto tra il loro
+G+A/90 dopo e prima, diviso per lo stesso rapporto di chi è rimasto in Serie A (età, ritorno verso la
+media dopo un'annata buona, che è spesso quando un club compra). Valgono anche le uscite dalla Serie A,
+rovesciate. Ogni coefficiente è avvicinato a 1 in base a quanti spostamenti lo sostengono (peso di 15
+spostamenti). Un campionato senza coefficiente prende quello tipico dei campionati minori. Il file
+`mercato/coefficienti_campionati_<finestra>.csv` si rifà a ogni aggiornamento del mercato, con la verifica
+sugli arrivi delle ultime due stagioni nel riepilogo del workflow. Le pagine Mercato (colonna *G+A/90
+livello A*), Giocatori e Confronto usano i numeri riportati alla Serie A.
+
 ## Simulatore di mercato
 
 La pagina *Simulatore* toglie e aggiunge giocatori alla rosa di una squadra e rifà tre conti:
