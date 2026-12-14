@@ -105,7 +105,13 @@ last = seasons.iloc[-1] if len(seasons) else None
 app_style.cards(
     [
         ("Valore", f"{me['valore']:.1f} mln" if pd.notna(me["valore"]) else "n.d.", "Transfermarkt", "neutro"),
-        ("G+A/90 previsti", f"{me['ga90_previsti']:.2f}" if pd.notna(me["ga90_previsti"]) else "n.d.", "in Serie A, questa stagione" if pd.notna(me["ga90_previsti"]) else "solo per chi ha giocato in Serie A", "bene"),
+        (
+            ("G+A/90 previsti", f"{me['ga90_previsti']:.2f}", "in Serie A, questa stagione", "bene")
+            if pd.notna(me["ga90_previsti"])
+            else ("G+A/90 livello A", f"{me['ga90_a']:.2f}", "ultima stagione, riportata alla Serie A", "bene")
+            if pd.notna(me["ga90_a"])
+            else ("G+A/90 previsti", "n.d.", "meno di 270 minuti nell'ultima stagione", "bene")
+        ),
         ("Minuti", f"{last['minuti']:,.0f}".replace(",", ".") if last is not None else "n.d.", f"{season_label(int(last['stagione']))}, {last['quota_minuti']:.0%} di quelli della squadra" if last is not None else "", "neutro"),
         ("Gol + assist", f"{last['gol']:.0f} + {last['assist']:.0f}" if last is not None else "n.d.", f"{season_label(int(last['stagione']))}, in campionato" if last is not None else "", "neutro"),
     ]
@@ -151,7 +157,7 @@ else:
     st.link_button("Profilo su Transfermarkt", TM_URL.format(tm_id))
 
 st.subheader("Giocatori simili")
-alike = careers.similar(players, tm_id)
+alike = careers.similar(players.assign(ga90=players["ga90_a"]), tm_id)
 if alike.empty:
     st.write("Nessun giocatore dello stesso ruolo da confrontare.")
 else:
@@ -165,7 +171,7 @@ else:
                 "Età": alike["eta"].round(0),
                 "Valore": alike["valore"],
                 "Quota minuti": 100 * alike["quota_minuti"],
-                "G+A/90": alike["ga90"],
+                "G+A/90 livello A": alike["ga90"],
             }
         ),
         hide_index=True,
@@ -179,10 +185,10 @@ else:
             "Quota minuti": st.column_config.ProgressColumn(
                 format="%.0f%%", min_value=0, max_value=100
             ),
-            "G+A/90": st.column_config.NumberColumn(format="%.2f"),
+            "G+A/90 livello A": st.column_config.NumberColumn(format="%.2f"),
         },
     )
     st.caption(
         "Stesso ruolo; vicini per età, valore (conta di più), quota di minuti e gol + assist "
-        "ogni 90 nell'ultima stagione. Seleziona una riga per aprire la sua scheda."
+        "ogni 90 nell'ultima stagione, riportati al livello della Serie A. Seleziona una riga per aprire la sua scheda."
     )

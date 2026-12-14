@@ -19,6 +19,15 @@ COLUMNS = [
 ]  # fmt: skip
 
 
+def league_label(ids: pd.Series, competitions: pd.DataFrame | None) -> pd.Series:
+    """Name shown for each competition id: the app's groups, else the Transfermarkt name."""
+    league = ids.map(LEAGUE_GROUPS)
+    if competitions is not None and "name" in competitions:
+        named = competitions.set_index("competition_id")["name"].str.replace("-", " ").str.title()
+        league = league.fillna(ids.map(named))
+    return league.fillna(ids)
+
+
 def careers(
     player_seasons: pd.DataFrame,
     clubs: pd.DataFrame,
@@ -32,16 +41,13 @@ def careers(
         & (player_seasons["season"] >= since)
     ]
     names = clubs.set_index("club_id")["name"]
-    league = rows["competition_id"].map(LEAGUE_GROUPS)
-    if competitions is not None and "name" in competitions:
-        named = competitions.set_index("competition_id")["name"].str.replace("-", " ").str.title()
-        league = league.fillna(rows["competition_id"].map(named))
+    league = league_label(rows["competition_id"], competitions)
     out = pd.DataFrame(
         {
             "tm_id": rows["player_id"].astype(int),
             "stagione": rows["season"].astype(int),
             "club": rows["club_id"].map(names).fillna(""),
-            "campionato": league.fillna(rows["competition_id"]),
+            "campionato": league,
             **{
                 c: rows[c]
                 for c in ("partite", "titolare", "minuti", "partite_club", "gol", "assist")
@@ -203,6 +209,22 @@ def app_players(folder: Path, tag: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     # League and club of the season those numbers come from (may differ from today's).
     for col, name in (("campionato", "campionato_ultima"), ("club", "club_ultima")):
         players[name] = players["tm_id"].map(last[col]) if len(last) else np.nan
+    # Goals + assists turned to Serie A level with the league factors, where there are some.
+    coef = folder / f"coefficienti_campionati_{tag}.csv"
+    players["fattore_lega"] = np.nan
+    if coef.exists():
+        factors = pd.read_csv(coef).drop_duplicates("campionato").set_index("campionato")["fattore"]
+        league = players["campionato_ultima"].astype("string").str.split(" / ").str[-1]
+        players["fattore_lega"] = factors.reindex(league.to_numpy()).to_numpy(dtype=float)
+        # A league with no factor is a minor one: the typical factor of the minor leagues.
+        big = {"Serie A", "Premier League", "Liga", "Bundesliga", "Ligue 1"}
+        minor = factors[~factors.index.isin(big)]
+        if len(minor):
+            unknown = players["fattore_lega"].isna() & league.notna().to_numpy()
+            players.loc[unknown, "fattore_lega"] = float(minor.median())
+    scale = players["fattore_lega"].fillna(1.0)
+    for col in ("ga90", "gol90", "assist90"):
+        players[f"{col}_a"] = players[col] * scale
     proj = folder / f"proiezioni_{tag}.csv"
     if proj.exists():
         players["ga90_previsti"] = players["tm_id"].map(

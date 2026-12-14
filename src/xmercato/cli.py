@@ -39,7 +39,7 @@ from xmercato.features import (
     understat_seasons,
 )
 from xmercato.ingest import football_data, football_data_org, history, transfermarkt, understat
-from xmercato.models import forecast, good_buy, minutes, projections, value
+from xmercato.models import forecast, good_buy, league_factors, minutes, projections, value
 from xmercato.recommend import availability, careers, market
 from xmercato.recommend import data as market_data
 from xmercato.sim import season
@@ -522,6 +522,26 @@ def _mercato_suggerisci(args: argparse.Namespace) -> None:
         since=int(args.stagione[:4]) - 7,
     ).to_csv(out / f"carriere_{tag}.csv", index=False)
     info["carriere"] = True
+    after = range(args.ultima - 5, args.ultima + 1)
+    factors = league_factors.fit(data.player_seasons, after)
+    factors.insert(
+        1,
+        "campionato",
+        careers.league_label(
+            factors["competition_id"], pd.read_csv(leagues) if leagues.exists() else None
+        ),
+    )
+    factors.to_csv(out / f"coefficienti_campionati_{tag}.csv", index=False)
+    check = league_factors.evaluate(
+        data.player_seasons, range(args.ultima - 7, args.ultima - 1), [args.ultima - 1, args.ultima]
+    )
+    print(
+        f"::notice::Coefficienti di campionato: {check['arrivi']} arrivi in Serie A "
+        "nelle ultime due stagioni, "
+        f"errore su G+A/90 {check['errore_con']:.3f} con i coefficienti, "
+        f"{check['errore_senza']:.3f} senza"
+    )
+    print(factors[factors["spostamenti"] >= 10].to_string(index=False), end="\n\n")
     (out / f"info_{tag}.json").write_text(json.dumps(info, indent=2) + "\n")
     top = needs[needs["rango"] <= 2][["club", "slot", "punteggio", "motivo"]]
     with pd.option_context("display.width", 200, "display.max_colwidth", 120):

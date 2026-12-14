@@ -148,7 +148,9 @@ if not picked:
     st.info("Scegli da uno a tre giocatori del ruolo.")
     st.stop()
 
-long = careers.percentiles(players, picked, slot)
+# Goals and assists at Serie A level, so that players of different leagues compare.
+level = players.assign(gol90=players["gol90_a"], assist90=players["assist90_a"])
+long = careers.percentiles(level, picked, slot)
 short = {t: names[t].split(" · ")[0] for t in picked}
 chart_col, table_col = st.columns([3, 2])
 chart_col.altair_chart(radar(long, short), width="content")
@@ -171,7 +173,8 @@ cells = pd.DataFrame(
 table_col.dataframe(cells, width="stretch")
 table_col.caption(
     "Valore dell'ultima stagione e percentile nel ruolo (50° = a metà). Minuti e Da titolare "
-    "sono quote delle partite della squadra; Gol, Assist per 90 minuti, vuoti sotto i 270 minuti. "
+    "sono quote delle partite della squadra; Gol, Assist per 90 minuti riportati al livello della "
+    "Serie A con i coefficienti di campionato, vuoti sotto i 270 minuti. "
     "G+A/90 previsti solo per chi ha giocato in Serie A; una misura mancante è disegnata al "
     "centro. Mancano misure difensive: i dati "
     "gratuiti non hanno contrasti, parate o passaggi."
