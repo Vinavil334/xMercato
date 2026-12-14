@@ -10,6 +10,8 @@ on:
   pull_request:
     paths:
       - "src/xmercato/features/player_ids.py"
+      - "src/xmercato/features/understat_seasons.py"
+      - "src/xmercato/models/projections.py"
       - "anagrafica/**"
       - ".github/workflows/anagrafica.yml"
 
@@ -40,6 +42,13 @@ jobs:
           { echo '### Anagrafica'; echo '```'; cat "$RUNNER_TEMP/out.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           body=$(sed -e 's/%/%25/g' "$RUNNER_TEMP/out.txt" | awk '{printf "%s%%0A", $0}')
           echo "::notice title=Anagrafica::${body}"
+      - name: Proiezioni dei giocatori, verifica sul passato
+        run: |
+          uv run xmercato proiezioni --tiri "$RUNNER_TEMP/tiri.rds" --tm "$RUNNER_TEMP/tm" \
+            --out anagrafica-out/serie_a_giocatori_stagioni.csv | tee "$RUNNER_TEMP/proj.txt"
+          { echo '### Proiezioni'; echo '```'; cat "$RUNNER_TEMP/proj.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          body=$(sed -e 's/%/%25/g' "$RUNNER_TEMP/proj.txt" | awk '{printf "%s%%0A", $0}')
+          echo "::notice title=Proiezioni::${body}"
       - uses: actions/upload-artifact@v4
         with:
           name: anagrafica
