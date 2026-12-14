@@ -40,7 +40,7 @@ from xmercato.features import (
 )
 from xmercato.ingest import football_data, football_data_org, history, transfermarkt, understat
 from xmercato.models import forecast, good_buy, minutes, projections, value
-from xmercato.recommend import availability, market
+from xmercato.recommend import availability, careers, market
 from xmercato.recommend import data as market_data
 from xmercato.sim import season
 
@@ -512,6 +512,16 @@ def _mercato_suggerisci(args: argparse.Namespace) -> None:
     proj = projections.current(data.player_seasons, data.players, int(args.stagione[:4]))
     proj.to_csv(out / f"proiezioni_{tag}.csv", index=False)
     info["proiezioni"] = True
+    leagues = Path(args.dati) / "campionati.csv.gz"
+    shown = pd.concat([parts.squad["tm_id"], candidates["tm_id"]])
+    careers.careers(
+        data.player_seasons,
+        data.clubs,
+        pd.read_csv(leagues) if leagues.exists() else None,
+        pd.to_numeric(shown, errors="coerce"),
+        since=int(args.stagione[:4]) - 7,
+    ).to_csv(out / f"carriere_{tag}.csv", index=False)
+    info["carriere"] = True
     (out / f"info_{tag}.json").write_text(json.dumps(info, indent=2) + "\n")
     top = needs[needs["rango"] <= 2][["club", "slot", "punteggio", "motivo"]]
     with pd.option_context("display.width", 200, "display.max_colwidth", 120):

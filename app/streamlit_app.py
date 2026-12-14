@@ -621,6 +621,12 @@ def main() -> None:
             url_path="mercato",
         ),
         st.Page(
+            str(Path(__file__).with_name("giocatore.py")),
+            title="Giocatori",
+            icon=":material/person_search:",
+            url_path="giocatori",
+        ),
+        st.Page(
             str(Path(__file__).with_name("previsioni.py")),
             title="Previsioni",
             icon=":material/fact_check:",
