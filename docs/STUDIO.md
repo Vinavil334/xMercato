@@ -397,6 +397,32 @@ Registro delle scelte, con la data. Si cambia idea aggiungendo una riga, non can
 Rischio da tenere d'occhio: il ruolo atteso è a sua volta una stima. Se è sbagliata, un titolare mancato
 passa per una riserva riuscita. Va verificata a mano su un campione di acquisti noti.
 
+### Prima versione della probabilità di buon acquisto (14/12/2026)
+
+`src/xmercato/models/good_buy.py`, `uv run xmercato buon-acquisto`, workflow *Valore*. Acquisti estivi
+dei club dei Big 5 dal 2015, senza rientri dai prestiti né promozioni dalle giovanili: 3.952 con tutti i
+dati. Come sopra: ruolo atteso dal valore contro l'11° più caro della rosa (titolare se vale almeno
+quanto lui, rotazione se almeno la metà, altrimenti riserva); minuti sulle prime due stagioni, con soglia
+del 40% per i titolari e in proporzione per gli altri (dalle mediane del periodo di addestramento);
+valore dopo due anni almeno quello atteso per l'età (dal modello B). I prestiti, per ora, restano dentro.
+Regressione logistica su ciò che si sapeva il giorno dell'acquisto, addestrata sul 2015–2020 e
+verificata sul 2021–2024 (2.073 acquisti):
+
+| 2021–2024 | Brier | Log loss | AUC |
+|---|---|---|---|
+| Modello | **0,231** | **0,653** | **0,60** |
+| Frequenza per ruolo atteso | 0,235 | 0,664 | 0,58 |
+| Frequenza di base | 0,238 | 0,668 | 0,51 |
+
+Il modello distingue un po' (AUC 0,60), ma poco: il successo di un acquisto dipende soprattutto da ciò
+che questi dati non vedono. Tende a essere ottimista: tra gli acquisti a cui dava il 50–60% ne è riuscito
+il 42%, perché nel 2021–2024 i buoni acquisti sono stati meno che nel periodo di addestramento. Riusciti
+per ruolo atteso: 29% dei titolari, 39% delle rotazioni, 46% delle riserve. Prendere un titolare che
+regga il 40% dei minuti e tenga il valore è il caso più difficile.
+
+**Cosa manca:** ricalibrare sulle estati più recenti, separare i prestiti, usare le proiezioni (fase 2)
+per i giocatori che arrivano dalla Serie A, e portare la probabilità sui candidati dell'app.
+
 ## Domande aperte
 
 1. **Quanto tempo a settimana?** La roadmap ipotizza 5-6 ore.
