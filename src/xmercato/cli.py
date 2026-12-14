@@ -266,10 +266,12 @@ def _valore(args: argparse.Namespace) -> None:
     print(f"{len(cases)} casi (giocatore e 1 luglio), {cases['anno'].min()}-{cases['anno'].max()}")
     train = range(args.scelta_da, args.da)
     test = range(args.da, args.a + 1)
-    result = value.evaluate(cases, train, test)
-    without = value.evaluate(cases.drop(columns=["nazionale", "nazionale_4anni"]), train, test)
-    without = without[without["metodo"] == "modello"].assign(metodo="senza nazionale")
-    result = pd.concat([result, without], ignore_index=True)
+    # The national-team history made the model slightly worse (docs/STUDIO.md): it stays out
+    # of the model and is shown as a comparison.
+    result = value.evaluate(cases.drop(columns=["nazionale", "nazionale_4anni"]), train, test)
+    with_caps = value.evaluate(cases, train, test)
+    with_caps = with_caps[with_caps["metodo"] == "modello"].assign(metodo="con nazionale")
+    result = pd.concat([result, with_caps], ignore_index=True)
     table = result.pivot_table(
         index="fascia", columns="metodo", values="errore tipico %", sort=False
     ).round(1)
@@ -312,11 +314,11 @@ def _buon_acquisto(args: argparse.Namespace) -> None:
         caps,
     )
     print(f"{len(cases)} acquisti estivi di club dei Big 5, {train.start}-{test.stop - 1}")
+    # As for the value: the national-team history stays out, shown as a comparison.
+    with_caps, _, _ = good_buy.evaluate(cases, age_change, train, test)
+    cases = cases.drop(columns=["nazionale", "nazionale_4anni"])
     table, calib, rates = good_buy.evaluate(cases, age_change, train, test)
-    plain, _, _ = good_buy.evaluate(
-        cases.drop(columns=["nazionale", "nazionale_4anni"]), age_change, train, test
-    )
-    table.loc["senza nazionale"] = plain.loc["modello"]
+    table.loc["con nazionale"] = with_caps.loc["modello"]
     with pd.option_context("display.width", 200):
         print(
             f"\nAddestrato su {train.start}-{train.stop - 1}, "

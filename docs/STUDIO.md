@@ -112,8 +112,15 @@ valore futuro, ma di poco, e i giovani che giocano crescono di più. Una prima v
 regressione sulla media andava peggio del riferimento sotto i 10 milioni, perché molti valori non si
 muovono affatto in un anno.
 
-**Cosa manca:** scadenza del contratto e presenze in nazionale nel tempo (il dataset ha solo quelle
-attuali), forza del club, e il "valore equo oggi".
+**Presenze in nazionale (provate il 14/12/2026, scartate).** Il dataset ha le presenze in nazionale solo
+come sono oggi, ma ha tutte le partite dei grandi tornei per nazionali dal 2012 (3.859 partite, 63.550
+presenze): `features/national.py` conta quelle giocate prima di ogni data, in totale e negli ultimi
+quattro anni. Aggiunte al modello lo peggiorano di poco (errore tipico 33,3% invece di 32,9%; tra 10
+e 30 milioni 31,7% invece di 30,6%), quindi restano fuori; `xmercato valore` mostra il confronto. Il
+valore di mercato le contiene già. **Contratti:** il dataset ha solo la scadenza attuale, non quella
+che c'era a ogni data passata, quindi non si possono verificare sul passato.
+
+**Cosa manca:** forza del club, e il "valore equo oggi".
 
 ### C. Suggerimenti di mercato
 
@@ -419,6 +426,9 @@ che questi dati non vedono. Tende a essere ottimista: tra gli acquisti a cui dav
 il 42%, perché nel 2021–2024 i buoni acquisti sono stati meno che nel periodo di addestramento. Riusciti
 per ruolo atteso: 29% dei titolari, 39% delle rotazioni, 46% delle riserve. Prendere un titolare che
 regga il 40% dei minuti e tenga il valore è il caso più difficile.
+
+Le presenze nei tornei per nazionali prima dell'acquisto (vedi il modello B) non aiutano neanche qui:
+AUC 0,598 invece di 0,602, Brier 0,232 invece di 0,231. Restano fuori.
 
 **Cosa manca:** ricalibrare sulle estati più recenti, separare i prestiti, usare le proiezioni (fase 2)
 per i giocatori che arrivano dalla Serie A, e portare la probabilità sui candidati dell'app.
