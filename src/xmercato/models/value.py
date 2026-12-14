@@ -4,7 +4,8 @@ Every 1 July from 2015, each player with a recent Transfermarkt value is a case:
 his value be on the next 1 July? The model predicts the change in log value from what is
 known on the day: current value, age, role, league, last season's share of minutes and
 goals plus assists per 90, and how the value moved in the previous twelve months.
-It is a ridge regression on hand-built features: easy to read, and with only numpy.
+It is a median (least absolute deviation) regression on hand-built features: easy to
+read, and with only numpy.
 
 The reference to beat is the one named in the roadmap: "stays the same, corrected for
 age", the median change in log value of players of the same age in the training years.
@@ -108,12 +109,22 @@ def _design(df: pd.DataFrame) -> np.ndarray:
     return np.column_stack(cols)
 
 
-def fit(train: pd.DataFrame, ridge: float = 1.0) -> np.ndarray:
+def fit(train: pd.DataFrame, ridge: float = 1.0, iterations: int = 40) -> np.ndarray:
+    """Median (least absolute deviation) ridge regression, by reweighted least squares.
+
+    The median rather than the mean: many values do not move at all in a year, and the
+    error that matters is the typical one, not the squared one that outliers dominate.
+    """
     x = _design(train)
     y = np.log(train["valore_dopo"] / train["valore"]).to_numpy()
     penalty = ridge * np.eye(x.shape[1])
     penalty[0, 0] = 0
-    return np.linalg.solve(x.T @ x + penalty, x.T @ y)
+    w = np.ones(len(y))
+    for _ in range(iterations):
+        xw = x * w[:, None]
+        coef = np.linalg.solve(xw.T @ x + penalty, xw.T @ y)
+        w = 1 / np.maximum(np.abs(y - x @ coef), 0.02)
+    return coef
 
 
 def predict(df: pd.DataFrame, coef: np.ndarray) -> np.ndarray:
