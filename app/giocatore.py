@@ -7,13 +7,16 @@ everyone in the first two.
 
 from __future__ import annotations
 
+import io
+import re
+import unicodedata
 from pathlib import Path
 
 import altair as alt
 import pandas as pd
 import streamlit as st
 
-from xmercato import app_style
+from xmercato import app_style, share_card
 from xmercato.recommend import careers
 from xmercato.recommend.slots import LABELS
 
@@ -51,6 +54,17 @@ def small_chart(seasons: pd.DataFrame, field: str, title: str, fmt: str, kind: s
             color=GREEN, filled=True, size=70
         )
     return mark.properties(title=alt.Title(title, anchor="start", fontSize=14), height=200)
+
+
+@st.cache_data(max_entries=200)
+def share_image(name, club, chips, stats, seasons_json) -> bytes:
+    seasons = pd.read_json(io.StringIO(seasons_json))
+    return share_card.player_card(name, club, list(chips), list(stats), seasons)
+
+
+def slugify(text: str) -> str:
+    plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-")
 
 
 def open_similar() -> None:
@@ -102,7 +116,7 @@ if expiry:
 app_style.hero(me["giocatore"], str(me["club"]), kicker="xMercato · Giocatori", chips=chips)
 
 last = seasons.iloc[-1] if len(seasons) else None
-app_style.cards(
+card_items = (
     [
         ("Valore", f"{me['valore']:.1f} mln" if pd.notna(me["valore"]) else "n.d.", "Transfermarkt", "neutro"),
         (
@@ -116,6 +130,7 @@ app_style.cards(
         ("Gol + assist", f"{last['gol']:.0f} + {last['assist']:.0f}" if last is not None else "n.d.", f"{season_label(int(last['stagione']))}, in campionato" if last is not None else "", "neutro"),
     ]
 )  # fmt: skip
+app_style.cards(card_items)
 
 if seasons.empty:
     st.info("Nessuna stagione di campionato nei dati per questo giocatore.")
@@ -154,7 +169,20 @@ else:
                 "Valore a fine stagione": st.column_config.NumberColumn(format="%.1f mln")
             },
         )
-    st.link_button("Profilo su Transfermarkt", TM_URL.format(tm_id))
+    left, right = st.columns(2)
+    left.link_button("Profilo su Transfermarkt", TM_URL.format(tm_id), width="stretch")
+    right.download_button(
+        "Scarica la scheda come immagine",
+        data=share_image(
+            me["giocatore"], str(me["club"]), tuple(chips),
+            tuple((label, value) for label, value, _, _ in card_items),
+            seasons[["stagione", "quota_minuti", "valore_fine"]].to_json(),
+        ),
+        file_name=f"xmercato-{slugify(me['giocatore'])}.png",
+        mime="image/png",
+        width="stretch",
+        help="Un'immagine 1200×630 da condividere, con i numeri principali e due grafici",
+    )  # fmt: skip
 
 st.subheader("Giocatori simili")
 alike = careers.similar(players.assign(ga90=players["ga90_a"]), tm_id)

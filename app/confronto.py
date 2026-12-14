@@ -98,7 +98,7 @@ def radar(long: pd.DataFrame, names: dict[int, str]) -> alt.LayerChart:
             ],
         )
     )
-    return (rings + lines + text + areas + outlines + dots).properties(width=460, height=460)
+    return (rings + lines + text + areas + outlines + dots).properties(width=350, height=350)
 
 
 def raw_value(field_label: str, value: float) -> str:
