@@ -42,7 +42,7 @@ from xmercato.ingest import football_data, football_data_org, history, transferm
 from xmercato.models import forecast, good_buy, league_factors, minutes, projections, value
 from xmercato.recommend import availability, careers, market
 from xmercato.recommend import data as market_data
-from xmercato.sim import season
+from xmercato.sim import race, season
 
 
 def _simulate(args: argparse.Namespace) -> None:
@@ -385,6 +385,10 @@ def _previsioni(args: argparse.Namespace) -> None:
             print(f"Giornata {int(new['giornata'].iloc[0])}:")
             print(new[["home", "away", "p_home", "p_draw", "p_away"]].to_string(index=False))
     archive.to_csv(path, index=False)
+    races = folder / "classifica_prevista.csv"
+    race.update(
+        pd.read_csv(races) if races.exists() else None, past, season, now.tz_convert(None)
+    ).to_csv(races, index=False)
     checked = predictions.scored(archive, past)
     if checked.empty:
         return

@@ -214,6 +214,8 @@ def league_table(summary: pd.DataFrame) -> pd.DataFrame:
             "Punti attesi": summary["exp_points"].to_numpy(),
             "Scudetto": 100 * summary["p_title"].to_numpy(),
             "Prime 4": 100 * summary["p_top4"].to_numpy(),
+            "Europa (5°)": 100 * summary["p_europa"].to_numpy(),
+            "Conference (6°)": 100 * summary["p_conference"].to_numpy(),
             "Retrocessione": 100 * summary["p_relegation"].to_numpy(),
         }
     )
@@ -239,7 +241,12 @@ def show_table(summary: pd.DataFrame) -> None:
                 width=110, format="%.1f", help="Media dei punti finali nelle stagioni simulate"
             ),
             "Scudetto": share("Probabilità di finire al primo posto"),
-            "Prime 4": share("Probabilità di finire tra le prime quattro"),
+            "Prime 4": share("Probabilità di finire tra le prime quattro (Champions League)"),
+            "Europa (5°)": share(
+                "Probabilità di finire quinta. Senza contare la Coppa Italia e un eventuale posto "
+                "in più dato dall'UEFA, che a maggio possono spostare i posti europei"
+            ),
+            "Conference (6°)": share("Probabilità di finire sesta (vedi Europa)"),
             "Retrocessione": share("Probabilità di finire tra le ultime tre"),
         },
     )
@@ -478,6 +485,7 @@ def classifica() -> None:
     )
     table = run(*args, *scenario, n_sims)
     summary = season.summarise(table)
+    summary["p_europa"], summary["p_conference"] = table["pos_5"], table["pos_6"]
     has_scenario = any(scenario)
     with top:
         headline(season.summarise(run(*args, (), (), (), n_sims)), len(played), len(todo), as_of)
@@ -492,6 +500,9 @@ def classifica() -> None:
 
     st.subheader("Classifica finale prevista")
     show_table(summary)
+
+    if season_start == live_start:
+        show_races()
 
     st.subheader("Dove può finire ogni squadra")
     st.altair_chart(position_heatmap(table), width="stretch", height=HEATMAP_ROW * len(table) + 110)
@@ -531,6 +542,70 @@ def classifica() -> None:
         "Dati: [football-data.co.uk](https://www.football-data.co.uk). "
         "Codice: [github.com/Vinavil334/xMercato](https://github.com/Vinavil334/xMercato). "
         "Sono stime, non consigli per scommesse."
+    )
+
+
+RACES = {
+    "Scudetto": "p_scudetto",
+    "Champions League": "p_champions",
+    "Europa League (5°)": "p_europa",
+    "Conference League (6°)": "p_conference",
+    "Retrocessione": "p_retrocessione",
+    "Punti attesi": "punti_attesi",
+}
+
+
+def show_races() -> None:
+    """How the races moved during the season, from the daily snapshots of the workflow."""
+    path = PREDICTIONS / "classifica_prevista.csv"
+    if not path.exists():
+        return
+    history = pd.read_csv(path, parse_dates=["data"])
+    if history["data"].nunique() < 2:
+        return
+    st.subheader("Come sono cambiate le corse")
+    left, right = st.columns([1, 3])
+    label = left.radio("Cosa", list(RACES), label_visibility="collapsed")
+    field = RACES[label]
+    latest = history[history["data"] == history["data"].max()].sort_values(field, ascending=False)
+    default = latest["squadra"].head(4).tolist()
+    teams = right.multiselect(
+        "Squadre", sorted(history["squadra"].unique()), default=default, max_selections=6
+    )
+    data = history[history["squadra"].isin(teams)]
+    if data.empty:
+        return
+    percent = field != "punti_attesi"
+    palette = ["#0e8a5a", "#3b82c4", "#d08a17", "#c2413b", "#7c3aed", "#475569"]
+    chart = (
+        alt.Chart(data)
+        .mark_line(strokeWidth=2, point=alt.OverlayMarkDef(size=40, filled=True))
+        .encode(
+            x=alt.X("data:T", title=None, axis=alt.Axis(format="%d/%m")),
+            y=alt.Y(
+                f"{field}:Q",
+                title=label,
+                axis=alt.Axis(format=".0%" if percent else ".0f"),
+                scale=alt.Scale(zero=percent),
+            ),
+            color=alt.Color(
+                "squadra:N",
+                title=None,
+                scale=alt.Scale(domain=teams, range=palette[: len(teams)]),
+                legend=alt.Legend(orient="top"),
+            ),
+            tooltip=[
+                alt.Tooltip("data:T", title="Giorno", format="%d/%m/%Y"),
+                alt.Tooltip("squadra:N", title="Squadra"),
+                alt.Tooltip(f"{field}:Q", title=label, format=".1%" if percent else ".1f"),
+            ],
+        )
+        .properties(height=300)
+    )
+    st.altair_chart(chart, width="stretch")
+    st.caption(
+        "Una simulazione al giorno con i risultati fino al giorno prima (le settimane prima del "
+        "14/12/2026 sono ricostruite con i risultati di allora)."
     )
 
 
