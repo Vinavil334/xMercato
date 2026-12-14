@@ -121,3 +121,16 @@ def test_injuries_in_the_season_in_progress(monkeypatch):
     assert effect and (effect[0]["Gol fatti"] <= 0).all()
     at.toggle[0].set_value(False).run()
     assert not [d for d in at.dataframe if "Assenti" in d.value.columns]
+
+
+def test_previsioni_page_counts_hits():
+    page = str(Path(APP).with_name("previsioni.py"))
+    at = AppTest.from_file(page, default_timeout=60).run()
+    assert not at.exception
+    if not (Path(APP).parents[1] / "previsioni" / "verifica.csv").exists():
+        return
+    import re
+
+    html = " ".join(h.proto.body for h in at.get("html"))
+    hit = re.search(r"azzeccato</p><p class=\"xm-card-value\">(\d+)%", html)
+    assert hit and int(hit.group(1)) > 20
