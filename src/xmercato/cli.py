@@ -31,9 +31,9 @@ from xmercato.evaluation import (
     lineups_backtest,
     needs_backtest,
 )
-from xmercato.features import lineup_strength, player_ids, player_seasons
+from xmercato.features import lineup_strength, player_ids, player_seasons, understat_seasons
 from xmercato.ingest import football_data, football_data_org, history, transfermarkt, understat
-from xmercato.models import forecast
+from xmercato.models import forecast, projections
 from xmercato.recommend import availability, market
 from xmercato.recommend import data as market_data
 from xmercato.sim import season
@@ -180,6 +180,42 @@ def _anagrafica(args: argparse.Namespace) -> None:
     )
     print("(candidato: nome, id Transfermarkt, quota di giornate in comune, somiglianza del nome)")
     print(f"\nScritto {out}")
+
+
+def _proiezioni(args: argparse.Namespace) -> None:
+    shots = understat.read_shots(args.tiri)
+    tm = {t: transfermarkt.load_table(t, args.tm) for t in ("appearances", "games", "players")}
+    corrections = player_ids.read_corrections(args.correzioni)
+    links = player_ids.link(shots, tm["appearances"], tm["games"], tm["players"], corrections)
+    table = understat_seasons.build(shots, links, tm["appearances"], tm["games"], tm["players"])
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    table.to_csv(out, index=False)
+    found = table.attrs.get("xa_trovato", float("nan"))
+    table = projections.per90(table)
+    print(f"{len(table)} righe giocatore-stagione di Serie A, scritte in {out}")
+    print(f"Passaggi chiave attribuiti a un giocatore: {found:.1%}\n")
+
+    train = range(args.scelta_da, args.scelta_a + 1)
+    rows = []
+    for metric, label in projections.METRICS.items():
+        last = understat_seasons.LAST_FULL_SEASON if metric != "ga" else args.a
+        test = range(args.da, min(args.a, last) + 1)
+        best, grid = projections.tune(table, train, metric)
+        result = projections.evaluate(table, test, metric, best)
+        err = projections.errors(result)
+        gain = 1 - err["Marcel"] / err["come l'anno scorso"]
+        rows.append(
+            {"misura (per 90)": label, "k": best.k, "età": best.age_slope,
+             "verifica": f"{test.start}-{test.stop - 1}", "giocatori": len(result),
+             **err.round(4).to_dict(), "meglio dell'anno scorso": f"{gain:.0%}"}
+        )  # fmt: skip
+    with pd.option_context("display.width", 200):
+        print(
+            f"Impostazioni scelte su {train.start}-{train.stop - 1}, "
+            "errore medio (pesato sui minuti):"
+        )
+        print(pd.DataFrame(rows).to_string(index=False))
 
 
 def _dixon_coles(args: argparse.Namespace) -> None:
@@ -462,6 +498,17 @@ def main(argv: list[str] | None = None) -> None:
     ana.add_argument("--out", default="data/anagrafica/understat_tm.csv")
     ana.add_argument("--mostra", type=int, default=25, help="Unlinked players to list")
     ana.set_defaults(func=_anagrafica)
+
+    proj = sub.add_parser("proiezioni", help="Marcel projections per 90, checked on past seasons")
+    proj.add_argument("--tiri", required=True, help="Understat shots archive (.rds)")
+    proj.add_argument("--tm", required=True, help="Folder with the Transfermarkt tables (.csv.gz)")
+    proj.add_argument("--correzioni", default="anagrafica/correzioni_understat.csv")
+    proj.add_argument("--out", default="data/anagrafica/serie_a_giocatori_stagioni.csv")
+    proj.add_argument("--scelta-da", type=int, default=2016)
+    proj.add_argument("--scelta-a", type=int, default=2018)
+    proj.add_argument("--da", type=int, default=2019)
+    proj.add_argument("--a", type=int, default=2025)
+    proj.set_defaults(func=_proiezioni)
 
     form = sub.add_parser("formazioni", help="What a weaker starting eleven costs (bookmakers)")
     form.add_argument("--storico", default="data/storico/serie_a.csv")

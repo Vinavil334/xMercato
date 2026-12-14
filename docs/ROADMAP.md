@@ -27,7 +27,7 @@ lista dei candidati, non la verifica della classifica.
 | **1. Classifica** | Forza da xG, peso alle partite recenti, Dixon-Coles, stima pre-stagionale dal valore della rosa | 2-3 sett. | *Prima parte fatta:* stagioni precedenti, peso alle partite recenti, neopromosse, xG provati; verifica su 2020–2025 contro i bookmaker in [STUDIO.md](STUDIO.md#verifica-sul-passato-backtest). Dixon-Coles fatto il 14/12/2026. Resta la stima dalla rosa (che ha bisogno della fase 3) |
 | **1b. Simulatore, livello 1** | App Streamlit: classifica simulata, cursori sulla forza delle squadre, risultati forzati | 1-2 sett. | *Costruito e provato in locale.* Manca la pubblicazione online, e la prova con i dati della stagione in corso |
 | **G. Mercato di gennaio** | Fabbisogno per ruolo dalle rose a mano; candidati per somiglianza statistica, età e costo | 2-3 sett. | *Fatta:* pagina Mercato con fabbisogni e candidati per ogni club, verificata sulle finestre 2023–2025 ([STUDIO.md](STUDIO.md#versione-di-gennaio-2027-fase-g)). *Traguardo di gennaio* |
-| **2. Anagrafica e proiezioni** | Collegamento degli ID tra le fonti; tabella giocatore-stagione; Marcel; modello dei minuti; coefficienti di campionato | 4-5 sett. | Almeno il 95% dei minuti di Serie A collegato tra Understat e Transfermarkt (*fatto il 14/12/2026: 99,4% degli xG, vedi [DATI.md](DATI.md#identità-dei-giocatori)*); errore inferiore a "uguale all'anno scorso" |
+| **2. Anagrafica e proiezioni** | Collegamento degli ID tra le fonti; tabella giocatore-stagione; Marcel; modello dei minuti; coefficienti di campionato | 4-5 sett. | Almeno il 95% dei minuti di Serie A collegato tra Understat e Transfermarkt (*fatto il 14/12/2026: 99,4% degli xG, vedi [DATI.md](DATI.md#identità-dei-giocatori)*); errore inferiore a "uguale all'anno scorso" (*fatto per i tassi per 90 in Serie A: −20%*) |
 | **3. Valore** | Valore equo oggi e valore a 12 mesi | 2-3 sett. | Errore per fasce di valore, confrontato con "resta uguale, corretto per l'età" |
 | **4. Mercato** | Plausibilità, probabilità di buon acquisto, incertezza per i campionati con pochi dati, lista per club | 5-6 sett. | Verifica su un'estate passata; curva di calibrazione pubblicata |
 | **5. App completa e simulatore, livello 2** | Pagine giocatore, club e campionato; "e se" sul mercato; aggiornamento settimanale; pagina "come funziona" con le verifiche | 3-4 sett. | App online, dati che si aggiornano da soli. *Traguardo dell'estate* |
@@ -68,6 +68,8 @@ codice: budget iniziali, mercato libero o ad asta, quanto pesa il caso, cosa suc
 
 1. **Pubblicare l'app** su Streamlit Community Cloud (classifica e mercato) e controllare che scarichi la stagione in corso.
 2. **Aggiornare a fine gennaio 2027**: rose dopo il mercato invernale (`xmercato rose riconcilia`, procedura in [DATI.md](DATI.md#aggiornamento-automatico-da-una-lista-delle-rose-attuali)), poi `xmercato mercato suggerisci --finestra estate`.
-3. **Fase 2, proiezioni**: il collegamento tra le fonti è fatto; restano la tabella giocatore-stagione con
-   gli xG, le proiezioni Marcel e il modello dei minuti. È la base della probabilità di buon acquisto,
+3. **Fase 2, proiezioni**: collegamento tra le fonti, tabella giocatore-stagione con gli xG e proiezioni
+   Marcel per 90 minuti fatti (circa il 20% meglio di "come l'anno scorso", vedi
+   [STUDIO.md](STUDIO.md#prima-versione-marcel-in-serie-a-14122026)); restano il modello dei minuti e
+   gli altri campionati. È la base della probabilità di buon acquisto,
    che oggi manca ai candidati.

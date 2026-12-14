@@ -38,6 +38,33 @@ punti attesi. È anche la base naturale del simulatore da usare tra amici.
   riferimenti: "uguale all'anno scorso" e Marcel.
 - **Dubbi:** i minuti sono la parte più difficile (infortuni, allenatore, concorrenza) e pesano più dei tassi.
 
+#### Prima versione: Marcel in Serie A (14/12/2026)
+
+`src/xmercato/models/projections.py`, `uv run xmercato proiezioni` (passo del workflow *Anagrafica*).
+La tabella di partenza è giocatore-stagione di Serie A (`features/understat_seasons.py`): minuti, gol e
+assist da Transfermarkt; tiri, xG, npxG e xA da Understat, tramite il collegamento degli ID (vedi
+[DATI.md](DATI.md#identità-dei-giocatori)). L'xA è l'xG dei tiri serviti: l'archivio dà solo il nome di
+chi ha servito il passaggio, attribuito a un giocatore nel 98,7% dei casi. 7.934 righe dal 2014/15.
+
+Proiezione per 90 minuti: media delle ultime tre stagioni con pesi 5/4/3 per i minuti giocati, più `k`
+minuti alla media del ruolo nella stagione precedente, poi ±1% l'anno prima dei 25 anni e dopo i 29.
+`k` e l'età scelti sul 2016–2018, verifica sulle stagioni dopo, giocatori con almeno 900 minuti, errore
+medio pesato sui minuti:
+
+| Per 90 minuti | k | Verifica | Giocatori | Marcel | Come l'anno scorso | Media del ruolo |
+|---|---|---|---|---|---|---|
+| npxG | 1.350 | 2019–2023 | 1.343 | **0,046** | 0,059 | 0,059 |
+| xA | 2.700 | 2019–2023 | 1.343 | **0,040** | 0,049 | 0,048 |
+| Gol + assist | 3.600 | 2019–2025 | 1.872 | **0,091** | 0,112 | 0,107 |
+
+Marcel sbaglia circa il **20% in meno** di "come l'anno scorso", che a sua volta non batte la semplice
+media del ruolo: una stagione da sola dice poco. Il `k` alto per gol e assist (3.600 minuti, circa
+40 partite) dice quanto sono rumorosi rispetto agli xG. Gli xG si fermano al 2023/24 perché l'archivio
+Understat è fermo; gol e assist arrivano al 2025/26.
+
+**Cosa manca:** i minuti (il pezzo più incerto), gli altri campionati con i loro coefficienti, e il
+collegamento con le pagine del mercato.
+
 ### B. Valore di mercato
 
 - **Cosa prevede:** il valore Transfermarkt, in due versioni: "valore equo oggi" (lo scarto dal valore
