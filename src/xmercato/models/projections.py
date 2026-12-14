@@ -123,7 +123,7 @@ def tune(
     table: pd.DataFrame,
     seasons: Iterable[int],
     metric: str,
-    ks: Iterable[float] = (0, 300, 600, 900, 1350, 1800, 2700, 3600),
+    ks: Iterable[float] = (0, 300, 600, 900, 1350, 1800, 2700, 3600, 5400, 7200),
     slopes: Iterable[float] = (0.0, 0.01, 0.02, 0.04),
 ) -> tuple[Settings, pd.DataFrame]:
     """Grid search of ``k`` and the age slope on ``seasons``; returns the best and the grid."""
