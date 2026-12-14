@@ -268,8 +268,16 @@ di sovrascriverlo: così le correzioni fatte a mano non si perdono per errore.
 Ogni fonte ha i propri ID. Collegarle è un lavoro a sé (fase 2 della roadmap):
 
 - FBref ↔ Transfermarkt: mappa già pronta in `worldfootballR_data` (ferma, da estendere).
-- Understat ↔ Transfermarkt: da costruire con nome normalizzato, data di nascita, squadra e stagione;
-  i casi ambigui vanno in un file di correzioni manuali versionato nella repo.
+- Understat ↔ Transfermarkt: **fatto** (14/12/2026), `xmercato anagrafica`, workflow *Anagrafica*.
+  Chi ha tirato in una partita di Serie A deve risultare in campo quel giorno anche per
+  Transfermarkt: i candidati sono i giocatori presenti in almeno il 60% delle giornate in cui il
+  giocatore Understat ha tirato, e tra questi vince il nome più simile (almeno 0,75, con 0,1 di
+  vantaggio sul secondo). I soprannomi ("Papu Gómez" per "Alejandro Gomez") passano sul cognome,
+  se è di un solo candidato presente in almeno l'80% delle giornate e non già preso da un altro.
+  I casi che la regola non risolve vanno in `anagrafica/correzioni_understat.csv`, che vince sempre.
+  Sull'archivio 2014/15–2024/25: **99,4% degli xG** e 98% dei giocatori collegati; restano fuori
+  una trentina di giocatori, quasi tutti con pochi tiri, che mancano dalle formazioni Transfermarkt.
+  La tabella non sta nella repo: il workflow la rigenera e la tiene come artifact per 30 giorni.
 
 ## Note legali
 

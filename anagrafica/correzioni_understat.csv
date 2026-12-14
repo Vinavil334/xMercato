@@ -1,0 +1,3 @@
+# Collegamenti Understat -> Transfermarkt fatti a mano, per i casi che la regola automatica
+# non risolve (vedi src/xmercato/features/player_ids.py). Vincono sempre su quella.
+understat_id,tm_id,nota
