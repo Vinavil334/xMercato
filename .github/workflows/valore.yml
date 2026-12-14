@@ -8,6 +8,7 @@ on:
   pull_request:
     paths:
       - "src/xmercato/models/value.py"
+      - "src/xmercato/models/good_buy.py"
       - ".github/workflows/valore.yml"
 
 defaults:
@@ -35,3 +36,9 @@ jobs:
           { echo '### Valore'; echo '```'; cat "$RUNNER_TEMP/out.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           body=$(sed -e 's/%/%25/g' "$RUNNER_TEMP/out.txt" | awk '{printf "%s%%0A", $0}')
           echo "::notice title=Valore::${body}"
+      - name: Probabilità di buon acquisto
+        run: |
+          uv run xmercato buon-acquisto --dati data/mercato --tm "$RUNNER_TEMP/tm" | tee "$RUNNER_TEMP/ba.txt"
+          { echo '### Buon acquisto'; echo '```'; cat "$RUNNER_TEMP/ba.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          body=$(sed -e 's/%/%25/g' "$RUNNER_TEMP/ba.txt" | awk '{printf "%s%%0A", $0}')
+          echo "::notice title=Buon acquisto::${body}"
