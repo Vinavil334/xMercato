@@ -76,11 +76,13 @@ jobs:
         if: steps.gate.outputs.go
         run: |
           uv run xmercato mercato suggerisci --storico data/storico/serie_a.csv $SCORERS \
-            | tail -n 45 | tee -a "$GITHUB_STEP_SUMMARY"
+            > "$RUNNER_TEMP/suggerisci.txt"
+          grep '^::notice::' "$RUNNER_TEMP/suggerisci.txt" || true
+          grep -v '^::notice::' "$RUNNER_TEMP/suggerisci.txt" | tail -n 45 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Salva in main
         if: github.ref == 'refs/heads/main' && steps.gate.outputs.go
         run: |
-          if git diff --quiet -- mercato/; then
+          if [ -z "$(git status --porcelain -- mercato/)" ]; then
             echo "Nessuna novità."; exit 0
           fi
           git config user.name "github-actions[bot]"
