@@ -70,6 +70,6 @@ codice: budget iniziali, mercato libero o ad asta, quanto pesa il caso, cosa suc
 2. **Aggiornare a fine gennaio 2027**: rose dopo il mercato invernale (`xmercato rose riconcilia`, procedura in [DATI.md](DATI.md#aggiornamento-automatico-da-una-lista-delle-rose-attuali)), poi `xmercato mercato suggerisci --finestra estate`.
 3. **Fase 2, proiezioni**: collegamento tra le fonti, tabella giocatore-stagione con gli xG e proiezioni
    Marcel per 90 minuti fatti (circa il 20% meglio di "come l'anno scorso", vedi
-   [STUDIO.md](STUDIO.md#prima-versione-marcel-in-serie-a-14122026)); restano il modello dei minuti e
-   gli altri campionati. È la base della probabilità di buon acquisto,
+   [STUDIO.md](STUDIO.md#prima-versione-marcel-in-serie-a-14122026)); modello dei minuti fatto (659 minuti di
+   errore medio contro 690 di "come l'anno scorso"); restano gli altri campionati. È la base della probabilità di buon acquisto,
    che oggi manca ai candidati.

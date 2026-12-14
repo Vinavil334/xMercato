@@ -62,8 +62,19 @@ media del ruolo: una stagione da sola dice poco. Il `k` alto per gol e assist (3
 40 partite) dice quanto sono rumorosi rispetto agli xG. Gli xG si fermano al 2023/24 perché l'archivio
 Understat è fermo; gol e assist arrivano al 2025/26.
 
-**Cosa manca:** i minuti (il pezzo più incerto), gli altri campionati con i loro coefficienti, e il
-collegamento con le pagine del mercato.
+Nella pagina Mercato la colonna *G+A/90 previsti* (rosa e candidati) usa queste impostazioni sui soli
+gol e assist, perché gli xG si fermano al 2023/24 (`mercato/proiezioni_<finestra>.csv`).
+
+**Minuti** (`src/xmercato/models/minutes.py`). Minuti di Serie A nella stagione dopo, per chi resta in
+Serie A: regressione lineare sui minuti delle ultime tre stagioni e sull'età, stimata sul 2016–2018.
+I coefficienti escono quasi uguali a quelli fissi di Marcel: 757 + 0,49 × l'anno scorso + 0,05 × due
+anni fa + 0,02 × tre anni fa, +13 minuti per ogni anno sotto i 25 e −47 per ogni anno sopra i 30.
+Sul 2019–2025 (2.505 casi) l'errore medio è di **659 minuti**, contro 690 di "come l'anno scorso" e 817
+della media: meglio, ma di poco. I minuti dipendono da cose che questi dati non vedono, come
+allenatore, concorrenza nel ruolo e infortuni, ed è qui che c'è più margine.
+
+**Cosa manca:** gli altri campionati con i loro coefficienti, e minuti che tengano conto della rosa in
+cui il giocatore arriva.
 
 ### B. Valore di mercato
 
