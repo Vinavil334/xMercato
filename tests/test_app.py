@@ -134,3 +134,18 @@ def test_previsioni_page_counts_hits():
     html = " ".join(h.proto.body for h in at.get("html"))
     hit = re.search(r"azzeccato</p><p class=\"xm-card-value\">(\d+)%", html)
     assert hit and int(hit.group(1)) > 20
+
+
+def test_giocatore_page_opens_a_player():
+    page = str(Path(APP).with_name("giocatore.py"))
+    at = AppTest.from_file(page, default_timeout=60).run()
+    assert not at.exception
+    if not list(MARKET.glob("carriere_*.csv")):
+        assert at.error
+        return
+    squad = pd.read_csv(sorted(MARKET.glob("rosa_*.csv"))[-1]).dropna(subset=["tm_id"])
+    at = AppTest.from_file(page, default_timeout=60)
+    at.query_params["id"] = str(int(squad["tm_id"].iloc[0]))
+    at.run()
+    assert not at.exception
+    assert squad["giocatore"].iloc[0] in " ".join(h.proto.body for h in at.get("html"))
