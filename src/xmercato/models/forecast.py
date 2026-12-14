@@ -26,6 +26,7 @@ class ModelConfig:
     shrinkage: float = 2.0
     xg_share: float = 0.0  # 0: fit on goals, 1: on xG, in between: a mix
     promoted_prior: tuple[float, float] | None = None  # (attack, defence) of new teams
+    rho: float = 0.0  # Dixon-Coles low-score correction, estimated once on past seasons
 
     def with_(self, **changes) -> ModelConfig:
         return replace(self, **changes)
@@ -110,5 +111,9 @@ def fit_as_of(
     )
     idx = [fitted.teams.index(t) for t in teams]
     return replace(
-        fitted, teams=tuple(teams), attack=fitted.attack[idx], defence=fitted.defence[idx]
+        fitted,
+        teams=tuple(teams),
+        attack=fitted.attack[idx],
+        defence=fitted.defence[idx],
+        rho=config.rho,
     )

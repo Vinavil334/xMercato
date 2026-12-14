@@ -24,7 +24,13 @@ import numpy as np
 import pandas as pd
 
 from xmercato import rose, rose_sync
-from xmercato.evaluation import backtest, candidates_backtest, lineups_backtest, needs_backtest
+from xmercato.evaluation import (
+    backtest,
+    candidates_backtest,
+    dixon_coles,
+    lineups_backtest,
+    needs_backtest,
+)
 from xmercato.features import lineup_strength, player_seasons
 from xmercato.ingest import football_data, football_data_org, history, transfermarkt, understat
 from xmercato.models import forecast
@@ -128,7 +134,27 @@ def _storico(args: argparse.Namespace) -> None:
     print(f"{len(table)} partite scritte in {out}")
 
 
+def _dixon_coles(args: argparse.Namespace) -> None:
+    past = history.read(args.storico)
+    train, test = range(args.scelta_da, args.scelta_a + 1), range(args.da, args.a + 1)
+    rho, scored, per_season = dixon_coles.evaluate(past, train, test)
+    gain, low, high = dixon_coles.bootstrap_gain(scored)
+    with pd.option_context("display.width", 160):
+        print(f"rho stimato su {train.start}-{train.stop - 1}: {rho:.4f}\n")
+        print("rho stagione per stagione:")
+        print(per_season.round(4).to_string(), end="\n\n")
+        print(f"Partite {test.start}-{test.stop - 1} (più basso è meglio):")
+        print(dixon_coles.report(scored, rho).to_string(), end="\n\n")
+    print(
+        f"Guadagno di log loss per partita con Dixon-Coles: {gain:+.5f} "
+        f"(intervallo al 95%: {low:+.5f} / {high:+.5f})"
+    )
+
+
 def _backtest(args: argparse.Namespace) -> None:
+    if args.dixon_coles:
+        _dixon_coles(args)
+        return
     past = history.read(args.storico)
     seasons = range(args.da, args.a + 1)
     configs = [forecast.CONFIGS[name] for name in args.modelli]
@@ -398,6 +424,13 @@ def main(argv: list[str] | None = None) -> None:
     )
     bt.add_argument("--n-sims", type=int, default=2000)
     bt.add_argument("--out", help="Folder for per-match and per-table details")
+    bt.add_argument(
+        "--dixon-coles",
+        action="store_true",
+        help="Estimate rho on --scelta-da..--scelta-a and test it on --da..--a",
+    )
+    bt.add_argument("--scelta-da", type=int, default=2015)
+    bt.add_argument("--scelta-a", type=int, default=2019)
     bt.set_defaults(func=_backtest)
 
     mercato = sub.add_parser("mercato", help="Transfer market")

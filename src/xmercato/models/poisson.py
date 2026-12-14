@@ -9,8 +9,10 @@ Attack and defence parameters are shrunk towards zero (the league average) with 
 L2 penalty. With few matches per team, typical early in a season and for promoted
 sides, the unpenalised fit is unstable; the penalty plays the role of a prior.
 
-This is the baseline. Planned upgrades are in docs/ROADMAP.md: xG instead of goals,
-time decay, Dixon-Coles low-score correction, and priors built from squad strength.
+Scores are independent given the two rates, except for the optional Dixon-Coles (1997)
+correction: ``rho`` reweights the four low scores 0-0, 1-0, 0-1 and 1-1, which plain Poisson
+gets slightly wrong (with rho < 0 there are more 0-0 and 1-1 draws). ``rho`` is one number
+for the whole league, estimated on past predictions with :func:`fit_rho`.
 """
 
 from __future__ import annotations
@@ -32,6 +34,7 @@ class TeamStrengths:
     defence: np.ndarray
     mu: float
     home_adv: float
+    rho: float = 0.0  # Dixon-Coles low-score correction; 0 is plain independent Poisson
 
     def expected_goals(self, home: str, away: str) -> tuple[float, float]:
         """Expected goals (home, away) for a single fixture."""
@@ -151,19 +154,80 @@ def decay_weights(dates: pd.Series, as_of: pd.Timestamp, half_life_days: float) 
     return 0.5 ** (np.clip(age, 0, None) / half_life_days)
 
 
-def outcome_probabilities(
-    lam_home: np.ndarray, lam_away: np.ndarray, max_goals: int = 15
+def dixon_coles_tau(
+    lam_home: np.ndarray, lam_away: np.ndarray, rho: float, max_goals: int
 ) -> np.ndarray:
-    """Home win, draw, away win probabilities for independent Poisson scores.
+    """Dixon-Coles factor for every score up to ``max_goals``: shape (n, g+1, g+1).
 
-    Returns an array of shape (n_matches, 3).
+    It is 1 everywhere except at 0-0 (1 - lam_h lam_a rho), 0-1 (1 + lam_h rho),
+    1-0 (1 + lam_a rho) and 1-1 (1 - rho), and leaves the total probability at 1.
     """
+    lam_home, lam_away = np.atleast_1d(lam_home), np.atleast_1d(lam_away)
+    tau = np.ones((len(lam_home), max_goals + 1, max_goals + 1))
+    tau[:, 0, 0] = 1 - lam_home * lam_away * rho
+    tau[:, 0, 1] = 1 + lam_home * rho
+    tau[:, 1, 0] = 1 + lam_away * rho
+    tau[:, 1, 1] = 1 - rho
+    return tau
+
+
+def score_matrix(
+    lam_home: np.ndarray, lam_away: np.ndarray, rho: float = 0.0, max_goals: int = 15
+) -> np.ndarray:
+    """Probability of every scoreline, shape (n, home goals, away goals)."""
     lam_home, lam_away = np.atleast_1d(lam_home), np.atleast_1d(lam_away)
     goals = np.arange(max_goals + 1)
     ph = poisson_dist.pmf(goals[None, :], lam_home[:, None])  # (n, g)
     pa = poisson_dist.pmf(goals[None, :], lam_away[:, None])
-    joint = ph[:, :, None] * pa[:, None, :]  # (n, home goals, away goals)
-    home_win = np.tril(np.ones((len(goals), len(goals))), -1)  # home goals > away goals
+    joint = ph[:, :, None] * pa[:, None, :]
+    if rho:
+        joint = joint * dixon_coles_tau(lam_home, lam_away, rho, max_goals)
+    return joint
+
+
+def rho_bounds(lam_home: np.ndarray, lam_away: np.ndarray) -> tuple[float, float]:
+    """Range of ``rho`` that keeps every low-score probability non-negative."""
+    lam_home, lam_away = np.atleast_1d(lam_home), np.atleast_1d(lam_away)
+    low = max(-1 / lam_home.max(), -1 / lam_away.max())
+    high = min(1.0, 1 / (lam_home * lam_away).max())
+    return float(low), float(high)
+
+
+def fit_rho(
+    lam_home: np.ndarray, lam_away: np.ndarray, home_goals: np.ndarray, away_goals: np.ndarray
+) -> float:
+    """Maximum-likelihood ``rho`` for matches whose rates are already known.
+
+    Only the four low scores depend on ``rho``, so the likelihood is a sum of log tau.
+    """
+    from scipy.optimize import minimize_scalar
+
+    lam_home, lam_away = np.asarray(lam_home, float), np.asarray(lam_away, float)
+    gh, ga = np.asarray(home_goals), np.asarray(away_goals)
+    low, high = rho_bounds(lam_home, lam_away)
+    cells = [((gh == 0) & (ga == 0)), ((gh == 0) & (ga == 1)), ((gh == 1) & (ga == 0))]
+    m11 = ((gh == 1) & (ga == 1)).sum()
+
+    def nll(rho: float) -> float:
+        t00 = 1 - lam_home[cells[0]] * lam_away[cells[0]] * rho
+        t01 = 1 + lam_home[cells[1]] * rho
+        t10 = 1 + lam_away[cells[2]] * rho
+        return -(np.log(t00).sum() + np.log(t01).sum() + np.log(t10).sum() + m11 * np.log(1 - rho))
+
+    eps = 1e-6
+    return float(minimize_scalar(nll, bounds=(low + eps, high - eps), method="bounded").x)
+
+
+def outcome_probabilities(
+    lam_home: np.ndarray, lam_away: np.ndarray, max_goals: int = 15, rho: float = 0.0
+) -> np.ndarray:
+    """Home win, draw, away win probabilities, with the Dixon-Coles correction if ``rho``.
+
+    Returns an array of shape (n_matches, 3).
+    """
+    joint = score_matrix(lam_home, lam_away, rho, max_goals)
+    g = joint.shape[1]
+    home_win = np.tril(np.ones((g, g)), -1)  # home goals > away goals
     p_home = (joint * home_win).sum(axis=(1, 2))
     p_draw = np.trace(joint, axis1=1, axis2=2)
     p_away = (joint * home_win.T).sum(axis=(1, 2))
