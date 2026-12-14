@@ -73,3 +73,21 @@ def test_nickname_linked_on_the_surname():
     links = player_ids.link(shots, appearances, GAMES, players)
     assert links.loc[0, "tm_id"] == 14
     assert links.loc[0, "metodo"] == "cognome"
+
+
+def test_surname_link_never_takes_a_player_already_linked_by_name():
+    players = pd.concat(
+        [PLAYERS, pd.DataFrame({"player_id": [15], "name": ["Pedro Pereira"]})], ignore_index=True
+    )
+    appearances = pd.concat(
+        [APPEARANCES, pd.DataFrame({"game_id": [1, 2], "player_id": [15, 15]})], ignore_index=True
+    )
+    shots = _shots(
+        [
+            [5, "Pedro Pereira", "2023-09-01 18:00:00", 0.1],
+            [6, "Matheus Pereira", "2023-09-08 18:00:00", 0.1],
+        ]
+    )
+    links = player_ids.link(shots, appearances, GAMES, players).set_index("understat_id")
+    assert links.loc[5, "tm_id"] == 15
+    assert pd.isna(links.loc[6, "tm_id"])

@@ -141,6 +141,8 @@ def link(
     unique = unique.set_index("understat_id")
     by_surname = unique[unique["in_comune"] >= SURNAME_SHARE * unique["giornate"]]
     by_surname = by_surname[~by_surname.index.isin(ok[ok].index)]
+    # ...and is not already someone else by full name ("Matheus" is not "Pedro Pereira").
+    by_surname = by_surname[~by_surname["tm_id"].isin(best.loc[ok, "tm_id"])]
 
     out = per_player.copy()
     out["tm_id"] = best["tm_id"].where(ok)
