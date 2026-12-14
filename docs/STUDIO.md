@@ -163,7 +163,8 @@ e i campionati senza statistiche.
   migliaia di simulazioni delle partite rimanenti. La forza si stima dalla stagione in corso **e dalle
   due precedenti**, con le partite più vecchie che pesano meno (metà peso ogni 270 giorni) e le
   neopromosse che partono sotto la media (`src/xmercato/models/forecast.py`).
-- **Passi successivi:** correzione Dixon-Coles per i punteggi bassi e soprattutto una **stima
+- **Correzione Dixon-Coles** (aggiunta il 14/12/2026): vedi [sotto](#correzione-dixon-coles).
+- **Passo successivo:** una **stima
   pre-stagionale dalla rosa** (valore di mercato e proiezioni A): è il pezzo che collega il mercato alla
   classifica, e il punto in cui il modello perde di più contro i bookmaker (inizio stagione, squadre
   che cambiano molto in estate).
@@ -182,7 +183,7 @@ sulle **2020–2025**: 2.280 partite. Si rifà con `uv run xmercato backtest`.
 |---|---|---|---|
 | Quote dei bookmaker | **0,962** | **0,189** | **0,573** |
 | Due stagioni precedenti, gol + xG a metà | 0,984 | 0,195 | 0,586 |
-| Due stagioni precedenti, solo gol (**usato nell'app**) | 0,985 | 0,196 | 0,587 |
+| Due stagioni precedenti, solo gol (base dell'app, prima di Dixon-Coles) | 0,985 | 0,196 | 0,587 |
 | Solo la stagione in corso, gol (modello di partenza) | 1,015 | 0,205 | 0,607 |
 | Riferimento: 1/3 a ogni esito | 1,099 | | |
 
@@ -208,6 +209,31 @@ Errore medio sui punti finali (per squadra), simulando il resto della stagione d
 
 Prima del via il modello sbaglia di quasi 9 punti a squadra: senza il mercato estivo non può fare di
 meglio. Dalla metà stagione in poi i due modelli si equivalgono.
+
+#### Correzione Dixon-Coles
+
+Il modello di Poisson tratta i gol delle due squadre come indipendenti, e così sottostima i pareggi:
+nel 2020–2025 ne prevedeva il 23,5% contro il 26,9% reale. La correzione di Dixon e Coles (1997)
+cambia solo le probabilità di 0-0, 1-0, 0-1 e 1-1 con un unico numero per tutto il campionato, `rho`.
+Con `rho` negativo crescono 0-0 e 1-1.
+
+`rho` è stimato sulle previsioni settimanali del 2015–2019 (ogni partita prevista solo da quelle
+giocate prima): **−0,058**. Poi, senza più toccarlo, è stato provato sulle 2.280 partite del 2020–2025
+(`uv run xmercato backtest --dixon-coles`):
+
+| Prove 2020–2025 | Log loss | RPS | Brier | Pareggi previsti | 0-0 previsti |
+|---|---|---|---|---|---|
+| Quote dei bookmaker | **0,962** | **0,189** | **0,573** | 25,7% | |
+| Con Dixon-Coles (**usato nell'app**) | 0,983 | 0,196 | 0,586 | 24,8% | 7,7% |
+| Senza | 0,985 | 0,196 | 0,587 | 23,5% | 7,1% |
+| Risultati veri | | | | 26,9% | 6,8% |
+
+Il guadagno è piccolo ma oltre il rumore: 0,0022 di log loss per partita (intervallo al 95%
+0,0009–0,0034), circa un decimo della distanza dai bookmaker. `rho` stagione per stagione va da −0,16
+a +0,01: è il motivo per cui si usa un solo valore stimato su cinque stagioni invece di stimarlo ogni
+volta. Nel simulatore la correzione entra nell'estrazione dei risultati: i gol di casa dalla loro
+distribuzione, quelli in trasferta dalla distribuzione dato il punteggio di casa, ognuno con il suo
+flusso di numeri casuali, così il confronto tra scenari resta pulito.
 
 #### Infortuni nella classifica
 

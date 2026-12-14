@@ -47,3 +47,10 @@ jobs:
             uv run xmercato backtest --storico storico/serie_a.csv --da 2020 --a 2025
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Dixon-Coles (scelta su 2015-2019, verifica su 2020-2025)
+        run: |
+          uv run xmercato backtest --storico storico/serie_a.csv --dixon-coles --da 2020 --a 2025 \
+            | tee "$RUNNER_TEMP/dc.txt"
+          { echo '### Dixon-Coles'; echo '```'; cat "$RUNNER_TEMP/dc.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          body=$(sed -e 's/%/%25/g' "$RUNNER_TEMP/dc.txt" | awk '{printf "%s%%0A", $0}')
+          echo "::notice title=Dixon-Coles::${body}"

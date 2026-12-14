@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import poisson as poisson_dist
 
-from xmercato.models.poisson import TeamStrengths
+from xmercato.models.poisson import TeamStrengths, score_matrix
 
 _MAX_GOALS = 25  # scorelines above this are cut off; irrelevant at football scoring rates
 
@@ -48,6 +48,36 @@ def _draw_goals(lam: np.ndarray, streams: list[np.random.Generator], n_sims: int
     for j, stream in enumerate(streams):
         goals[:, j] = np.searchsorted(cdf[j], stream.random(n_sims), side="right")
     return goals
+
+
+def _draw_scores_dc(
+    lam_h: np.ndarray,
+    lam_a: np.ndarray,
+    rho: float,
+    home_streams: list[np.random.Generator],
+    away_streams: list[np.random.Generator],
+    n_sims: int,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Scores with the Dixon-Coles correction, keeping one random stream per side.
+
+    Home goals come from their marginal, away goals from their distribution given the
+    home goals, both by inverse CDF. With ``rho = 0`` home goals are those of
+    :func:`_draw_goals`.
+    """
+    joint = score_matrix(lam_h, lam_a, rho, _MAX_GOALS - 1)  # (fixtures, g, g)
+    joint = joint / joint.sum(axis=(1, 2), keepdims=True)
+    home_cdf = np.cumsum(joint.sum(axis=2), axis=1)
+    away_cdf = np.cumsum(joint / joint.sum(axis=2, keepdims=True).clip(1e-300), axis=2)
+    sim_h = np.empty((n_sims, len(lam_h)), dtype=np.int64)
+    sim_a = np.empty_like(sim_h)
+    top = _MAX_GOALS - 1
+    for j in range(len(lam_h)):
+        gh = np.searchsorted(home_cdf[j], home_streams[j].random(n_sims), side="right")
+        sim_h[:, j] = np.minimum(gh, top)
+        u = away_streams[j].random(n_sims)
+        cdf = away_cdf[j][sim_h[:, j]]  # (n_sims, g)
+        sim_a[:, j] = np.minimum((cdf <= u[:, None]).sum(axis=1), top)
+    return sim_h, sim_a
 
 
 def simulate(
@@ -108,8 +138,15 @@ def simulate(
     lam_h = np.exp(strengths.mu + strengths.home_adv + strengths.attack[fh] - strengths.defence[fa])
     lam_a = np.exp(strengths.mu + strengths.attack[fa] - strengths.defence[fh])
     fixture_id = fh * n + fa
-    sim_h = _draw_goals(lam_h, [np.random.default_rng([seed, 0, f]) for f in fixture_id], n_sims)
-    sim_a = _draw_goals(lam_a, [np.random.default_rng([seed, 1, f]) for f in fixture_id], n_sims)
+    home_streams = [np.random.default_rng([seed, 0, f]) for f in fixture_id]
+    away_streams = [np.random.default_rng([seed, 1, f]) for f in fixture_id]
+    if strengths.rho:
+        sim_h, sim_a = _draw_scores_dc(
+            lam_h, lam_a, strengths.rho, home_streams, away_streams, n_sims
+        )
+    else:
+        sim_h = _draw_goals(lam_h, home_streams, n_sims)
+        sim_a = _draw_goals(lam_a, away_streams, n_sims)
 
     # Fixture-to-team incidence matrices turn per-fixture outcomes into per-team totals.
     home_of = np.zeros((len(todo), n))

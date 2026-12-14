@@ -43,7 +43,7 @@ def predict_season(history: pd.DataFrame, season: int, config: ModelConfig) -> p
     for _, week in matches.groupby("week", sort=True):
         strengths = fit_as_of(history, season, week["date"].min(), config, teams)
         lam_h, lam_a = _rates(strengths, week)
-        probs = poisson.outcome_probabilities(lam_h, lam_a)
+        probs = poisson.outcome_probabilities(lam_h, lam_a, rho=strengths.rho)
         out.append(
             week.assign(
                 p_home=probs[:, 0], p_draw=probs[:, 1], p_away=probs[:, 2], lam_h=lam_h, lam_a=lam_a
