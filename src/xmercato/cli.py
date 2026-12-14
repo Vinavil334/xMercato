@@ -162,6 +162,15 @@ def _anagrafica(args: argparse.Namespace) -> None:
     print("Per stagione:")
     print((100 * by_season).round(1).to_string(), end="\n\n")
     print(links["metodo"].replace("", "non collegato").value_counts().to_string(), end="\n\n")
+    dup = player_ids.duplicates(links)
+    print(f"Giocatori Transfermarkt con più di un id Understat: {dup['tm_id'].nunique()}")
+    if len(dup):
+        print(
+            dup[["tm_id", "tm_nome", "understat_id", "understat_nome", "metodo"]].to_string(
+                index=False
+            )
+        )
+    print()
     missing = links[links["tm_id"].isna()].head(args.mostra)
     print(f"Non collegati con più xG (primi {len(missing)}):")
     print(
@@ -170,14 +179,6 @@ def _anagrafica(args: argparse.Namespace) -> None:
         )
     )
     print("(candidato: nome, id Transfermarkt, quota di giornate in comune, somiglianza del nome)")
-    dup = player_ids.duplicates(links)
-    print(f"\nGiocatori Transfermarkt con più di un id Understat: {dup['tm_id'].nunique()}")
-    if len(dup):
-        print(
-            dup[["tm_id", "tm_nome", "understat_id", "understat_nome", "metodo"]].to_string(
-                index=False
-            )
-        )
     print(f"\nScritto {out}")
 
 
@@ -459,7 +460,7 @@ def main(argv: list[str] | None = None) -> None:
     ana.add_argument("--tm", required=True, help="Folder with the Transfermarkt tables (.csv.gz)")
     ana.add_argument("--correzioni", default="anagrafica/correzioni_understat.csv")
     ana.add_argument("--out", default="data/anagrafica/understat_tm.csv")
-    ana.add_argument("--mostra", type=int, default=40, help="Unlinked players to list")
+    ana.add_argument("--mostra", type=int, default=25, help="Unlinked players to list")
     ana.set_defaults(func=_anagrafica)
 
     form = sub.add_parser("formazioni", help="What a weaker starting eleven costs (bookmakers)")
