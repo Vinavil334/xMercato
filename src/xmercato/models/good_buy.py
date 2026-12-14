@@ -260,3 +260,51 @@ def evaluate(
     )
     rates = test.groupby("ruolo")["buono"].agg(["size", "mean"])
     return table, calib, rates
+
+
+# Bands shown in the app. On the 2021-2024 check (permanent signings, with the fee) the
+# signings the model put under 35% succeeded about 29% of the time, 35-50% about 38%,
+# over 50% about 53%: wide bands, because the model only tells them apart so much.
+BANDS = [(0.0, "bassa"), (0.35, "media"), (0.5, "alta")]
+
+
+def final_model(cases: pd.DataFrame, age_change: pd.Series) -> np.ndarray:
+    """Coefficients from every permanent signing with a known outcome (the chosen variant)."""
+    signed = cases[~cases["prestito"]].drop(
+        columns=["nazionale", "nazionale_4anni"], errors="ignore"
+    )
+    y = label(signed, signed, age_change).to_numpy()
+    return fit(design(signed), y)
+
+
+def band(p: np.ndarray) -> np.ndarray:
+    labels = np.full(len(p), BANDS[0][1], dtype=object)
+    for low, name in BANDS[1:]:
+        labels[p >= low] = name
+    return labels
+
+
+def candidate_cases(candidates: pd.DataFrame, eleventh: pd.Series, leagues: dict) -> pd.DataFrame:
+    """The app's candidates in the shape of ``signings``, as if bought at market value.
+
+    ``eleventh``: value (euro) of each buying club's eleventh most valuable player.
+    ``leagues``: league label -> Transfermarkt competition id.
+    """
+    value = candidates["valore_mln"] * 1e6
+    minutes = candidates["minuti_quota"].fillna(0) * 38 * 90
+    ga = 90 * (candidates["gol"].fillna(0) + candidates["assist"].fillna(0))
+    return pd.DataFrame(
+        {
+            "valore": value,
+            "eta": candidates["eta"],
+            "rapporto_rosa": value / candidates["club"].map(eleventh),
+            "quota_prima": candidates["minuti_quota"].fillna(0).clip(0, 1),
+            "ga90_prima": (ga / minutes.where(minutes >= 450)).fillna(0).clip(0, 1.5),
+            "campionato_prima": candidates["campionato_2025_26"].map(leagues).fillna("altro"),
+            "campionato_club": "IT1",
+            "ruolo": candidates["ruolo_previsto"],
+            "slot": candidates["slot"],
+            "costo": value,
+        },
+        index=candidates.index,
+    )

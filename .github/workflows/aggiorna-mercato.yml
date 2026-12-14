@@ -75,7 +75,7 @@ jobs:
       - name: Fabbisogni e candidati
         if: steps.gate.outputs.go
         run: |
-          uv run xmercato mercato suggerisci --storico data/storico/serie_a.csv $SCORERS \
+          uv run xmercato mercato suggerisci --storico data/storico/serie_a.csv $SCORERS --tm "$RUNNER_TEMP/tm" \
             > "$RUNNER_TEMP/suggerisci.txt"
           grep '^::notice::' "$RUNNER_TEMP/suggerisci.txt" || true
           grep -v '^::notice::' "$RUNNER_TEMP/suggerisci.txt" | tail -n 45 | tee -a "$GITHUB_STEP_SUMMARY"

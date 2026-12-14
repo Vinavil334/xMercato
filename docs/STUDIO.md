@@ -430,8 +430,13 @@ regga il 40% dei minuti e tenga il valore è il caso più difficile.
 Le presenze nei tornei per nazionali prima dell'acquisto (vedi il modello B) non aiutano neanche qui:
 AUC 0,598 invece di 0,602, Brier 0,232 invece di 0,231. Restano fuori.
 
-**Cosa manca:** ricalibrare sulle estati più recenti, separare i prestiti, usare le proiezioni (fase 2)
-per i giocatori che arrivano dalla Serie A, e portare la probabilità sui candidati dell'app.
+**Aggiornamento del 15/12/2026.** I prestiti (il giocatore torna al club che lo ha ceduto entro circa una
+stagione: 24% degli acquisti) ora sono separati, e il costo del cartellino entra nel modello. Sui soli
+acquisti definitivi 2021–2024: Brier 0,236 contro 0,246 delle frequenze per ruolo, AUC 0,62 (prima 0,60);
+le ultime 4 estati da sole non fanno meglio, la nazionale nemmeno. I contratti restano fuori: i dati hanno
+solo la scadenza attuale. Il modello va sul sito come **fascia** (bassa, media, alta) nella colonna
+*Riuscita* dei candidati, calcolata come se il giocatore fosse pagato al suo valore: nella verifica è
+riuscito circa il 29%, il 38% e il 53% degli acquisti delle tre fasce.
 
 ## Previsioni della prossima giornata, alla prova
 

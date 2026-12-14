@@ -141,6 +141,14 @@ LEVEL_HELP = (
 )
 
 
+GOOD_BUY_HELP = (
+    "Quanto è probabile che sia un buon acquisto, se pagato al valore di mercato: in due stagioni "
+    "gioca abbastanza per il ruolo previsto e tiene il valore. Da come sono andati gli acquisti "
+    "definitivi dei Big 5 dal 2015. Fasce larghe, perché il modello distingue poco: nella verifica "
+    "è riuscito circa il 29% dei 'bassa', il 38% dei 'media', il 53% degli 'alta'."
+)
+
+
 def candidates_table(candidates: pd.DataFrame, proj: pd.Series, level: pd.Series) -> None:
     table = pd.DataFrame(
         {
@@ -156,6 +164,7 @@ def candidates_table(candidates: pd.DataFrame, proj: pd.Series, level: pd.Series
             "Gol": candidates["gol"],
             "Assist": candidates["assist"],
             "G+A/90 livello A": candidates["tm_id"].map(level),
+            "Riuscita": candidates.get("fascia_riuscita", pd.Series("", index=candidates.index)),
             "G+A/90 previsti": candidates["tm_id"].map(proj),
             "Contratto": candidates["scadenza"].replace("nan", ""),
             "Stato": candidates["stato"],
@@ -185,6 +194,7 @@ def candidates_table(candidates: pd.DataFrame, proj: pd.Series, level: pd.Series
             "Scheda": st.column_config.LinkColumn(display_text="Transfermarkt"),
             "G+A/90 previsti": st.column_config.NumberColumn(format="%.2f", help=PROJECTION_HELP),
             "G+A/90 livello A": st.column_config.NumberColumn(format="%.2f", help=LEVEL_HELP),
+            "Riuscita": st.column_config.TextColumn(help=GOOD_BUY_HELP),
         },
     )  # fmt: skip
 
