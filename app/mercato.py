@@ -36,6 +36,23 @@ def load(tag: str) -> tuple[market.NeedParts, pd.DataFrame, dict]:
     return parts, candidates, info
 
 
+@st.cache_data
+def load_projections(tag: str) -> pd.Series:
+    """Goals + assists per 90 expected this season, by Transfermarkt id (empty if missing)."""
+    path = FOLDER / f"proiezioni_{tag}.csv"
+    if not path.exists():
+        return pd.Series(dtype=float)
+    table = pd.read_csv(path)
+    return table.set_index("tm_id")["ga90"]
+
+
+PROJECTION_HELP = (
+    "Gol più assist ogni 90 minuti previsti per questa stagione, dalle ultime tre stagioni di "
+    "Serie A (metodo Marcel: più peso alle recenti, avvicinate alla media del ruolo per chi ha "
+    "giocato poco, corrette per l'età). Vuoto per chi non ha giocato in Serie A."
+)
+
+
 def absences_path(info: dict) -> Path | None:
     path = info.get("indisponibili")
     return ROOT / path if path and (ROOT / path).exists() else None
@@ -108,7 +125,7 @@ def needs_table(needs: pd.DataFrame) -> None:
     )  # fmt: skip
 
 
-def candidates_table(candidates: pd.DataFrame) -> None:
+def candidates_table(candidates: pd.DataFrame, proj: pd.Series) -> None:
     table = pd.DataFrame(
         {
             "#": candidates["rango"],
@@ -122,6 +139,7 @@ def candidates_table(candidates: pd.DataFrame) -> None:
             "Minuti 25/26": 100 * candidates["minuti_quota"],
             "Gol": candidates["gol"],
             "Assist": candidates["assist"],
+            "G+A/90 previsti": candidates["tm_id"].map(proj),
             "Contratto": candidates["scadenza"].replace("nan", ""),
             "Stato": candidates["stato"],
             "Scheda": candidates["tm_id"].map(TM_URL.format),
@@ -148,11 +166,12 @@ def candidates_table(candidates: pd.DataFrame) -> None:
                 "da come hanno comprato i club di Serie A dal 2019. Non dice se sarebbe un buon acquisto",
             ),
             "Scheda": st.column_config.LinkColumn(display_text="Transfermarkt"),
+            "G+A/90 previsti": st.column_config.NumberColumn(format="%.2f", help=PROJECTION_HELP),
         },
     )  # fmt: skip
 
 
-def squad_table(squad: pd.DataFrame, absences: pd.DataFrame) -> None:
+def squad_table(squad: pd.DataFrame, absences: pd.DataFrame, proj: pd.Series) -> None:
     # A player can appear twice after an edit in the app: the last row is the newest.
     latest = absences.drop_duplicates("giocatore", keep="last")
     back = latest.set_index("giocatore")["rientro"] if len(latest) else pd.Series(dtype=str)
@@ -166,6 +185,7 @@ def squad_table(squad: pd.DataFrame, absences: pd.DataFrame) -> None:
             "Tipo": squad["tipo"].fillna("").str.replace("_", " "),
             "Stato": squad["stato"],
             "Rientro": squad["giocatore"].map(back).fillna(""),
+            "G+A/90 previsti": squad["tm_id"].map(proj),
         }
     )
     order = {slot: k for k, slot in enumerate(LABELS)}
@@ -180,6 +200,7 @@ def squad_table(squad: pd.DataFrame, absences: pd.DataFrame) -> None:
         column_config={
             "Età": st.column_config.NumberColumn(format="%.0f"),
             "Valore": st.column_config.NumberColumn(format="%.1f mln"),
+            "G+A/90 previsti": st.column_config.NumberColumn(format="%.2f", help=PROJECTION_HELP),
         },
     )
 
@@ -301,6 +322,7 @@ with st.sidebar:
     st.header("Finestra")
     tag = st.selectbox("Finestra di mercato", tags, format_func=window_label)
 parts, candidates, info = load(tag)
+proj = load_projections(tag)
 window = info.get("finestra", tag.rsplit("_", 1)[0])
 opens = info.get("apertura", f"{tag.rsplit('_', 1)[1]}-01-02")
 path = absences_path(info)
@@ -390,7 +412,7 @@ with tab_squad:
     save_box(st.session_state[key], path, changed)
     st.markdown(f"**Rosa · {len(squad_club)} giocatori**")
     club_absences = st.session_state[key][st.session_state[key]["club"] == club]
-    squad_table(squad[squad["club"] == club], club_absences)
+    squad_table(squad[squad["club"] == club], club_absences, proj)
 
 with tab_needs:
     st.subheader(f"Dove la rosa è più debole · {window_label(tag)}")
@@ -442,7 +464,7 @@ with tab_candidates:
     if shown.empty:
         st.info("Nessun candidato con questi filtri.")
     else:
-        candidates_table(shown)
+        candidates_table(shown, proj)
     if out.any():
         names = ", ".join(here.loc[out, "giocatore"])
         st.caption(f"Tolti perché infortunati oltre la finestra: {names}.")
@@ -471,6 +493,10 @@ with st.expander("Come funziona, quanto è affidabile, cosa non fa"):
 - **Verifica dei candidati.** Sulle finestre 2023–2025 il 18% degli acquisti veri era tra i primi 10
   della lista del suo ruolo (su circa 1.200 candidati) e il 43% tra i primi 50. Scegliendo i giocatori
   col valore più vicino a quello della squadra: 5% e 24%.
+- **G+A/90 previsti.** Gol più assist ogni 90 minuti attesi in questa stagione, per chi ha giocato in
+  Serie A nelle ultime tre: media pesata sui minuti con più peso alle stagioni recenti, avvicinata alla
+  media del ruolo per chi ha giocato poco e corretta per l'età. Sulle stagioni 2019–2025 sbaglia circa
+  il 20% in meno di "come l'anno scorso". Non c'è per chi arriva dall'estero.
 - **Infortuni.** Da un elenco tenuto a mano dai bollettini pubblici, modificabile nella scheda
   *Rosa e infortuni*. Chi resta fuori oltre la chiusura della finestra non conta nella rosa; chi è
   infortunato non viene giudicato su gol e assist; tra i candidati, chi è fuori per la finestra sparisce.
