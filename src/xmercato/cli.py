@@ -33,7 +33,7 @@ from xmercato.evaluation import (
 )
 from xmercato.features import lineup_strength, player_ids, player_seasons, understat_seasons
 from xmercato.ingest import football_data, football_data_org, history, transfermarkt, understat
-from xmercato.models import forecast, minutes, projections, value
+from xmercato.models import forecast, good_buy, minutes, projections, value
 from xmercato.recommend import availability, market
 from xmercato.recommend import data as market_data
 from xmercato.sim import season
@@ -267,6 +267,30 @@ def _valore(args: argparse.Namespace) -> None:
         f"{coef[2]:+.3f}, quota minuti {coef[3]:+.3f}, gol+assist/90 {coef[4]:+.3f}, "
         f"quota minuti sotto i 23 anni {coef[-1]:+.3f}"
     )
+
+
+def _buon_acquisto(args: argparse.Namespace) -> None:
+    data = market_data.load(args.dati)
+    valuations = transfermarkt.load_table("player_valuations", args.tm)
+    transfers = transfermarkt.load_table("transfers", args.tm)
+    train, test = range(args.scelta_da, args.da), range(args.da, args.a + 1)
+    snaps = value.snapshots(valuations, data.player_seasons, data.players, train)
+    age_change = value.age_baseline(snaps)
+    cases = good_buy.signings(
+        transfers, data.player_seasons, valuations, data.players, range(train.start, test.stop)
+    )
+    print(f"{len(cases)} acquisti estivi di club dei Big 5, {train.start}-{test.stop - 1}")
+    table, calib, rates = good_buy.evaluate(cases, age_change, train, test)
+    with pd.option_context("display.width", 200):
+        print(
+            f"\nAddestrato su {train.start}-{train.stop - 1}, "
+            f"verificato su {test.start}-{test.stop - 1}:"
+        )
+        print(table.round(4).to_string(), end="\n\n")
+        print("Calibrazione (probabilità prevista e frequenza vera per fascia):")
+        print(calib.round(3).to_string(), end="\n\n")
+        print("Buoni acquisti per ruolo atteso, nella verifica:")
+        print(rates.round(3).to_string())
 
 
 def _dixon_coles(args: argparse.Namespace) -> None:
@@ -571,6 +595,14 @@ def main(argv: list[str] | None = None) -> None:
     val.add_argument("--da", type=int, default=2021, help="First summer of the test")
     val.add_argument("--a", type=int, default=2025, help="Last summer of the test")
     val.set_defaults(func=_valore)
+
+    ba = sub.add_parser("buon-acquisto", help="Probability of a good buy, checked on past summers")
+    ba.add_argument("--dati", default="data/mercato", help="Output of `xmercato mercato dati`")
+    ba.add_argument("--tm", required=True, help="Folder with the Transfermarkt tables (.csv.gz)")
+    ba.add_argument("--scelta-da", type=int, default=2015)
+    ba.add_argument("--da", type=int, default=2021, help="First summer of the test")
+    ba.add_argument("--a", type=int, default=2024, help="Last summer of the test")
+    ba.set_defaults(func=_buon_acquisto)
 
     form = sub.add_parser("formazioni", help="What a weaker starting eleven costs (bookmakers)")
     form.add_argument("--storico", default="data/storico/serie_a.csv")
