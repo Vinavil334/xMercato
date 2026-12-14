@@ -199,6 +199,25 @@ def candidates_table(candidates: pd.DataFrame, proj: pd.Series, level: pd.Series
     )  # fmt: skip
 
 
+def all_clubs_table(needs: pd.DataFrame) -> pd.DataFrame:
+    """One row per club: its first three needs and their urgency."""
+    rows = []
+    for club_name, group in needs.sort_values("rango").groupby("club"):
+        top = group.head(3)
+        row = {"Squadra": club_name}
+        for k, (_, need) in enumerate(top.iterrows(), start=1):
+            row[f"Priorità {k}"] = LABELS.get(need["slot"], need["slot"])
+            row[f"Urgenza {k}"] = need["punteggio"]
+        rows.append(row)
+    return pd.DataFrame(rows).sort_values("Urgenza 1", ascending=False, ignore_index=True)
+
+
+ALL_CLUBS_CONFIG = {
+    f"Urgenza {k}": st.column_config.ProgressColumn(format="%.2f", min_value=0, max_value=1.5)
+    for k in (1, 2, 3)
+}
+
+
 def squad_table(squad: pd.DataFrame, absences: pd.DataFrame, proj: pd.Series) -> None:
     # A player can appear twice after an edit in the app: the last row is the newest.
     latest = absences.drop_duplicates("giocatore", keep="last")
@@ -380,7 +399,9 @@ squad_club = parts.squad[parts.squad["club"] == club]
 club_cards = st.container()
 
 today = min(pd.Timestamp(opens), pd.Timestamp.today().normalize())
-tab_needs, tab_squad, tab_candidates = st.tabs(["Fabbisogni", "Rosa e infortuni", "Candidati"])
+tab_needs, tab_squad, tab_candidates, tab_all = st.tabs(
+    ["Fabbisogni", "Rosa e infortuni", "Candidati", "Tutte le squadre"]
+)
 
 with tab_squad:
     st.markdown(
@@ -538,3 +559,12 @@ st.caption(
     "[transfermarkt-datasets](https://github.com/dcaribou/transfermarkt-datasets) (CC0) e rose "
     "verificate a mano. Sono stime per divertimento, non consigli."
 )
+
+
+with tab_all:
+    st.markdown(
+        "**Le tre priorità di ogni squadra**, ordinate per l'urgenza del primo fabbisogno. "
+        "Stesso calcolo della scheda Fabbisogni, con gli infortuni come li vedi qui."
+    )
+    st.dataframe(all_clubs_table(needs), hide_index=True, width="stretch",
+                 height=35 * 21 + 3, column_config=ALL_CLUBS_CONFIG)  # fmt: skip
