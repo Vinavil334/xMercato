@@ -28,7 +28,7 @@ KINDS = {
 
 @st.cache_data(ttl=3600)
 def load() -> pd.DataFrame:
-    games = pd.read_csv(PATH)
+    games = pd.read_csv(PATH, dtype={"esito": str, "previsto": str})
     games["quando"] = pd.to_datetime(games["utc"], utc=True).dt.tz_convert("Europe/Rome")
     return games.sort_values("quando", ignore_index=True)
 

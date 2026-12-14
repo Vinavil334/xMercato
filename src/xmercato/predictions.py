@@ -164,6 +164,9 @@ def scored(archive: pd.DataFrame, history: pd.DataFrame) -> pd.DataFrame:
         books["p_away"].to_numpy(),
     )
     out["log_loss_book"] = books["log_loss"].to_numpy()
+    out[["p_home_book", "p_draw_book", "p_away_book", "log_loss", "log_loss_book"]] = out[
+        ["p_home_book", "p_draw_book", "p_away_book", "log_loss", "log_loss_book"]
+    ].round(4)
     out["esito"] = np.select(
         [out["home_goals"] > out["away_goals"], out["home_goals"] == out["away_goals"]],
         ["1", "X"],
