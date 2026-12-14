@@ -468,6 +468,16 @@ spostamenti). Un campionato senza coefficiente prende quello tipico dei campiona
 sugli arrivi delle ultime due stagioni nel riepilogo del workflow. Le pagine Mercato (colonna *G+A/90
 livello A*), Giocatori e Confronto usano i numeri riportati alla Serie A.
 
+## Curve d'età e proiezioni a 2-3 stagioni
+
+`models/aging.py`, metodo dei delta: per ogni giocatore con due stagioni consecutive nei principali
+campionati europei, il cambio da un anno all'altro di valore (log), gol + assist per 90 (stesso campionato,
+900+ minuti in entrambe) e quota di minuti, mediato per gruppo di ruolo (portieri, difensori,
+centrocampisti, attaccanti) ed età e smussato sulle età vicine. La scheda giocatore porta avanti i numeri
+di oggi per tre stagioni. Conta solo chi gioca entrambe le stagioni, quindi per i più anziani le curve
+sono un po' ottimiste. La verifica (valore dopo due stagioni, curve stimate sulle stagioni prima) è nel
+riepilogo del workflow *Aggiorna mercato*.
+
 ## Simulatore di mercato
 
 La pagina *Simulatore* toglie e aggiunge giocatori alla rosa di una squadra e rifà tre conti:

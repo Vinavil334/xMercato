@@ -39,7 +39,7 @@ from xmercato.features import (
     understat_seasons,
 )
 from xmercato.ingest import football_data, football_data_org, history, transfermarkt, understat
-from xmercato.models import forecast, good_buy, league_factors, minutes, projections, value
+from xmercato.models import aging, forecast, good_buy, league_factors, minutes, projections, value
 from xmercato.recommend import availability, careers, market
 from xmercato.recommend import candidates as candidates_mod
 from xmercato.recommend import data as market_data
@@ -581,6 +581,14 @@ def _mercato_suggerisci(args: argparse.Namespace) -> None:
         ),
     )
     factors.to_csv(out / f"coefficienti_campionati_{tag}.csv", index=False)
+    aging.curves(aging.deltas(data.player_seasons, data.players)).to_csv(
+        out / f"curve_eta_{tag}.csv", index=False
+    )
+    check = aging.evaluate_value(data.player_seasons, data.players, args.ultima - 2)
+    print(
+        f"::notice::Curve d'età: valore a due stagioni di {check['giocatori']} giocatori, "
+        f"errore tipico {check['curve']:.0f}% con le curve, {check['uguale']:.0f}% se resta uguale"
+    )
     check = league_factors.evaluate(
         data.player_seasons, range(args.ultima - 7, args.ultima - 1), [args.ultima - 1, args.ultima]
     )
