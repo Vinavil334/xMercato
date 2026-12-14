@@ -104,18 +104,18 @@ def evaluate(
 ) -> tuple:
     """(coefficients, errors on ``test``, cases): mean absolute error in minutes.
 
-    With ``missed``, the coefficients are those of the model with the absences, and the
-    errors add the line of the model without them, on the same players.
+    With ``missed``, the errors add the line of the model with the absences, on the same
+    players (they did not help, so the coefficients stay those of the model without).
     """
     train, test = list(train), list(test)
     tr, te = dataset(table, train, missed), dataset(table, test, missed)
-    coef = fit(tr)
-    pred = predict(te, coef)
+    plain_cols = [c for c in te.columns if c not in ("a1", "a3")]
+    coef = fit(tr[plain_cols])
+    pred = predict(te[plain_cols], coef)
     extra = {}
     if missed is not None:
-        plain_cols = [c for c in te.columns if c not in ("a1", "a3")]
-        plain = fit(tr[plain_cols])
-        extra["senza assenze"] = np.abs(predict(te[plain_cols], plain) - te["vero"]).mean()
+        full = fit(tr)
+        extra["con le assenze"] = np.abs(predict(te, full) - te["vero"]).mean()
     errors = pd.Series(
         {
             "modello": np.abs(pred - te["vero"]).mean(),

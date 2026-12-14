@@ -251,7 +251,6 @@ def _proiezioni(args: argparse.Namespace) -> None:
         "tre anni fa",
         "anni sotto i 25",
         "anni sopra i 30",
-        *(["assente l'anno scorso", "assente in media su 3 anni"] if missed is not None else []),
     ]
     print("Coefficienti: " + ", ".join(f"{k} {v:+.3f}" for k, v in zip(names, coef, strict=True)))
     print("Errore medio in minuti: " + ", ".join(f"{k} {v:.0f}" for k, v in err.items()))

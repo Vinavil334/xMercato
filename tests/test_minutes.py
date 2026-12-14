@@ -41,5 +41,5 @@ def test_absences_enter_as_features():
     share = minutes.absences(seasons)
     assert share["assente"].round(3).tolist() == [round(1 - 30 / 38, 3)]
     coef, err, n = minutes.evaluate(table, range(2018, 2020), range(2020, 2022), missed)
-    assert len(coef) == 8 and n > 0
-    assert "senza assenze" in err
+    assert len(coef) == 6 and n > 0
+    assert err["con le assenze"] < err["modello"]  # here the absences do drive the minutes
