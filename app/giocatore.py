@@ -10,6 +10,7 @@ from __future__ import annotations
 import io
 import re
 import unicodedata
+from datetime import date
 from pathlib import Path
 
 import altair as alt
@@ -17,6 +18,7 @@ import pandas as pd
 import streamlit as st
 
 from xmercato import app_style, share_card
+from xmercato.models import aging
 from xmercato.recommend import careers
 from xmercato.recommend.slots import LABELS
 
@@ -65,6 +67,14 @@ def share_image(name, club, chips, stats, seasons_json) -> bytes:
 def slugify(text: str) -> str:
     plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-")
+
+
+GROUP_NAMES = {"POR": "portieri", "DIF": "difensori", "CEN": "centrocampisti", "ATT": "attaccanti"}
+
+
+@st.cache_data
+def load_curve(path: str) -> pd.DataFrame:
+    return pd.read_csv(path)
 
 
 def open_similar() -> None:
@@ -183,6 +193,44 @@ else:
         width="stretch",
         help="Un'immagine 1200×630 da condividere, con i numeri principali e due grafici",
     )  # fmt: skip
+
+curve_path = FOLDER / f"curve_eta_{tag}.csv"
+group = aging.GROUPS.get(me["slot"])
+if curve_path.exists() and group and pd.notna(me["eta"]):
+    start = {
+        "valore": me["valore"],
+        "ga90": me["ga90_previsti"] if pd.notna(me["ga90_previsti"]) else me["ga90_a"],
+        "quota": me["quota_minuti"],
+    }
+    ahead = aging.project(load_curve(str(curve_path)), group, me["eta"], start)
+    first = int(seasons["stagione"].max()) + 1 if len(seasons) else date.today().year
+    st.subheader("Le prossime stagioni, secondo l'età")
+    st.dataframe(
+        pd.DataFrame(
+            {
+                "Stagione": [season_label(first + k) for k in ahead["avanti"]],
+                "Età": ahead["eta"],
+                "Valore": ahead["valore"],
+                "G+A/90 livello A": ahead["ga90"],
+                "Quota minuti": 100 * ahead["quota"],
+            }
+        ),
+        hide_index=True,
+        width="stretch",
+        column_config={
+            "Valore": st.column_config.NumberColumn(format="%.1f mln"),
+            "G+A/90 livello A": st.column_config.NumberColumn(format="%.2f"),
+            "Quota minuti": st.column_config.ProgressColumn(
+                format="%.0f%%", min_value=0, max_value=100
+            ),
+        },
+    )
+    st.caption(
+        f"Valore, gol + assist e minuti di oggi portati avanti con la curva d'età dei "
+        f"{GROUP_NAMES[group]}: come cambiano in media, da un anno all'altro, i giocatori dello "
+        "stesso ruolo e della stessa età nei principali campionati europei. Conta solo chi gioca "
+        "entrambe le stagioni, quindi per i più anziani la curva è un po' ottimista."
+    )
 
 st.subheader("Giocatori simili")
 alike = careers.similar(players.assign(ga90=players["ga90_a"]), tm_id)
