@@ -489,6 +489,18 @@ differenza è solo quella delle mosse. Un giocatore preso da un'altra squadra di
 indebolisce. Gli effetti sono piccoli: un titolare da 40 milioni al posto di uno da 10 sposta
 qualche decimo di punto a fine stagione, coerente con quanto le quote reagiscono alle formazioni.
 
+### Punti in più per ogni candidato (14/12/2026)
+
+Lo stesso conto, fatto per tutti i candidati della pagina Mercato senza simulare
+(`recommend/points.py`): per ogni squadra si calcolano i punti attesi delle partite che restano,
+partita per partita dalle forze stimate, prima e dopo un undici che vale il 10% in più. Il
+rapporto è la "pendenza" della squadra (con mezza stagione da giocare, circa 0,3 punti per un
++10%; una stagione intera circa 0,7). Il candidato entra al posto del titolare più debole del
+suo ruolo se vale di più, altrimenti porta zero; i punti sono la variazione dell'undici per la
+pendenza. Le partite prima dell'apertura della finestra sono contate anche loro, quindi a
+gennaio la stima è un po' larga. Non tiene conto della panchina, né di chi indebolisce la
+squadra da cui arriva.
+
 ## Domande aperte
 
 1. **Quanto tempo a settimana?** La roadmap ipotizza 5-6 ore.
