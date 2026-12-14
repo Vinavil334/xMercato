@@ -456,7 +456,8 @@ def classifica() -> None:
 - **Modello.** La forza in attacco e in difesa di ogni squadra è stimata con un modello di Poisson
   dai risultati fino alla data scelta e, se lo lasci attivo, da quelli delle due stagioni precedenti:
   le partite più vecchie contano meno (metà peso ogni 9 mesi circa) e le neopromosse partono sotto la
-  media. Le partite rimanenti vengono giocate migliaia di volte.
+  media. Le partite rimanenti vengono giocate migliaia di volte, con la correzione di Dixon-Coles che
+  rende un po' più frequenti 0-0 e 1-1 (il Poisson semplice sottostima i pareggi).
 - **Quanto è preciso.** Provato sulle stagioni 2020–2025 partita per partita, questo modello resta
   dietro alle quote dei bookmaker, ma recupera circa il 60% della distanza rispetto al modello con la
   sola stagione in corso. Dettagli in `docs/STUDIO.md` nel repository.

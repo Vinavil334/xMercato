@@ -40,6 +40,7 @@ GOALS = ModelConfig(
     half_life_days=270,
     shrinkage=4.0,
     promoted_prior=(-0.45, -0.45),
+    rho=-0.058,  # Dixon-Coles, estimated on 2015-2019 (docs/STUDIO.md)
 )
 XG_MIX = GOALS.with_(name="storico, gol + xG", xg_share=0.5)
 CONFIGS = {"base": BASELINE, "gol": GOALS, "xg": XG_MIX}
