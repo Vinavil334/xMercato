@@ -23,6 +23,7 @@ import numpy as np
 import pandas as pd
 
 from xmercato.evaluation.needs_backtest import arrivals, clubs_of_season
+from xmercato.features import national
 from xmercato.recommend.slots import slot_of
 
 BIG5 = ["GB1", "ES1", "IT1", "L1", "FR1"]
@@ -41,6 +42,7 @@ def signings(
     valuations: pd.DataFrame,
     players: pd.DataFrame,
     years: Iterable[int],
+    national_games: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     """Summer signings of Big 5 clubs, with what was known then and what happened after."""
     valuations = valuations.assign(date=pd.to_datetime(valuations["date"]))
@@ -61,6 +63,10 @@ def signings(
         frame["valore"] = _value_on(valuations, ids, day + pd.Timedelta(days=60))
         frame["valore_dopo"] = _value_on(valuations, ids, pd.Timestamp(f"{year + 2}-07-01"))
         frame["eta"] = ((day - ids.map(born)).dt.days / 365.25).to_numpy()
+        if national_games is not None:
+            caps = national.before(national_games, ids, day)
+            frame["nazionale"] = caps["nazionale"].to_numpy()
+            frame["nazionale_4anni"] = caps["nazionale_4anni"].to_numpy()
 
         # Last season, wherever he played.
         last = player_seasons[player_seasons["season"] == year - 1]
@@ -149,6 +155,9 @@ def design(df: pd.DataFrame) -> np.ndarray:
         (df["slot"] == s).astype(float) for s in ["POR", "DC", "TD", "TS", "TRQ", "ALI", "ATT"]
     ]
     cols += [(df["campionato_club"] == lg).astype(float) for lg in BIG5[1:]]
+    if "nazionale" in df:
+        cols.append(np.log1p(df["nazionale"]))
+        cols.append(np.log1p(df["nazionale_4anni"]))
     return np.column_stack(cols)
 
 

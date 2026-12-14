@@ -18,6 +18,7 @@ from collections.abc import Iterable
 import numpy as np
 import pandas as pd
 
+from xmercato.features import national
 from xmercato.recommend.slots import slot_of
 
 LEAGUES = ["IT1", "GB1", "ES1", "L1", "FR1", "PO1", "NL1", "BE1", "TR1"]
@@ -40,6 +41,7 @@ def snapshots(
     player_seasons: pd.DataFrame,
     players: pd.DataFrame,
     years: Iterable[int],
+    national_games: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     """One row per player and 1 July: features known that day and the value a year later."""
     valuations = valuations.assign(date=pd.to_datetime(valuations["date"]))
@@ -77,6 +79,10 @@ def snapshots(
                 .to_numpy(),
             }
         )
+        if national_games is not None:
+            caps = national.before(national_games, pd.Series(ids), day)
+            frame["nazionale"] = caps["nazionale"].to_numpy()
+            frame["nazionale_4anni"] = caps["nazionale_4anni"].to_numpy()
         fresh = (day - now["date"]).dt.days.to_numpy() <= MAX_AGE_OF_VALUE
         updated = (nxt["date"] > day + pd.Timedelta(days=180)).to_numpy()
         frame = frame[fresh & updated & (frame["valore"] > 0) & (frame["valore_dopo"] > 0)]
@@ -106,6 +112,9 @@ def _design(df: pd.DataFrame) -> np.ndarray:
     cols += [(league == lg).astype(float) for lg in LEAGUES]
     # Minutes matter more for the young: a 19-year-old who plays is a different asset.
     cols.append(df["quota_minuti"].fillna(0) * (df["eta"] < 23))
+    if "nazionale" in df:
+        cols.append(np.log1p(df["nazionale"]))
+        cols.append(np.log1p(df["nazionale_4anni"]))
     return np.column_stack(cols)
 
 

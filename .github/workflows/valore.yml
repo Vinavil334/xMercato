@@ -9,6 +9,7 @@ on:
     paths:
       - "src/xmercato/models/value.py"
       - "src/xmercato/models/good_buy.py"
+      - "src/xmercato/features/national.py"
       - ".github/workflows/valore.yml"
 
 defaults:
