@@ -633,6 +633,12 @@ def main() -> None:
             url_path="giocatori",
         ),
         st.Page(
+            str(Path(__file__).with_name("sottovalutati.py")),
+            title="Sottovalutati",
+            icon=":material/savings:",
+            url_path="sottovalutati",
+        ),
+        st.Page(
             str(Path(__file__).with_name("confronto.py")),
             title="Confronto",
             icon=":material/compare_arrows:",

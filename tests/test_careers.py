@@ -102,3 +102,28 @@ def test_app_players_joins_squads_candidates_and_seasons(tmp_path):
     assert one["gol90"] == 90 * 7 / 2350
     assert {"quota_titolare", "assist90", "ga90_previsti"} <= set(players.columns)
     assert len(seasons) == len(record)
+
+
+def test_fair_values_out_of_fold():
+    from xmercato.recommend import undervalued
+
+    rng = np.random.default_rng(0)
+    n = 300
+    players = pd.DataFrame(
+        {
+            "tm_id": range(n),
+            "slot": rng.choice(["DC", "CC", "ATT"], n),
+            "eta": rng.uniform(19, 34, n),
+            "campionato": rng.choice(["Serie A", "Belgio"], n),
+            "club": rng.choice(list("ABCDEFGHIJ"), n),
+            "scadenza": "2028-06-30",
+            "quota_minuti": rng.uniform(0, 1, n),
+            "quota_titolare": rng.uniform(0, 1, n),
+            "ga90": rng.uniform(0, 0.8, n),
+        }
+    )
+    players["valore"] = np.exp(1 + 2 * players["quota_minuti"] + rng.normal(0, 0.3, n))
+    table, check = undervalued.fair_values(players, pd.Timestamp("2026-12-14"))
+    assert len(table) == n
+    assert check["errore"] < check["errore_senza_rendimento"]
+    assert table["rapporto"].is_monotonic_decreasing
