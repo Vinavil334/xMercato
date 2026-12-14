@@ -89,3 +89,10 @@ def test_injured_players_are_listed(page):
     assert "Manuel Locatelli" in set(editor["Giocatore"])
     squad = _tables(page)[("Giocatore", "Ruolo")].set_index("Giocatore")
     assert squad.loc["Manuel Locatelli", "Stato"] == "fuori per la finestra"
+
+
+def test_every_club_has_its_priorities(page):
+    frames = [f.value for f in page.dataframe]
+    overview = next(f for f in frames if "Priorità 1" in f.columns)
+    assert len(overview) == 20
+    assert overview["Urgenza 1"].is_monotonic_decreasing
