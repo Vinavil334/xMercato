@@ -31,7 +31,13 @@ from xmercato.evaluation import (
     lineups_backtest,
     needs_backtest,
 )
-from xmercato.features import lineup_strength, player_ids, player_seasons, understat_seasons
+from xmercato.features import (
+    lineup_strength,
+    national,
+    player_ids,
+    player_seasons,
+    understat_seasons,
+)
 from xmercato.ingest import football_data, football_data_org, history, transfermarkt, understat
 from xmercato.models import forecast, good_buy, minutes, projections, value
 from xmercato.recommend import availability, market
@@ -235,15 +241,37 @@ def _proiezioni(args: argparse.Namespace) -> None:
     print("Errore medio in minuti: " + ", ".join(f"{k} {v:.0f}" for k, v in err.items()))
 
 
+def _national_games(tm_dir: str) -> pd.DataFrame:
+    games = transfermarkt.load_table("games", tm_dir)
+    competitions = transfermarkt.load_table("competitions", tm_dir)
+    tournaments = national.tournament_games(games, competitions)
+    played = national.appearances_by_player(
+        transfermarkt.load_table("appearances", tm_dir), tournaments
+    )
+    kinds = ", ".join(sorted(competitions["type"].astype(str).unique()))
+    print(f"Tipi di competizione: {kinds}")
+    print(
+        f"Partite di tornei per nazionali: {len(tournaments)}, presenze: {len(played)}, "
+        f"dal {played['date'].min():%Y} al {played['date'].max():%Y}"
+    )
+    return played
+
+
 def _valore(args: argparse.Namespace) -> None:
     data = market_data.load(args.dati)
     valuations = transfermarkt.load_table("player_valuations", args.tm)
     years = range(args.scelta_da, args.a + 1)
-    cases = value.snapshots(valuations, data.player_seasons, data.players, years)
+    caps = _national_games(args.tm)
+    cases = value.snapshots(valuations, data.player_seasons, data.players, years, caps)
     print(f"{len(cases)} casi (giocatore e 1 luglio), {cases['anno'].min()}-{cases['anno'].max()}")
     train = range(args.scelta_da, args.da)
     test = range(args.da, args.a + 1)
-    result = value.evaluate(cases, train, test)
+    # The national-team history made the model slightly worse (docs/STUDIO.md): it stays out
+    # of the model and is shown as a comparison.
+    result = value.evaluate(cases.drop(columns=["nazionale", "nazionale_4anni"]), train, test)
+    with_caps = value.evaluate(cases, train, test)
+    with_caps = with_caps[with_caps["metodo"] == "modello"].assign(metodo="con nazionale")
+    result = pd.concat([result, with_caps], ignore_index=True)
     table = result.pivot_table(
         index="fascia", columns="metodo", values="errore tipico %", sort=False
     ).round(1)
@@ -276,11 +304,21 @@ def _buon_acquisto(args: argparse.Namespace) -> None:
     train, test = range(args.scelta_da, args.da), range(args.da, args.a + 1)
     snaps = value.snapshots(valuations, data.player_seasons, data.players, train)
     age_change = value.age_baseline(snaps)
+    caps = _national_games(args.tm)
     cases = good_buy.signings(
-        transfers, data.player_seasons, valuations, data.players, range(train.start, test.stop)
+        transfers,
+        data.player_seasons,
+        valuations,
+        data.players,
+        range(train.start, test.stop),
+        caps,
     )
     print(f"{len(cases)} acquisti estivi di club dei Big 5, {train.start}-{test.stop - 1}")
+    # As for the value: the national-team history stays out, shown as a comparison.
+    with_caps, _, _ = good_buy.evaluate(cases, age_change, train, test)
+    cases = cases.drop(columns=["nazionale", "nazionale_4anni"])
     table, calib, rates = good_buy.evaluate(cases, age_change, train, test)
+    table.loc["con nazionale"] = with_caps.loc["modello"]
     with pd.option_context("display.width", 200):
         print(
             f"\nAddestrato su {train.start}-{train.stop - 1}, "
