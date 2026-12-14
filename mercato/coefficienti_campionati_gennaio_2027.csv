@@ -1,0 +1,15 @@
+competition_id,campionato,spostamenti,fattore
+IT1,Serie A,13098,1.0
+BE1,Belgio,26,0.842
+DK1,Superliga,11,0.829
+ES1,Liga,46,1.108
+FR1,Ligue 1,73,0.967
+GB1,Premier League,79,1.245
+GR1,Super League 1,12,1.018
+L1,Bundesliga,31,0.887
+NL1,Olanda,20,0.888
+PO1,Portogallo,17,0.9
+RU1,Premier Liga,4,1.022
+SC1,Scottish Premiership,6,1.019
+TR1,Turchia,30,0.929
+UKR1,Premier Liga,3,0.916
