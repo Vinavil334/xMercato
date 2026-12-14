@@ -446,6 +446,17 @@ Le partite di questa stagione giocate prima della prima previsione pubblicata (1
 marcate come tali e si possono escludere nella pagina: sono oneste nel metodo, ma non sono state
 pubblicate prima delle partite.
 
+## Simulatore di mercato
+
+La pagina *Simulatore* toglie e aggiunge giocatori alla rosa di una squadra e rifà tre conti:
+i fabbisogni (lo stesso calcolo della pagina Mercato, con gli infortuni che seguono il giocatore),
+il valore dell'undici titolare più probabile e, da questo, i gol fatti e subiti con le elasticità
+stimate sulle quote (+10% di valore dell'undici: circa +1% di gol fatti e −1,3% di gol degli
+avversari). La classifica si simula con e senza le mosse sulle stesse partite casuali, così la
+differenza è solo quella delle mosse. Un giocatore preso da un'altra squadra di Serie A la
+indebolisce. Gli effetti sono piccoli: un titolare da 40 milioni al posto di uno da 10 sposta
+qualche decimo di punto a fine stagione, coerente con quanto le quote reagiscono alle formazioni.
+
 ## Domande aperte
 
 1. **Quanto tempo a settimana?** La roadmap ipotizza 5-6 ore.
