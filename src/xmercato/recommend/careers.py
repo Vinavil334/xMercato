@@ -200,6 +200,9 @@ def app_players(folder: Path, tag: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     last = by_season(record).groupby("tm_id").tail(1).set_index("tm_id")
     for col in ("quota_minuti", "quota_titolare", "ga90", "gol90", "assist90"):
         players[col] = players["tm_id"].map(last[col]) if len(last) else np.nan
+    # League and club of the season those numbers come from (may differ from today's).
+    for col, name in (("campionato", "campionato_ultima"), ("club", "club_ultima")):
+        players[name] = players["tm_id"].map(last[col]) if len(last) else np.nan
     proj = folder / f"proiezioni_{tag}.csv"
     if proj.exists():
         players["ga90_previsti"] = players["tm_id"].map(

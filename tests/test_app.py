@@ -187,3 +187,11 @@ def test_simulatore_moves_a_player(monkeypatch):
     touched = next(f for f in frames if "Differenza punti" in f.columns)
     change = touched.set_index("Squadra")["Differenza punti"]
     assert change["Inter"] > 0 > change["Napoli"]
+
+
+def test_sottovalutati_page_lists_players():
+    page = str(Path(APP).with_name("sottovalutati.py"))
+    at = AppTest.from_file(page, default_timeout=60).run()
+    assert not at.exception
+    if list(MARKET.glob("carriere_*.csv")):
+        assert len(at.dataframe) == 1
