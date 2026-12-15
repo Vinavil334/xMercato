@@ -26,6 +26,17 @@ ORIGINAL_LOAD = football_data.load_results
 MARKET = Path(__file__).resolve().parents[1] / "mercato"
 
 
+@pytest.fixture(autouse=True)
+def _package_already_fresh(monkeypatch):
+    """The app drops the package modules the first time it runs in a process, which would
+    undo the tests' monkeypatching: mark the sources as already seen."""
+    import sys
+
+    package = Path(APP).parents[1] / "src" / "xmercato"
+    stamp = max(p.stat().st_mtime for p in package.rglob("*.py"))
+    monkeypatch.setattr(sys, "_xmercato_stamp", stamp, raising=False)
+
+
 @pytest.fixture
 def app(monkeypatch):
     # The app downloads seasons from football-data.co.uk: in tests every download fails,
@@ -268,3 +279,31 @@ def test_home_links_every_section():
     assert [s.value for s in at.subheader] == ["Campionato", "Mercato", "Giocatori", "Giochi"]
     at.switch_page("gioco_indovina.py").run()
     assert not at.exception
+
+
+def test_package_is_reloaded_when_its_sources_change(tmp_path, monkeypatch):
+    import importlib.util
+    import sys
+
+    spec = importlib.util.spec_from_file_location("main_app", APP)
+    main_app = importlib.util.module_from_spec(spec)
+    monkeypatch.setattr(
+        st, "navigation", lambda *a, **k: type("P", (), {"run": lambda self: None})()
+    )
+    monkeypatch.setattr(st, "set_page_config", lambda *a, **k: None)
+    spec.loader.exec_module(main_app)
+    package = tmp_path / "xmercato"
+    package.mkdir()
+    (package / "a.py").write_text("x = 1\n")
+    monkeypatch.setattr(main_app, "PACKAGE", package)
+    monkeypatch.setattr(sys, "_xmercato_stamp", None, raising=False)
+    import xmercato.share_card  # noqa: F401
+
+    assert main_app.fresh_package() and "xmercato.share_card" not in sys.modules
+    import xmercato.share_card  # noqa: F401, F811
+
+    assert not main_app.fresh_package() and "xmercato.share_card" in sys.modules
+    import os
+
+    os.utime(package / "a.py", (1e9, 2e9))
+    assert main_app.fresh_package()
