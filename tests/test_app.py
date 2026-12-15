@@ -12,6 +12,7 @@ from streamlit.testing.v1 import AppTest  # noqa: E402
 from xmercato.ingest import football_data  # noqa: E402
 
 APP = str(Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py")
+CLASSIFICA = str(Path(APP).with_name("classifica.py"))
 SAMPLE = "2025/26 (completa, inclusa nell'app)"
 
 
@@ -31,7 +32,7 @@ def app(monkeypatch):
     # so the app falls back to the bundled season and to the one-season model.
     monkeypatch.setattr(football_data, "load_results", _offline)
     st.cache_data.clear()
-    at = AppTest.from_file(APP, default_timeout=60)
+    at = AppTest.from_file(CLASSIFICA, default_timeout=60)
     at.run()
     # Work on the bundled season so the tests never touch the network.
     at.sidebar.radio[0].set_value(SAMPLE).run()
@@ -92,7 +93,7 @@ def test_uses_the_previous_seasons_when_available(monkeypatch):
         football_data, "load_results", lambda source: ORIGINAL_LOAD(football_data.SAMPLE_SEASON)
     )
     st.cache_data.clear()
-    at = AppTest.from_file(APP, default_timeout=60)
+    at = AppTest.from_file(CLASSIFICA, default_timeout=60)
     at.run()
     at.sidebar.radio[0].set_value(SAMPLE).run()
     assert not at.exception
@@ -113,7 +114,7 @@ def test_injuries_in_the_season_in_progress(monkeypatch):
     sample = ORIGINAL_LOAD(football_data.SAMPLE_SEASON)
     monkeypatch.setattr(football_data, "load_results", lambda source: sample.head(110))
     st.cache_data.clear()
-    at = AppTest.from_file(APP, default_timeout=120)
+    at = AppTest.from_file(CLASSIFICA, default_timeout=120)
     at.run()
     assert not at.exception
     assert [t.label for t in at.toggle] == ["Conta gli infortuni"]
@@ -220,3 +221,50 @@ def test_report_page_has_needs_and_image():
     if list(MARKET.glob("candidati_*.csv")):
         assert at.selectbox[0].value == "Juventus"
         assert len(at.subheader) >= 1
+
+
+def test_ds_game_plays_a_season(monkeypatch):
+    monkeypatch.setattr(football_data, "load_results", _offline)
+    st.cache_data.clear()
+    at = AppTest.from_file(str(Path(APP).with_name("gioco_ds.py")), default_timeout=120).run()
+    assert not at.exception
+    if not list(MARKET.glob("rosa_*.csv")):
+        return
+    at.multiselect[1].select(at.multiselect[1].options[-1]).run()
+    at.button[0].click().run()
+    assert not at.exception
+    assert [s.value for s in at.subheader] == ["Classifica finale della tua stagione"]
+
+
+def test_guess_game_reveals_a_clue_on_a_wrong_answer():
+    at = AppTest.from_file(str(Path(APP).with_name("gioco_indovina.py")), default_timeout=60).run()
+    assert not at.exception
+    if not list(MARKET.glob("carriere_*.csv")):
+        return
+    seen = len(at.markdown)
+    answer = at.session_state["g_round"].answer
+    names = at.session_state["g_round"].options
+    wrong = next(o for o in names if o != answer)
+    at.button(key=f"g_opt_{wrong}").click().run()
+    assert not at.exception and len(at.markdown) == seen + 1
+
+
+def test_budget_xi_game_needs_eleven_players(monkeypatch):
+    monkeypatch.setattr(football_data, "load_results", _offline)
+    st.cache_data.clear()
+    at = AppTest.from_file(str(Path(APP).with_name("gioco_xi.py")), default_timeout=120).run()
+    assert not at.exception
+    if not list(MARKET.glob("carriere_*.csv")):
+        return
+    assert len(at.selectbox) == 11 and not at.subheader
+    for i in range(11):
+        at.selectbox[i].select_index(len(at.selectbox[i].options) - 1).run()
+    assert not at.exception and [s.value for s in at.subheader] == ["Classifica attesa"]
+
+
+def test_home_links_every_section():
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    assert not at.exception
+    assert [s.value for s in at.subheader] == ["Campionato", "Mercato", "Giocatori", "Giochi"]
+    at.switch_page("gioco_indovina.py").run()
+    assert not at.exception

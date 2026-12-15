@@ -685,60 +685,78 @@ def show_injuries(effect: pd.DataFrame, summary: pd.DataFrame, without: pd.DataF
         )
 
 
+def page(file: str, title: str, icon: str, url: str) -> st.Page:
+    return st.Page(str(Path(__file__).with_name(file)), title=title, icon=icon, url_path=url)
+
+
+SECTIONS = {
+    "Campionato": (
+        "Come finirà la stagione e come va il modello giornata per giornata.",
+        [
+            ("classifica.py", "Classifica", ":material/leaderboard:", "classifica"),
+            ("previsioni.py", "Previsioni", ":material/fact_check:", "previsioni"),
+        ],
+    ),
+    "Mercato": (
+        "Dove ogni squadra ha bisogno di rinforzi, chi prendere e cosa cambierebbe.",
+        [
+            ("mercato.py", "Fabbisogni e candidati", ":material/swap_horiz:", "mercato"),
+            ("report.py", "Report squadra", ":material/summarize:", "report"),
+            ("simulatore.py", "Simulatore", ":material/tune:", "simulatore"),
+            ("sottovalutati.py", "Sottovalutati", ":material/savings:", "sottovalutati"),
+        ],
+    ),
+    "Giocatori": (
+        "Schede, confronti e la tua lista di osservati.",
+        [
+            ("giocatore.py", "Cerca un giocatore", ":material/person_search:", "giocatori"),
+            ("confronto.py", "Confronto", ":material/compare_arrows:", "confronto"),
+            ("osservati.py", "Osservati", ":material/visibility:", "osservati"),
+        ],
+    ),
+    "Giochi": (
+        "Mettiti alla prova con i dati veri della Serie A.",
+        [
+            ("gioco_ds.py", "Fai il DS", ":material/work:", "fai-il-ds"),
+            ("gioco_indovina.py", "Indovina il giocatore", ":material/quiz:", "indovina"),
+            ("gioco_xi.py", "Squadra a budget", ":material/payments:", "squadra-a-budget"),
+        ],
+    ),
+}
+
+
+def home(pages: dict[str, list[st.Page]]) -> None:
+    app_style.inject()
+    app_style.hero(
+        "Il mercato della Serie A, con i numeri",
+        "Classifica simulata, fabbisogni di ogni squadra, candidati e giochi: tutto da dati "
+        "pubblici e modelli verificati sul passato. Scegli da dove partire.",
+        kicker="xMercato",
+    )
+    info = sorted(MARKET.glob("info_*.json"))
+    if info:
+        data = json.loads(info[-1].read_text())
+        if data.get("risultati_al"):
+            st.caption(
+                f"Risultati aggiornati al {pd.Timestamp(data['risultati_al']):%d/%m/%Y}; "
+                "i dati si aggiornano da soli dopo ogni giornata."
+            )
+    names = list(SECTIONS)
+    for row in (names[:2], names[2:]):
+        for col, name in zip(st.columns(len(row)), row, strict=True):
+            box = col.container(border=True)
+            box.subheader(name)
+            box.caption(SECTIONS[name][0])
+            for p in pages[name]:
+                box.page_link(p, label=p.title, icon=p.icon)
+
+
 def main() -> None:
     st.set_page_config(page_title="xMercato", page_icon="⚽", layout="wide")
-    pages = [
-        st.Page(classifica, title="Classifica", icon=":material/leaderboard:", default=True),
-        st.Page(
-            str(Path(__file__).with_name("mercato.py")),
-            title="Mercato",
-            icon=":material/swap_horiz:",
-            url_path="mercato",
-        ),
-        st.Page(
-            str(Path(__file__).with_name("report.py")),
-            title="Report squadra",
-            icon=":material/summarize:",
-            url_path="report",
-        ),
-        st.Page(
-            str(Path(__file__).with_name("simulatore.py")),
-            title="Simulatore",
-            icon=":material/tune:",
-            url_path="simulatore",
-        ),
-        st.Page(
-            str(Path(__file__).with_name("giocatore.py")),
-            title="Giocatori",
-            icon=":material/person_search:",
-            url_path="giocatori",
-        ),
-        st.Page(
-            str(Path(__file__).with_name("sottovalutati.py")),
-            title="Sottovalutati",
-            icon=":material/savings:",
-            url_path="sottovalutati",
-        ),
-        st.Page(
-            str(Path(__file__).with_name("osservati.py")),
-            title="Osservati",
-            icon=":material/visibility:",
-            url_path="osservati",
-        ),
-        st.Page(
-            str(Path(__file__).with_name("confronto.py")),
-            title="Confronto",
-            icon=":material/compare_arrows:",
-            url_path="confronto",
-        ),
-        st.Page(
-            str(Path(__file__).with_name("previsioni.py")),
-            title="Previsioni",
-            icon=":material/fact_check:",
-            url_path="previsioni",
-        ),
-    ]
-    st.navigation(pages).run()
+    pages = {name: [page(*spec) for spec in specs] for name, (_, specs) in SECTIONS.items()}
+    start = st.Page(lambda: home(pages), title="Inizio", icon=":material/home:", default=True)
+    st.navigation({"": [start], **pages}, position="top").run()
 
 
-main()
+if __name__ == "__main__":
+    main()
