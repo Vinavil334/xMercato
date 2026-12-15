@@ -12,22 +12,45 @@ import sys
 from datetime import date
 from pathlib import Path
 
+PACKAGE = Path(__file__).resolve().parents[1] / "src" / "xmercato"
+
+
+def fresh_package() -> bool:
+    """Drop the ``xmercato`` modules from memory when their source files changed.
+
+    The deployed app pulls new commits without restarting. Streamlit re-runs the page
+    scripts but keeps the package modules it imported first, so a page could call a
+    function that no longer has the arguments it expects. Comparing the newest source
+    file time with the one seen last makes the next imports read the new code (also on
+    the first run of a process, which costs one import). Returns True if it dropped them.
+    """
+    files = list(PACKAGE.rglob("*.py")) if PACKAGE.is_dir() else []
+    stamp = max((p.stat().st_mtime for p in files), default=0.0)
+    if getattr(sys, "_xmercato_stamp", None) == stamp:
+        return False
+    for name in [n for n in sys.modules if n == "xmercato" or n.startswith("xmercato.")]:
+        del sys.modules[name]
+    sys._xmercato_stamp = stamp
+    return True
+
+
+fresh_package()
 try:
     import xmercato  # noqa: F401
 except ModuleNotFoundError:  # running from a checkout where the package is not installed
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+    sys.path.insert(0, str(PACKAGE.parent))
 
-import altair as alt
-import numpy as np
-import pandas as pd
-import streamlit as st
+import altair as alt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+import streamlit as st  # noqa: E402
 
-from xmercato import app_style
-from xmercato.ingest import football_data
-from xmercato.models import forecast, lineups
-from xmercato.recommend import availability
-from xmercato.recommend.market import NeedParts
-from xmercato.sim import season
+from xmercato import app_style  # noqa: E402
+from xmercato.ingest import football_data  # noqa: E402
+from xmercato.models import forecast, lineups  # noqa: E402
+from xmercato.recommend import availability  # noqa: E402
+from xmercato.recommend.market import NeedParts  # noqa: E402
+from xmercato.sim import season  # noqa: E402
 
 SEED = 2026
 SAMPLE_LABEL = "2025/26 (completa, inclusa nell'app)"
