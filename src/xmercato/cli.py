@@ -39,7 +39,16 @@ from xmercato.features import (
     understat_seasons,
 )
 from xmercato.ingest import football_data, football_data_org, history, transfermarkt, understat
-from xmercato.models import aging, forecast, good_buy, league_factors, minutes, projections, value
+from xmercato.models import (
+    aging,
+    forecast,
+    good_buy,
+    league_factors,
+    minutes,
+    projections,
+    squad_prior,
+    value,
+)
 from xmercato.recommend import availability, careers, market, points, watchlist
 from xmercato.recommend import candidates as candidates_mod
 from xmercato.recommend import data as market_data
@@ -453,6 +462,9 @@ def _backtest(args: argparse.Namespace) -> None:
     if args.dixon_coles:
         _dixon_coles(args)
         return
+    if args.rosa:
+        _backtest_rosa(args)
+        return
     past = history.read(args.storico)
     seasons = range(args.da, args.a + 1)
     configs = [forecast.CONFIGS[name] for name in args.modelli]
@@ -472,6 +484,57 @@ def _backtest(args: argparse.Namespace) -> None:
         scored.to_csv(out / "partite.csv", index=False)
         tables.to_csv(out / "classifiche.csv", index=False)
         print(f"\nDettagli in {out}/")
+
+
+def _hit_rate(scored: pd.DataFrame) -> pd.Series:
+    """Share of matches where the most likely outcome happened, by model."""
+    p = scored[["p_home", "p_draw", "p_away"]].to_numpy(dtype=float)
+    outcome = np.select(
+        [scored["home_goals"] > scored["away_goals"], scored["home_goals"] == scored["away_goals"]],
+        [0, 1],
+        2,
+    )
+    return (
+        pd.Series(p.argmax(axis=1) == outcome, index=scored.index).groupby(scored["model"]).mean()
+    )
+
+
+def _backtest_rosa(args: argparse.Namespace) -> None:
+    """Choose the weight of the squad-value prior on --scelta-da..--scelta-a, test it after."""
+    past = history.read(args.storico)
+    elevens = pd.read_csv(Path(args.rosa) / "formazioni_serie_a.csv.gz")
+    names = pd.read_csv(Path(args.rosa) / "club.csv.gz").set_index("club_id")["name"].to_dict()
+    values = squad_prior.team_values(elevens, names, past)
+    print(f"Undici con valore: {len(values)}, dal {values['date'].min():%Y-%m-%d}")
+    betas = [float(b) for b in args.beta.split(",")]
+    configs = [forecast.GOALS] + [
+        forecast.GOALS.with_(name=f"gol + rosa {b:g}", value_prior=b) for b in betas
+    ]
+
+    def run(seasons: range) -> pd.DataFrame:
+        preds = [backtest.predict_season(past, s, c, values) for s in seasons for c in configs]
+        preds.append(backtest.bookmaker_probabilities(past[past["season"].isin(seasons)]))
+        scored = backtest.score(pd.concat(preds, ignore_index=True))
+        table = backtest.summary(scored).assign(indovinati=_hit_rate(scored).round(4))
+        early = scored[scored.groupby(["season", "model"]).cumcount() < 100]
+        return table.assign(log_loss_prime_10=backtest.summary(early)["log_loss"])
+
+    choose = run(range(args.scelta_da, args.scelta_a + 1))
+    candidates = choose.drop(index="bookmaker", errors="ignore")
+    best = candidates["log_loss"].idxmin()
+    test = run(range(args.da, args.a + 1))
+    with pd.option_context("display.width", 200):
+        print(f"\nScelta su {args.scelta_da}-{args.scelta_a}:")
+        print(choose.sort_values("log_loss").to_string(), end="\n\n")
+        print(f"Migliore: {best}. Verifica su {args.da}-{args.a}:")
+        print(test.sort_values("log_loss").to_string(), end="\n\n")
+    for model in dict.fromkeys([forecast.GOALS.name, best, "bookmaker"]):
+        row = test.loc[model]
+        print(
+            f"::notice::Previsioni {args.da}-{args.a}, {model}: log loss {row['log_loss']:.4f} "
+            f"(prime 10 giornate {row['log_loss_prime_10']:.4f}), "
+            f"indovinati {100 * row['indovinati']:.1f}%"
+        )
 
 
 def _mercato_dati(args: argparse.Namespace) -> None:
@@ -908,6 +971,11 @@ def main(argv: list[str] | None = None) -> None:
         action="store_true",
         help="Estimate rho on --scelta-da..--scelta-a and test it on --da..--a",
     )
+    bt.add_argument(
+        "--rosa",
+        help="Folder of `xmercato mercato dati`: tries the prior from the elevens' value",
+    )
+    bt.add_argument("--beta", default="0.1,0.2,0.3,0.4,0.6", help="Values tried with --rosa")
     bt.add_argument("--scelta-da", type=int, default=2015)
     bt.add_argument("--scelta-a", type=int, default=2019)
     bt.set_defaults(func=_backtest)
