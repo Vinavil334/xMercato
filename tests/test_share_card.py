@@ -22,3 +22,31 @@ def test_player_card_is_a_1200x630_png():
     assert img.format == "PNG" and img.size == (1200, 630)
     empty = share_card.player_card("X", "Y", [], [], seasons.iloc[:0])
     assert Image.open(io.BytesIO(empty)).size == (1200, 630)
+
+
+def test_team_report_is_a_portrait_png():
+    import io
+
+    from PIL import Image
+
+    from xmercato import share_card
+
+    png = share_card.team_report(
+        "Juventus",
+        "Mercato di gennaio 2027",
+        [
+            ("Posizione attesa", "4°"),
+            ("Punti attesi", "68"),
+            ("Champions", "55%"),
+            ("Indisponibili", "3"),
+        ],
+        [
+            (
+                "Terzino destro",
+                "un solo titolare " * 20,
+                [("Nome Lunghissimo " * 4, "Club · 24 anni")],
+            )
+        ],
+        "nota",
+    )
+    assert Image.open(io.BytesIO(png)).size == (1080, 1350)
