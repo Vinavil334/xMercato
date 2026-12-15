@@ -463,6 +463,23 @@ solo la scadenza attuale. Il modello va sul sito come **fascia** (bassa, media, 
 *Riuscita* dei candidati, calcolata come se il giocatore fosse pagato al suo valore: nella verifica è
 riuscito circa il 29%, il 38% e il 53% degli acquisti delle tre fasce.
 
+### Seconda prova: contratti, nazionali, tendenza (15/12/2026)
+
+Tre aggiunte provate sugli acquisti definitivi del 2021-2024 (Brier, più basso è meglio; il
+riferimento è la frequenza per ruolo, 0,2459):
+
+| Variante | Brier | AUC |
+|---|---|---|
+| definitivi + costo (**sul sito**) | 0,2358 | 0,622 |
+| + tendenza (valore rispetto a un anno prima, minuti di due stagioni prima) | 0,2357 | 0,623 |
+| + tendenza + presenze in nazionale | 0,2362 | 0,622 |
+
+Nessuna cambia qualcosa. I contratti non si possono provare: Transfermarkt dà solo la scadenza di
+oggi, non quella al momento del trasferimento. Le curve d'età sono già dentro, perché la soglia del
+"tiene il valore" è proprio la variazione tipica per età. Il modello resta quello di prima e resta sul
+sito: batte la frequenza per ruolo in modo stabile (circa 4% di Brier in meno, AUC 0,62), ma distingue
+poco, ed è per questo che la pagina mostra solo tre fasce larghe.
+
 ## Previsioni della prossima giornata, alla prova
 
 Ogni mattina il workflow *Previsioni* salva le probabilità 1X2 della giornata successiva (modello dei
