@@ -176,6 +176,7 @@ table_col.caption(
     "sono quote delle partite della squadra; Gol, Assist per 90 minuti riportati al livello della "
     "Serie A con i coefficienti di campionato, vuoti sotto i 270 minuti. "
     "G+A/90 previsti solo per chi ha giocato in Serie A; una misura mancante è disegnata al "
-    "centro. Mancano misure difensive: i dati "
-    "gratuiti non hanno contrasti, parate o passaggi."
+    "centro. Contrasti, intercetti, duelli e passaggi chiave dell'ultima stagione vengono da "
+    "API-Football (vuoti sotto i 450 minuti o finché il download non arriva al suo campionato); "
+    "non ci sono parate per i portieri."
 )

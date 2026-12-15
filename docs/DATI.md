@@ -299,6 +299,17 @@ data/                 # ignorata da git
 └── outputs/          # previsioni pubblicabili, lette dall'app
 ```
 
+## Misure difensive (API-Football)
+
+Contrasti, intercetti, blocchi, duelli, passaggi chiave e dribbling dell'ultima stagione completa
+(2025/26) vengono dal piano gratuito di [API-Football](https://www.api-football.com): 100 richieste
+al giorno, solo stagioni passate, 20 giocatori per richiesta. I nove campionati dell'app sono
+qualche centinaio di pagine, quindi il workflow *Difesa* le scarica di notte un po' alla volta
+(`xmercato mercato difesa`, avanzamento in `difesa/stagione_2025_26.progresso.json`), partendo
+dalla Serie A. `suggerisci` abbina i giocatori a Transfermarkt per data di nascita e nome
+(`recommend/defense.py`) e scrive `mercato/difesa_<finestra>.csv`, che il radar del Confronto usa
+per difensori e centrocampisti. Serve il secret `API_FOOTBALL_KEY`.
+
 ## Aggiornamenti automatici
 
 - **Ogni mattina** il workflow *Previsioni* rifà le probabilità della prossima giornata e la verifica di
