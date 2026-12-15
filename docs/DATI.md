@@ -309,3 +309,9 @@ data/                 # ignorata da git
 - **Ogni venerdì mattina** un'attività programmata di Claude rilegge il bollettino infortuni DAZN e,
   se è cambiato, aggiorna `rose/indisponibili_*.csv` con una PR; l'unione fa ripartire il mercato.
   Nessuno scraping automatico: le fonti di infortuni gratuite e strutturate non esistono.
+- **A ogni aggiornamento del mercato** `xmercato mercato settimana` scrive la fotografia della
+  settimana in `mercato/osservati_settimane.csv` (una riga per giocatore e settimana, la più
+  recente della settimana vince): indisponibilità e rientro, partite e gol+assist degli attaccanti
+  di Serie A, probabilità d'acquisto più alta e squadre interessate. La pagina *Osservati* confronta
+  le ultime due settimane. Le prime tre (23/11, 30/11, 07/12) sono state ricostruite dai file
+  dello storico git di quelle date.

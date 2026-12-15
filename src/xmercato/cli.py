@@ -40,7 +40,7 @@ from xmercato.features import (
 )
 from xmercato.ingest import football_data, football_data_org, history, transfermarkt, understat
 from xmercato.models import aging, forecast, good_buy, league_factors, minutes, projections, value
-from xmercato.recommend import availability, careers, market, points
+from xmercato.recommend import availability, careers, market, points, watchlist
 from xmercato.recommend import candidates as candidates_mod
 from xmercato.recommend import data as market_data
 from xmercato.sim import race, season
@@ -662,6 +662,31 @@ def _with_points(
     return out
 
 
+def _mercato_settimana(args: argparse.Namespace) -> None:
+    folder = Path(args.cartella)
+    tag = watchlist.latest_tag(folder)
+    info = json.loads((folder / f"info_{tag}.json").read_text())
+    absences = None
+    if info.get("indisponibili") and Path(info["indisponibili"]).exists():
+        absences = availability.read(info["indisponibili"])
+    forwards = folder / f"forma_attaccanti_{tag}.csv"
+    week = watchlist.snapshot(
+        pd.read_csv(folder / f"rosa_{tag}.csv"),
+        pd.read_csv(folder / f"candidati_{tag}.csv"),
+        pd.read_csv(forwards) if forwards.exists() else None,
+        absences,
+        pd.Timestamp(args.data) if args.data else pd.Timestamp.today(),
+    )
+    out = Path(args.out) if args.out else folder / watchlist.FILE
+    history = watchlist.upsert(watchlist.read(out), week)
+    history.to_csv(out, index=False)
+    weeks = history["settimana"].nunique()
+    print(
+        f"::notice::Osservati: settimana del {week['settimana'].iloc[0]}, {len(week)} giocatori "
+        f"({(week['indisponibile'] != '').sum()} indisponibili); {weeks} settimane in archivio"
+    )
+
+
 def _mercato_nuovi_risultati(args: argparse.Namespace) -> None:
     """Exit 0 if the history has results newer than the latest market update, else 1."""
     past = history.read(args.storico)
@@ -929,6 +954,14 @@ def main(argv: list[str] | None = None) -> None:
     nuovi.add_argument("--storico", default="data/storico/serie_a.csv")
     nuovi.add_argument("--cartella", default="mercato")
     nuovi.set_defaults(func=_mercato_nuovi_risultati)
+
+    week = mercato_sub.add_parser(
+        "settimana", help="Add this week's snapshot of every player to the watchlist history"
+    )
+    week.add_argument("--cartella", default="mercato", help="Folder of the market files")
+    week.add_argument("--data", default=None, help="Day of the snapshot (default: today)")
+    week.add_argument("--out", default=None, help="Default: <cartella>/osservati_settimane.csv")
+    week.set_defaults(func=_mercato_settimana)
 
     marc = mercato_sub.add_parser("marcatori", help="This season's scorers from football-data.org")
     marc.add_argument("--stagione", type=int, default=None, help="Start year (default: current)")
