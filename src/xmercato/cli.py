@@ -40,7 +40,7 @@ from xmercato.features import (
 )
 from xmercato.ingest import football_data, football_data_org, history, transfermarkt, understat
 from xmercato.models import aging, forecast, good_buy, league_factors, minutes, projections, value
-from xmercato.recommend import availability, careers, market
+from xmercato.recommend import availability, careers, market, points
 from xmercato.recommend import candidates as candidates_mod
 from xmercato.recommend import data as market_data
 from xmercato.sim import race, season
@@ -556,6 +556,8 @@ def _mercato_suggerisci(args: argparse.Namespace) -> None:
     )
     if args.tm:
         candidates = _with_good_buy(candidates, parts.squad, data, args.tm, args.ultima)
+    if past is not None:
+        candidates = _with_points(candidates, parts, past, int(args.stagione[:4]))
     candidates.to_csv(out / f"candidati_{tag}.csv", index=False)
     parts.save(out, tag)
     proj = projections.current(data.player_seasons, data.players, int(args.stagione[:4]))
@@ -632,6 +634,30 @@ def _with_good_buy(
         f"::notice::Buon acquisto: modello su {int((~cases['prestito']).sum())} acquisti "
         "definitivi; "
         f"fasce dei candidati {out['fascia_riuscita'].value_counts().to_dict()}"
+    )
+    return out
+
+
+def _with_points(
+    candidates: pd.DataFrame, parts: market.NeedParts, past: pd.DataFrame, season_start: int
+) -> pd.DataFrame:
+    """Candidates with the points they would add to their club by the end of the season."""
+    if not (past["season"] == season_start).any():
+        return candidates
+    slope, left = points.club_slopes(past, season_start)
+    out = candidates.assign(
+        punti_in_piu=points.candidate_points(candidates, parts.squad, parts.usage, slope)
+    )
+    best = out.loc[out["punti_in_piu"].idxmax()] if len(out) else None
+    print(
+        f"::notice::Punti in più: {left} partite a testa da giocare, "
+        f"in media {slope.mean():.1f} punti per un undici che vale il 100% in più; "
+        + (
+            f"il candidato che ne porta di più è {best['giocatore']} al {best['club']} "
+            f"(+{best['punti_in_piu']:.1f})"
+            if best is not None
+            else "nessun candidato"
+        )
     )
     return out
 

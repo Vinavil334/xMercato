@@ -12,6 +12,7 @@ import hmac
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import streamlit as st
 
@@ -149,6 +150,14 @@ GOOD_BUY_HELP = (
 )
 
 
+POINTS_HELP = (
+    "Punti in più attesi per la squadra a fine stagione se lo prende: quanto sale il valore del "
+    "suo undici titolare (prende il posto del titolare più debole del ruolo, se vale di più; "
+    "altrimenti zero) tradotto in gol fatti e subiti con le elasticità ricavate dalle quote, e "
+    "in punti sulle partite che restano. Non conta l'aiuto dalla panchina."
+)
+
+
 def candidates_table(candidates: pd.DataFrame, proj: pd.Series, level: pd.Series) -> None:
     table = pd.DataFrame(
         {
@@ -165,6 +174,9 @@ def candidates_table(candidates: pd.DataFrame, proj: pd.Series, level: pd.Series
             "Assist": candidates["assist"],
             "G+A/90 livello A": candidates["tm_id"].map(level),
             "Riuscita": candidates.get("fascia_riuscita", pd.Series("", index=candidates.index)),
+            "Punti in più": candidates.get(
+                "punti_in_piu", pd.Series(np.nan, index=candidates.index)
+            ),
             "G+A/90 previsti": candidates["tm_id"].map(proj),
             "Contratto": candidates["scadenza"].replace("nan", ""),
             "Stato": candidates["stato"],
@@ -195,6 +207,7 @@ def candidates_table(candidates: pd.DataFrame, proj: pd.Series, level: pd.Series
             "G+A/90 previsti": st.column_config.NumberColumn(format="%.2f", help=PROJECTION_HELP),
             "G+A/90 livello A": st.column_config.NumberColumn(format="%.2f", help=LEVEL_HELP),
             "Riuscita": st.column_config.TextColumn(help=GOOD_BUY_HELP),
+            "Punti in più": st.column_config.NumberColumn(format="%+.1f", help=POINTS_HELP),
         },
     )  # fmt: skip
 
