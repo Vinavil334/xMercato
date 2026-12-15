@@ -3548,1180 +3548,1186 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-14,27807,Daniele Padelli,Udinese,,,,,,,0
 2026-12-14,27992,Luka Modrić,Milan,,,,,,,0
 2026-12-14,33571,Lorenzo De Silvestri,Bologna,,,,,,,0
-2026-12-14,42205,Yann Sommer,ha lasciato Inter,,,,,0.0033,Monza,7
-2026-12-14,54906,Matteo Darmian,Bologna,,,,,0.0033,Monza,2
+2026-12-14,42205,Yann Sommer,ha lasciato Inter,,,,,0.0039,Monza,8
+2026-12-14,54906,Matteo Darmian,Bologna,,,,,0.0037,Monza,3
 2026-12-14,55735,Henrikh Mkhitaryan,Inter,,,,,,,0
 2026-12-14,59016,David Alaba,Udinese,,,,,,,0
-2026-12-14,59377,David de Gea,Fiorentina,,,,,0.0036,Lecce,14
-2026-12-14,69633,Christian Eriksen,VfL Wolfsburg,,,,,0.0021,Lecce,2
+2026-12-14,59377,David de Gea,Fiorentina,,,,,0.004,Lecce,14
+2026-12-14,69633,Christian Eriksen,VfL Wolfsburg,,,,,0.0024,Lecce,3
 2026-12-14,70580,Raffaele Di Gennaro,Inter,,,,,,,0
 2026-12-14,73794,Duván Zapata,Torino,,,,0.0,,,0
-2026-12-14,74683,Nemanja Matić,Sassuolo,,,,,,,0
+2026-12-14,74683,Nemanja Matić,Sassuolo,,,,,0.0035,Frosinone,1
 2026-12-14,75411,Carlo Pinsoglio,Juventus,,,,,,,0
-2026-12-14,80894,Lukasz Skorupski,Bologna,,,,,0.0028,Frosinone,2
+2026-12-14,80894,Lukasz Skorupski,Bologna,,,,,0.003,Frosinone,3
 2026-12-14,81512,Christian Kabasele,Udinese,,,,,,,0
 2026-12-14,86784,Ricardo Rodríguez,Torino,tendine dei flessori,da definire,,,,,0
 2026-12-14,88595,Mauro Vigorito,Como,,,,,,,0
-2026-12-14,88755,Kevin De Bruyne,Napoli,,,13.0,6.0,0.0034,Torino,9
-2026-12-14,94005,Sead Kolasinac,Atalanta,,,,,0.0043,Cagliari,1
-2026-12-14,94529,Stephan El Shaarawy,Genoa,,,,0.0,0.0031,Sassuolo,7
-2026-12-14,95424,Kyle Walker,Burnley FC,,,,,0.0016,Frosinone,1
-2026-12-14,96254,Pietro Terracciano,Milan,,,,,0.002,Lecce,1
-2026-12-14,96341,Romelu Lukaku,ha lasciato Napoli,,,,,0.0034,Cagliari,2
-2026-12-14,105521,Ciro Immobile,ha lasciato Bologna,,,,,0.0023,Frosinone,4
-2026-12-14,110923,Mattia Perin,ha lasciato Juventus,,,,,0.0055,Frosinone,12
-2026-12-14,118689,Leonardo Spinazzola,Napoli,,,,,0.0069,Cagliari,12
+2026-12-14,88755,Kevin De Bruyne,Napoli,,,13.0,6.0,0.0037,Torino,10
+2026-12-14,94005,Sead Kolasinac,Atalanta,,,,,0.0046,Cagliari,1
+2026-12-14,94529,Stephan El Shaarawy,Genoa,,,,0.0,0.0033,Sassuolo,7
+2026-12-14,95424,Kyle Walker,Burnley FC,,,,,0.0018,Frosinone,1
+2026-12-14,96254,Pietro Terracciano,Milan,,,,,0.0021,Lecce,1
+2026-12-14,96341,Romelu Lukaku,ha lasciato Napoli,,,,,0.0035,Cagliari,2
+2026-12-14,105521,Ciro Immobile,ha lasciato Bologna,,,,,0.0025,Frosinone,4
+2026-12-14,110923,Mattia Perin,ha lasciato Juventus,,,,,0.0058,Frosinone,12
+2026-12-14,111873,Emiliano Martínez,Aston Villa,,,,,0.0009,Roma,1
+2026-12-14,118689,Leonardo Spinazzola,Napoli,,,,,0.0075,Cagliari,12
 2026-12-14,121985,Juan Jesus,Venezia,,,,,,,0
-2026-12-14,122153,Paul Pogba,AS Monaco,,,,,0.0021,Torino,1
-2026-12-14,124555,Cristiano Biraghi,Torino,,,,,0.0031,Frosinone,1
-2026-12-14,126414,Hakan Çalhanoğlu,Inter,muscolare (flessori),2026-12-22,,,,,0
-2026-12-14,128223,Álvaro Morata,ha lasciato Como,,,,,0.0035,Cagliari,1
-2026-12-14,128969,Mathew Ryan,Levante UD,,,,,0.0014,Frosinone,3
-2026-12-14,129674,Jeremy Toljan,Levante UD,,,,,0.0017,Frosinone,1
-2026-12-14,133179,Marten de Roon,Roma,,,,,0.0035,Frosinone,1
+2026-12-14,122153,Paul Pogba,AS Monaco,,,,,0.0023,Torino,1
+2026-12-14,124555,Cristiano Biraghi,Torino,,,,,0.0032,Frosinone,1
+2026-12-14,126414,Hakan Çalhanoğlu,Inter,muscolare (flessori),2026-12-22,,,0.0035,Lazio,1
+2026-12-14,128223,Álvaro Morata,ha lasciato Como,,,,,0.0036,Cagliari,2
+2026-12-14,128969,Mathew Ryan,Levante UD,,,,,0.0015,Frosinone,6
+2026-12-14,129674,Jeremy Toljan,Levante UD,,,,,0.0018,Frosinone,1
+2026-12-14,131075,Francesco Acerbi,ha lasciato Inter,,,,,0.0053,Monza,2
+2026-12-14,133179,Marten de Roon,Roma,,,,,0.0046,Cagliari,2
 2026-12-14,135747,Luca Lezzerini,Fiorentina,,,,,,,0
-2026-12-14,136111,Nicola Leali,ha lasciato Genoa,,,,,0.004,Frosinone,3
+2026-12-14,136111,Nicola Leali,ha lasciato Genoa,,,,,0.0043,Frosinone,5
 2026-12-14,136514,Charalampos Lykogiannis,ha lasciato Bologna,,,,,0.0026,Frosinone,2
-2026-12-14,144244,Pantelis Hatzidiakos,FC Copenhagen,,,,,0.0029,Cagliari,1
+2026-12-14,144244,Pantelis Hatzidiakos,FC Copenhagen,,,,,0.003,Cagliari,1
 2026-12-14,148367,Christian Nørgaard,Arsenal FC,,,,,0.0026,Monza,2
-2026-12-14,148372,Nicolae Stanciu,ha lasciato Genoa,,,,,0.0029,Venezia,2
+2026-12-14,148372,Nicolae Stanciu,ha lasciato Genoa,,,,,0.0031,Venezia,2
 2026-12-14,155038,Matteo Grandi,Venezia,,,,,,,0
 2026-12-14,160241,Kevin Akpoguma,Frosinone,,,,,,,0
-2026-12-14,160938,Marc Oliver Kempf,Como,,,,,0.0046,Cagliari,3
-2026-12-14,161011,Filip Kostić,ha lasciato Juventus,,,,,0.0032,Frosinone,2
-2026-12-14,162959,Daniele Rugani,Juventus,,,,,0.0054,Lecce,1
-2026-12-14,163048,Alberto Paleari,ha lasciato Torino,,,,,0.0046,Frosinone,6
-2026-12-14,165513,Berat Djimsiti,ha lasciato Atalanta,,,,,0.0048,Cagliari,1
-2026-12-14,165895,Matteo Politano,Napoli,,,,,0.0076,Cagliari,15
-2026-12-14,167491,Stefano Sabelli,Genoa,,,,,0.0042,Venezia,2
+2026-12-14,160938,Marc Oliver Kempf,Como,,,,,0.005,Cagliari,3
+2026-12-14,161011,Filip Kostić,ha lasciato Juventus,,,,,0.0033,Frosinone,2
+2026-12-14,162959,Daniele Rugani,Juventus,,,,,0.0055,Lecce,1
+2026-12-14,163048,Alberto Paleari,ha lasciato Torino,,,,,0.005,Frosinone,6
+2026-12-14,165513,Berat Djimsiti,ha lasciato Atalanta,,,,,0.0053,Cagliari,2
+2026-12-14,165895,Matteo Politano,Napoli,,,,,0.0082,Cagliari,15
+2026-12-14,167491,Stefano Sabelli,Genoa,,,,,0.0046,Venezia,3
 2026-12-14,167727,Andrea Belotti,ha lasciato Cagliari,,,,,0.0034,Frosinone,2
-2026-12-14,169880,Giovanni Di Lorenzo,Napoli,,,,,0.0074,Torino,19
-2026-12-14,173859,Davide Zappacosta,Atalanta,,,,,0.0075,Cagliari,14
-2026-12-14,177843,Domenico Berardi,Sassuolo,,,13.0,3.0,0.0066,Monza,18
-2026-12-14,181136,Piotr Zielinski,Inter,fascite plantare,2026-12-22,,,0.0038,Lazio,1
-2026-12-14,181382,Abdoulaye Touré,Le Havre AC,,,,,0.0021,Parma,2
-2026-12-14,181778,Emerson,Olympique Marseille,,,,,0.0021,Genoa,3
-2026-12-14,182712,João Cancelo,Al-Hilal Saudi Football Club,,,,,0.0016,Como,2
-2026-12-14,182893,Seko Fofana,Stade Rennais FC,,,,,0.0039,Genoa,4
-2026-12-14,182906,Mike Maignan,Milan,,,,,0.0048,Atalanta,14
-2026-12-14,182913,Adrien Rabiot,Milan,muscolare (bicipite femorale),2027-01-10,,,0.0038,Roma,1
-2026-12-14,184892,Florian Thauvin,RC Lens,,,,,0.0027,Udinese,14
+2026-12-14,169880,Giovanni Di Lorenzo,Napoli,,,,,0.008,Torino,19
+2026-12-14,173859,Davide Zappacosta,Atalanta,,,,,0.0084,Cagliari,15
+2026-12-14,177843,Domenico Berardi,Sassuolo,,,13.0,3.0,0.0069,Monza,18
+2026-12-14,181136,Piotr Zielinski,Inter,fascite plantare,2026-12-22,,,0.004,Sassuolo,2
+2026-12-14,181382,Abdoulaye Touré,Le Havre AC,,,,,0.0023,Parma,2
+2026-12-14,181778,Emerson,Olympique Marseille,,,,,0.0023,Genoa,4
+2026-12-14,182712,João Cancelo,Al-Hilal Saudi Football Club,,,,,0.0017,Como,2
+2026-12-14,182893,Seko Fofana,Stade Rennais FC,,,,,0.0041,Genoa,4
+2026-12-14,182906,Mike Maignan,Milan,,,,,0.0051,Atalanta,14
+2026-12-14,182913,Adrien Rabiot,Milan,muscolare (bicipite femorale),2027-01-10,,,0.004,Roma,1
+2026-12-14,182932,Davy Klaassen,Ajax Amsterdam,,,,,0.0019,Frosinone,1
+2026-12-14,184892,Florian Thauvin,RC Lens,,,,,0.003,Udinese,14
 2026-12-14,184894,Alfred Duncan,Venezia,,,,,,,0
-2026-12-14,186368,Valentino Lazaro,ha lasciato Torino,,,,,0.0039,Frosinone,5
+2026-12-14,186368,Valentino Lazaro,ha lasciato Torino,,,,,0.004,Frosinone,5
 2026-12-14,186590,John Stones,Inter,,,,,,,0
-2026-12-14,191891,Arkadiusz Milik,Juventus,recupero della condizione,da definire,,0.0,0.0031,Frosinone,1
-2026-12-14,192616,Ulisses Garcia,Olympique Marseille,,,,,0.0039,Monza,4
-2026-12-14,192735,Stanislav Lobotka,Napoli,,,,,0.0048,Torino,3
+2026-12-14,191056,Brice Samba,Stade Rennais FC,,,,,0.0012,Genoa,1
+2026-12-14,191891,Arkadiusz Milik,Juventus,recupero della condizione,da definire,,0.0,0.0032,Frosinone,1
+2026-12-14,192616,Ulisses Garcia,Olympique Marseille,,,,,0.004,Frosinone,4
+2026-12-14,192735,Stanislav Lobotka,Napoli,,,,,0.0051,Torino,3
 2026-12-14,195736,Florian Grillitsch,Frosinone,,,,,,,0
-2026-12-14,197300,Federico Bernardeschi,Bologna,,,15.0,3.0,0.0049,Lecce,12
-2026-12-14,197471,Roberto Gagliardini,Cagliari,,,,,0.0037,Lecce,2
-2026-12-14,197473,Alberto Grassi,US Cremonese,,,,,0.0044,Frosinone,2
-2026-12-14,197747,Alessio Romagnoli,ha lasciato Lazio,,,,,0.0067,Monza,4
-2026-12-14,197751,Alberto Cerri,ha lasciato Como,,,,,0.0032,Frosinone,1
-2026-12-14,197929,Ivan Provedel,Inter,,,,,0.0062,Monza,17
-2026-12-14,198008,André Silva,Elche CF,,,,,0.0024,Lecce,2
-2026-12-14,198116,Federico Dimarco,Inter,,,,,0.0065,Roma,9
-2026-12-14,199248,Bryan Cristante,Roma,,,,,0.0073,Sassuolo,8
-2026-12-14,199733,Danilo Cataldi,Lazio,,,,,0.0063,Monza,3
-2026-12-14,199976,Marco Sportiello,Atalanta,,,,,0.0034,Frosinone,2
-2026-12-14,202886,Ruben Loftus-Cheek,Milan,,,,,0.0044,Bologna,1
-2026-12-14,205938,Mario Pašalić,Atalanta,,,,,0.0053,Cagliari,5
+2026-12-14,197300,Federico Bernardeschi,Bologna,,,15.0,3.0,0.005,Frosinone,12
+2026-12-14,197471,Roberto Gagliardini,Cagliari,,,,,0.0039,Lecce,2
+2026-12-14,197473,Alberto Grassi,US Cremonese,,,,,0.0046,Lecce,2
+2026-12-14,197747,Alessio Romagnoli,ha lasciato Lazio,,,,,0.0071,Monza,5
+2026-12-14,197751,Alberto Cerri,ha lasciato Como,,,,,0.0033,Frosinone,1
+2026-12-14,197929,Ivan Provedel,Inter,,,,,0.0066,Monza,17
+2026-12-14,198008,André Silva,Elche CF,,,,,0.0026,Lecce,2
+2026-12-14,198116,Federico Dimarco,Inter,,,,,0.0066,Roma,9
+2026-12-14,199248,Bryan Cristante,Roma,,,,,0.0078,Genoa,8
+2026-12-14,199733,Danilo Cataldi,Lazio,,,,,0.0066,Monza,3
+2026-12-14,199976,Marco Sportiello,Atalanta,,,,,0.0036,Frosinone,3
+2026-12-14,202886,Ruben Loftus-Cheek,Milan,,,,,0.0045,Bologna,2
+2026-12-14,205938,Mario Pašalić,Atalanta,,,,,0.0056,Cagliari,5
 2026-12-14,205940,Marko Pjaca,FC Twente Enschede,,,,,0.0019,Frosinone,1
-2026-12-14,206050,Paulo Dybala,Roma,,,,0.0,0.0032,Genoa,6
-2026-12-14,207877,Ruslan Malinovskyi,ha lasciato Genoa,,,,,0.0044,Venezia,1
-2026-12-14,207917,Alberto Moreno,ha lasciato Como,,,,,0.0026,Frosinone,2
-2026-12-14,208166,Bartłomiej Drągowski,Widzew Lodz,,,,,0.0015,Frosinone,5
+2026-12-14,206050,Paulo Dybala,Roma,,,,0.0,0.0034,Genoa,8
+2026-12-14,207877,Ruslan Malinovskyi,ha lasciato Genoa,,,,,0.0048,Venezia,1
+2026-12-14,207917,Alberto Moreno,ha lasciato Como,,,,,0.0028,Frosinone,2
+2026-12-14,208166,Bartłomiej Drągowski,Widzew Lodz,,,,,0.0015,Monza,5
 2026-12-14,212723,Djibril Sow,Genoa,,,,,,,0
 2026-12-14,215167,Marco Bleve,Lecce,,,,,,,0
-2026-12-14,216569,Jérémie Boga,Juventus,,,12.0,2.0,0.0048,Fiorentina,12
-2026-12-14,221540,Kiril Despodov,Panthessalonikios Athlitikos Omilos Konstantinoupoliton,,,,,0.0023,Cagliari,3
-2026-12-14,222209,Thomas Strakosha,Athlitiki Enosi Konstantinoupoleos,,,,,0.002,Cagliari,12
+2026-12-14,216569,Jérémie Boga,Juventus,,,12.0,2.0,0.005,Fiorentina,12
+2026-12-14,221540,Kiril Despodov,Panthessalonikios Athlitikos Omilos Konstantinoupoliton,,,,,0.0024,Cagliari,3
+2026-12-14,222209,Thomas Strakosha,Athlitiki Enosi Konstantinoupoleos,,,,,0.0021,Cagliari,12
 2026-12-14,222855,Jesper Karlström,Udinese,,,,,,,0
 2026-12-14,226025,Luca Mazzitelli,ha lasciato Cagliari,,,,,0.0039,Frosinone,1
-2026-12-14,226524,Morten Thorsby,US Cremonese,,,,,0.0048,Venezia,1
+2026-12-14,226524,Morten Thorsby,US Cremonese,,,,,0.0049,Venezia,1
 2026-12-14,227347,Valentin Antov,Monza,,,,,,,0
 2026-12-14,228444,Ridgeciano Haps,Venezia,,,,,,,0
-2026-12-14,229604,Gerónimo Rulli,Olympique Marseille,,,,,0.0012,Genoa,1
-2026-12-14,232454,Nadiem Amiri,1.FSV Mainz 05,,,,,0.0028,Como,1
-2026-12-14,234509,André Onana,Trabzonspor,,,,,0.0017,Udinese,8
+2026-12-14,229604,Gerónimo Rulli,Olympique Marseille,,,,,0.0013,Genoa,2
+2026-12-14,232454,Nadiem Amiri,1.FSV Mainz 05,,,,,0.0032,Como,1
+2026-12-14,234509,André Onana,Trabzonspor,,,,,0.0017,Udinese,7
 2026-12-14,234523,Antonio Sanabria,US Cremonese,,,,,0.0029,Lecce,1
-2026-12-14,234781,Maxwel Cornet,ha lasciato Genoa,,,,,0.004,Venezia,3
-2026-12-14,235931,Alessandro Deiola,Cagliari,,,,,0.0045,Frosinone,3
-2026-12-14,236490,Ola Aina,Nottingham Forest,,,,,0.004,Bologna,10
-2026-12-14,237658,Michel Aebischer,Pisa Sporting Club,,,,,0.0048,Monza,1
+2026-12-14,234781,Maxwel Cornet,ha lasciato Genoa,,,,,0.0041,Venezia,3
+2026-12-14,235931,Alessandro Deiola,Cagliari,,,,,0.0046,Frosinone,3
+2026-12-14,236490,Ola Aina,Nottingham Forest,,,,,0.0041,Bologna,9
+2026-12-14,237658,Michel Aebischer,Pisa Sporting Club,,,,,0.005,Monza,2
 2026-12-14,238266,Duje Caleta-Car,Sassuolo,,,,,,,0
-2026-12-14,238537,Wladimiro Falcone,Lecce,,,,,0.0061,Frosinone,18
+2026-12-14,238537,Wladimiro Falcone,Lecce,,,,,0.0063,Frosinone,17
 2026-12-14,238752,Keita Baldé,Monza,,,,0.0,,,0
-2026-12-14,238993,Simone Scuffet,Pisa Sporting Club,,,,,0.003,Frosinone,3
-2026-12-14,239802,Adam Marusic,Lazio,muscolare (ricaduta),2027-01-05,,,,,0
-2026-12-14,239962,Denis Vavro,VfL Wolfsburg,,,,,0.0024,Sassuolo,1
-2026-12-14,240414,Alex Meret,Napoli,frattura a una vertebra,2027-01-25,,,0.0084,Torino,19
-2026-12-14,241527,Federico Bonazzoli,US Cremonese,,,,,0.0068,Lecce,11
-2026-12-14,241923,Lorenzo Montipò,Venezia,,,,,0.0044,Frosinone,9
-2026-12-14,242086,Patrik Schick,Bayer 04 Leverkusen,,,,,0.0029,Atalanta,4
-2026-12-14,242359,Juan Musso,Atlético de Madrid,,,,,0.0016,Udinese,7
-2026-12-14,242940,Edoardo Goldaniga,Como,,,,,0.0049,Frosinone,2
+2026-12-14,238993,Simone Scuffet,Pisa Sporting Club,,,,,0.0029,Frosinone,3
+2026-12-14,239802,Adam Marusic,Lazio,muscolare (ricaduta),2027-01-05,,,0.0035,Monza,2
+2026-12-14,239962,Denis Vavro,VfL Wolfsburg,,,,,0.0026,Sassuolo,2
+2026-12-14,240414,Alex Meret,Napoli,frattura a una vertebra,2027-01-25,,,0.0087,Torino,19
+2026-12-14,241527,Federico Bonazzoli,US Cremonese,,,,,0.007,Lecce,11
+2026-12-14,241923,Lorenzo Montipò,Venezia,,,,,0.0046,Frosinone,9
+2026-12-14,242086,Patrik Schick,Bayer 04 Leverkusen,,,,,0.0033,Atalanta,6
+2026-12-14,242359,Juan Musso,Atlético de Madrid,,,,,0.0017,Udinese,7
+2026-12-14,242940,Edoardo Goldaniga,Como,,,,,0.005,Frosinone,3
 2026-12-14,243879,Charles Pickel,RCD Espanyol Barcelona,,,,,0.0016,Frosinone,2
 2026-12-14,244192,Pierluigi Gollini,Roma,,,,,,,0
-2026-12-14,245056,Saša Lukić,Fulham FC,,,,,0.0038,Milan,10
+2026-12-14,245056,Saša Lukić,Fulham FC,,,,,0.004,Milan,9
 2026-12-14,249126,Harry Winks,Cagliari,,,,,,,0
-2026-12-14,250153,Pasquale Mazzocchi,Venezia,,,,,0.0043,Frosinone,5
+2026-12-14,250153,Pasquale Mazzocchi,Venezia,,,,,0.0043,Cagliari,5
 2026-12-14,250683,Nikita Contini,Napoli,,,,,,,0
-2026-12-14,251075,Zeki Çelik,Juventus,,,,,0.0052,Milan,10
-2026-12-14,251322,Philipp Köhn,AS Monaco,,,,,0.0011,Torino,1
-2026-12-14,251878,Aarón Martín,ha lasciato Genoa,,,,,0.0063,Venezia,14
+2026-12-14,251075,Zeki Çelik,Juventus,,,,,0.0054,Milan,10
+2026-12-14,251322,Philipp Köhn,AS Monaco,,,,,0.0012,Torino,1
+2026-12-14,251878,Aarón Martín,ha lasciato Genoa,,,,,0.0066,Venezia,15
 2026-12-14,255838,Patrick Ciurria,Monza,,,,0.0,,,0
-2026-12-14,255942,Nicolò Barella,Inter,,,,,0.006,Roma,3
-2026-12-14,256267,Vedat Muriqi,RCD Mallorca,,,,,0.0024,Cagliari,3
-2026-12-14,256339,Emil Audero,US Cremonese,,,,,0.0042,Lecce,16
+2026-12-14,255942,Nicolò Barella,Inter,,,,,0.0061,Roma,2
+2026-12-14,256267,Vedat Muriqi,RCD Mallorca,,,,,0.0027,Cagliari,3
+2026-12-14,256339,Emil Audero,US Cremonese,,,,,0.0043,Lecce,17
 2026-12-14,256361,Daniele Verde,Fatih Karagümrük,,,,,0.002,Frosinone,1
-2026-12-14,256448,Gianluca Mancini,Roma,legamenti della caviglia,2027-01-20,,,0.0083,Milan,9
-2026-12-14,256678,Filippo Romagna,ha lasciato Sassuolo,,,,,0.0052,Frosinone,1
-2026-12-14,257462,Luka Jović,Athlitiki Enosi Konstantinoupoleos,,,,,0.0025,Udinese,13
-2026-12-14,257474,Vanja Milinković-Savić,Napoli,,,,,0.004,Torino,15
+2026-12-14,256448,Gianluca Mancini,Roma,legamenti della caviglia,2027-01-20,,,0.0088,Milan,9
+2026-12-14,256678,Filippo Romagna,ha lasciato Sassuolo,,,,,0.0053,Frosinone,1
+2026-12-14,257462,Luka Jović,Athlitiki Enosi Konstantinoupoleos,,,,,0.0026,Udinese,13
+2026-12-14,257474,Vanja Milinković-Savić,Napoli,,,,,0.0041,Torino,15
 2026-12-14,257732,Amir Rrahmani,Napoli,,,,,,,0
 2026-12-14,258482,Boris Radunović,Cagliari,,,,,,,0
-2026-12-14,258827,Jari Vandeputte,US Cremonese,,,,,0.0035,Lecce,1
-2026-12-14,260827,Joachim Andersen,Fulham FC,,,,,0.0046,Milan,4
-2026-12-14,262226,Timothy Castagne,Fulham FC,,,,,0.0032,Milan,13
-2026-12-14,262523,Davide Calabria,Panathinaikos Athlitikos Omilos,,,,,0.0038,Monza,14
-2026-12-14,262939,Johan Mojica,RCD Mallorca,,,,,0.0013,Frosinone,1
-2026-12-14,265078,Patrick Cutrone,Monza,,,,0.0,0.0068,Venezia,11
-2026-12-14,265088,Manuel Locatelli,Juventus,operato al menisco,2027-02-15,,,0.011,Fiorentina,11
+2026-12-14,258827,Jari Vandeputte,US Cremonese,,,,,0.0036,Lecce,1
+2026-12-14,260827,Joachim Andersen,Fulham FC,,,,,0.0049,Milan,4
+2026-12-14,262226,Timothy Castagne,Fulham FC,,,,,0.0034,Milan,13
+2026-12-14,262523,Davide Calabria,Panathinaikos Athlitikos Omilos,,,,,0.0039,Monza,14
+2026-12-14,262939,Johan Mojica,RCD Mallorca,,,,,0.0014,Cagliari,2
+2026-12-14,265078,Patrick Cutrone,Monza,,,,0.0,0.0067,Venezia,10
+2026-12-14,265088,Manuel Locatelli,Juventus,operato al menisco,2027-02-15,,,0.0117,Fiorentina,11
+2026-12-14,267160,Adam Buksa,FC Midtjylland,,,,,0.003,Torino,1
 2026-12-14,268429,Sandi Lovrić,Udinese,,,,,,,0
 2026-12-14,272812,Kingsley Ehizibue,Genoa,,,,,,,0
-2026-12-14,273132,Robin Gosens,ha lasciato Fiorentina,,,,,0.0039,Lecce,13
-2026-12-14,275303,Hans Hateboer,Stade Rennais FC,,,,,0.0019,Venezia,2
-2026-12-14,277179,Angeliño,ha lasciato Roma,,,,,0.0035,Genoa,5
-2026-12-14,278531,Sebastiano Luperto,US Cremonese,,,,,0.0071,Monza,6
-2026-12-14,279823,Stefano Moreo,Pisa Sporting Club,,,,,0.0034,Frosinone,2
+2026-12-14,273132,Robin Gosens,ha lasciato Fiorentina,,,,,0.0041,Lecce,13
+2026-12-14,275303,Hans Hateboer,Stade Rennais FC,,,,,0.0019,Venezia,3
+2026-12-14,277179,Angeliño,ha lasciato Roma,,,,,0.0036,Genoa,5
+2026-12-14,278531,Sebastiano Luperto,US Cremonese,,,,,0.0073,Monza,6
+2026-12-14,279823,Stefano Moreo,Pisa Sporting Club,,,,,0.0035,Frosinone,3
 2026-12-14,280387,Vincent Sierro,Parma,,,,,,,0
 2026-12-14,281769,Mario Hermoso,Roma,,,,,,,0
 2026-12-14,281989,Luis Milla,Como,,,,,,,0
-2026-12-14,282144,Marin Pongracic,Fiorentina,muscolare (bicipite femorale),2026-12-22,,,0.0047,Bologna,5
+2026-12-14,282144,Marin Pongracic,Fiorentina,muscolare (bicipite femorale),2026-12-22,,,0.0049,Sassuolo,6
 2026-12-14,282169,Marin Šverko,Venezia,problemi all'anca,2026-12-22,,,,,0
-2026-12-14,282388,Giovanni Simeone,Torino,,,15.0,4.0,0.0041,Napoli,3
+2026-12-14,282388,Giovanni Simeone,Torino,,,15.0,4.0,0.0043,Napoli,7
 2026-12-14,282810,Carles Pérez,Aris Thessalonikis,,,,,0.0018,Frosinone,2
-2026-12-14,283735,Mattia Zaccagni,Lazio,,,13.0,11.0,0.0061,Monza,18
+2026-12-14,283735,Mattia Zaccagni,Lazio,,,13.0,11.0,0.0063,Monza,18
 2026-12-14,284730,Manuel Akanji,Inter,,,,,,,0
-2026-12-14,285845,Ainsley Maitland-Niles,Olympique Lyon,,,,,0.0039,Sassuolo,19
-2026-12-14,286047,Guglielmo Vicario,Juventus,,,,,0.0073,Atalanta,16
-2026-12-14,286297,Lorenzo Pellegrini,Roma,muscolare (semitendinoso),2027-01-10,,0.0,0.0069,Genoa,19
-2026-12-14,286415,Pau López,Real Betis Balompié,,,,,0.0013,Frosinone,6
-2026-12-14,287579,Sofyan Amrabat,Fenerbahce,,,,,0.0023,Napoli,1
+2026-12-14,285845,Ainsley Maitland-Niles,Olympique Lyon,,,,,0.004,Sassuolo,19
+2026-12-14,286047,Guglielmo Vicario,Juventus,,,,,0.0077,Atalanta,15
+2026-12-14,286297,Lorenzo Pellegrini,Roma,muscolare (semitendinoso),2027-01-10,,0.0,0.0071,Genoa,19
+2026-12-14,286415,Pau López,Real Betis Balompié,,,,,0.0014,Lecce,6
+2026-12-14,287579,Sofyan Amrabat,Fenerbahce,,,,,0.0025,Napoli,1
 2026-12-14,287700,Mohamed Fares,Lazio,,,,,,,0
 2026-12-14,289446,Yerry Mina,Cagliari,muscolare (quadricipite),2026-12-22,,,,,0
-2026-12-14,290017,Hassane Kamara,Udinese,,,,,0.0026,Torino,1
-2026-12-14,290537,Jean Butez,Como,,,,,0.005,Cagliari,18
-2026-12-14,290862,Maxime Lopez,Paris FC,,,,,0.0038,Sassuolo,13
+2026-12-14,290017,Hassane Kamara,Udinese,,,,,0.0028,Torino,1
+2026-12-14,290537,Jean Butez,Como,,,,,0.0053,Cagliari,18
+2026-12-14,290862,Maxime Lopez,Paris FC,,,,,0.0039,Sassuolo,13
 2026-12-14,293169,Josip Brekalo,Real Oviedo,,,,,0.0017,Frosinone,1
-2026-12-14,293194,Borna Sosa,Crystal Palace,,,,,0.0021,Lecce,5
-2026-12-14,293200,Nikola Vlašić,Torino,,,,,0.0062,Napoli,4
+2026-12-14,293194,Borna Sosa,Crystal Palace,,,,,0.002,Monza,5
+2026-12-14,293200,Nikola Vlašić,Torino,,,,,0.0066,Napoli,6
 2026-12-14,294808,Franck Kessié,Atalanta,,,,,,,0
-2026-12-14,295183,Răzvan Marin,Athlitiki Enosi Konstantinoupoleos,,,,,0.0022,Cagliari,1
-2026-12-14,296422,Fodé Ballo-Touré,FC Metz,,,,,0.0019,Frosinone,3
+2026-12-14,295183,Răzvan Marin,Athlitiki Enosi Konstantinoupoleos,,,,,0.0023,Cagliari,1
+2026-12-14,296422,Fodé Ballo-Touré,FC Metz,,,,,0.0019,Venezia,3
 2026-12-14,298583,Eray Cömert,Torino,,,,,,,0
-2026-12-14,298635,Grigoris Kastanos,Hellas Verona,,,,,0.0023,Lecce,3
-2026-12-14,298976,Borja Mayoral,Getafe CF,,,,,0.0021,Cagliari,1
+2026-12-14,298635,Grigoris Kastanos,Hellas Verona,,,,,0.0022,Lecce,3
+2026-12-14,298976,Borja Mayoral,Getafe CF,,,,,0.0022,Cagliari,1
 2026-12-14,300532,Pontus Almqvist,Parma,,,,,0.0038,Venezia,3
 2026-12-14,301235,Giacomo Calò,Frosinone,,,,,,,0
-2026-12-14,301238,Michele Di Gregorio,ha lasciato Juventus,,,,,0.0112,Fiorentina,20
-2026-12-14,303219,Jeff Chabot,VfB Stuttgart,,,,,0.0029,Atalanta,1
-2026-12-14,303254,Fikayo Tomori,Milan,,,,,0.0055,Atalanta,6
-2026-12-14,303657,Ionuț Radu,Celta de Vigo,,,,,0.0027,Lazio,19
+2026-12-14,301238,Michele Di Gregorio,ha lasciato Juventus,,,,,0.012,Fiorentina,20
+2026-12-14,303219,Jeff Chabot,VfB Stuttgart,,,,,0.0032,Atalanta,1
+2026-12-14,303254,Fikayo Tomori,Milan,,,,,0.0058,Atalanta,5
+2026-12-14,303657,Ionuț Radu,Celta de Vigo,,,,,0.0029,Lazio,19
 2026-12-14,304144,Alen Sherri,Cagliari,,,,,,,0
-2026-12-14,305947,Albert Gudmundsson,Lazio,,,9.0,1.0,0.006,Juventus,16
+2026-12-14,305947,Albert Gudmundsson,Lazio,,,9.0,1.0,0.0064,Juventus,16
 2026-12-14,307800,Lion Lauberbach,Venezia,,,,0.0,,,0
-2026-12-14,308279,Rolando Mandragora,Torino,,,,,0.0087,Juventus,16
+2026-12-14,308279,Rolando Mandragora,Torino,,,,,0.0093,Juventus,16
 2026-12-14,311178,Georgios Kyriakopoulos,Panathinaikos Athlitikos Omilos,,,,,0.0017,Monza,3
 2026-12-14,312773,Daniele Sommariva,Genoa,,,,,,,0
-2026-12-14,314678,Brahim Díaz,Real Madrid,,,,,0.0026,Roma,7
+2026-12-14,314678,Brahim Díaz,Real Madrid,,,,,0.0027,Milan,7
 2026-12-14,314944,Ricardo Mangas,Monza,,,,,,,0
-2026-12-14,315121,Justin Bijlow,Genoa,,,,,0.0058,Venezia,19
+2026-12-14,315121,Justin Bijlow,Genoa,,,,,0.0059,Venezia,19
 2026-12-14,315779,Christian Pulisic,Milan,,,15.0,7.0,0.005,Roma,10
 2026-12-14,315853,Alessandro Bastoni,Inter,muscolare (quadricipite),2026-12-18,,,0.006,Roma,2
-2026-12-14,315858,Gianluigi Donnarumma,Manchester City,,,,,0.009,Inter,15
-2026-12-14,315865,Andrea Pinamonti,Lazio,,,13.0,3.0,0.0101,Como,17
-2026-12-14,315867,Gianluca Scamacca,Atalanta,,,13.0,2.0,0.0085,Milan,15
+2026-12-14,315858,Gianluigi Donnarumma,Manchester City,,,,,0.0093,Inter,15
+2026-12-14,315865,Andrea Pinamonti,Lazio,,,13.0,3.0,0.0106,Como,17
+2026-12-14,315867,Gianluca Scamacca,Atalanta,,,13.0,2.0,0.0087,Milan,15
 2026-12-14,315969,Scott McTominay,Napoli,,,,,0.0031,Inter,1
-2026-12-14,316934,Nikola Moro,Bologna,,,,,0.0042,Milan,4
-2026-12-14,317057,Adrian Semper,Pisa Sporting Club,,,,,0.0037,Monza,8
-2026-12-14,318077,Lucas Torreira,Galatasaray,,,,,0.0022,Napoli,1
+2026-12-14,316934,Nikola Moro,Bologna,,,,,0.0044,Milan,4
+2026-12-14,317057,Adrian Semper,Pisa Sporting Club,,,,,0.0039,Monza,8
+2026-12-14,318077,Lucas Torreira,Galatasaray,,,,,0.0024,Napoli,1
 2026-12-14,318470,Matvey Safonov,Paris Saint-Germain,,,,,0.0015,Roma,3
-2026-12-14,318528,Marcus Thuram,Inter,,,15.0,12.0,0.0035,Roma,2
-2026-12-14,318707,Karlo Letica,Football Club Lausanne-Sport,,,,,0.0013,Frosinone,2
-2026-12-14,321528,Denzel Dumfries,ha lasciato Inter,,,,,0.0037,Atalanta,9
-2026-12-14,322305,Jean-Victor Makengo,FC Lorient,,,,,0.0052,Udinese,18
+2026-12-14,318528,Marcus Thuram,Inter,,,15.0,12.0,0.0036,Roma,2
+2026-12-14,318707,Karlo Letica,Football Club Lausanne-Sport,,,,,0.0012,Frosinone,2
+2026-12-14,321528,Denzel Dumfries,ha lasciato Inter,,,,,0.0038,Atalanta,7
+2026-12-14,322305,Jean-Victor Makengo,FC Lorient,,,,,0.0055,Udinese,18
 2026-12-14,322655,Flavius Daniliuc,FC Basel 1893,,,,,0.0025,Bologna,1
-2026-12-14,323167,Matteo Gabbia,Milan,muscolare (flessore),2027-02-15,,,0.0108,Atalanta,13
-2026-12-14,323255,Giacomo Satalino,Sassuolo,,,,,0.0029,Frosinone,1
-2026-12-14,324351,Panagiotis Retsos,Olympiakos Syndesmos Filathlon Peiraios,,,,,0.0031,Parma,1
+2026-12-14,323167,Matteo Gabbia,Milan,muscolare (flessore),2027-02-15,,,0.0113,Atalanta,13
+2026-12-14,323255,Giacomo Satalino,Sassuolo,,,,,0.003,Frosinone,1
+2026-12-14,324351,Panagiotis Retsos,Olympiakos Syndesmos Filathlon Peiraios,,,,,0.0033,Parma,1
 2026-12-14,324377,Youssef Maleh,Lecce,,,,,,,0
-2026-12-14,324690,Jonathan Ikoné,Paris FC,,,,,0.0033,Sassuolo,13
-2026-12-14,325924,Ahmed Touba,Panathinaikos Athlitikos Omilos,,,,,0.0023,Monza,1
+2026-12-14,324690,Jonathan Ikoné,Paris FC,,,,,0.0034,Sassuolo,13
+2026-12-14,325924,Ahmed Touba,Panathinaikos Athlitikos Omilos,,,,,0.0024,Monza,1
 2026-12-14,326029,Donyell Malen,Roma,,,14.0,17.0,0.0043,Inter,4
-2026-12-14,326031,Matthijs de Ligt,Manchester United,,,,,0.005,Napoli,9
-2026-12-14,329145,Diego Carlos,Parma,,,,,,,0
-2026-12-14,330126,Karol Świderski,Panathinaikos Athlitikos Omilos,,,,,0.0021,Monza,1
-2026-12-14,330208,Alessandro Vogliacco,Panthessalonikios Athlitikos Omilos Konstantinoupoliton,,,,,0.0037,Cagliari,6
-2026-12-14,330659,Justin Kluivert,AFC Bournemouth,,,,,0.0045,Napoli,12
-2026-12-14,331401,Manuel Lazzari,Lazio,,,,,0.0043,Monza,3
-2026-12-14,331560,Takehiro Tomiyasu,Ajax Amsterdam,,,,,0.0037,Torino,13
+2026-12-14,326031,Matthijs de Ligt,Manchester United,,,,,0.0051,Napoli,8
+2026-12-14,329145,Diego Carlos,Parma,,,,,0.0044,Cagliari,1
+2026-12-14,330126,Karol Świderski,Panathinaikos Athlitikos Omilos,,,,,0.0022,Monza,1
+2026-12-14,330208,Alessandro Vogliacco,Panthessalonikios Athlitikos Omilos Konstantinoupoliton,,,,,0.0038,Cagliari,6
+2026-12-14,330659,Justin Kluivert,AFC Bournemouth,,,,,0.0046,Roma,12
+2026-12-14,331401,Manuel Lazzari,Lazio,,,,,0.0045,Monza,3
+2026-12-14,331560,Takehiro Tomiyasu,Ajax Amsterdam,,,,,0.0038,Torino,13
 2026-12-14,331726,Tammy Abraham,Beşiktaş Jimnastik Kulübü,,,,,0.0021,Roma,3
 2026-12-14,332179,Matteo Pessina,Monza,,,,,,,0
-2026-12-14,332697,Weston McKennie,Juventus,,,,,0.0063,Fiorentina,10
-2026-12-14,334526,Denis Zakaria,AS Monaco,,,,,0.004,Milan,8
-2026-12-14,334835,Toma Bašić,Venezia,,,,,,,0
-2026-12-14,335516,Idrissa Touré,Monza,,,,,0.0042,Udinese,8
-2026-12-14,336012,Nicolas Kühn,ha lasciato Como,,,,,0.0052,Sassuolo,15
-2026-12-14,336125,Mërgim Vojvoda,Udinese,,,,,0.004,Frosinone,4
-2026-12-14,336307,Christian Früchtl,ha lasciato Lecce,,,,,0.0034,Frosinone,1
-2026-12-14,336960,Giuseppe Pezzella,US Cremonese,,,,,0.0069,Lecce,11
+2026-12-14,332697,Weston McKennie,Juventus,,,,,0.0066,Fiorentina,10
+2026-12-14,334526,Denis Zakaria,AS Monaco,,,,,0.0042,Milan,8
+2026-12-14,334835,Toma Bašić,Venezia,,,,,0.0044,Monza,1
+2026-12-14,335516,Idrissa Touré,Monza,,,,,0.0043,Udinese,8
+2026-12-14,336012,Nicolas Kühn,ha lasciato Como,,,,,0.0051,Sassuolo,15
+2026-12-14,336125,Mërgim Vojvoda,Udinese,,,,,0.0041,Frosinone,4
+2026-12-14,336307,Christian Früchtl,ha lasciato Lecce,,,,,0.0033,Frosinone,1
+2026-12-14,336960,Giuseppe Pezzella,US Cremonese,,,,,0.0071,Lecce,11
 2026-12-14,337811,Francesco Gelli,Frosinone,,,,0.0,,,0
-2026-12-14,338070,Konstantinos Tsimikas,ha lasciato Roma,,,,,0.0035,Genoa,5
-2026-12-14,338425,Álex Berenguer,Athletic Bilbao,,,,,0.0019,Udinese,1
-2026-12-14,338637,Daam Foulon,Royal Antwerp FC,,,,,0.0021,Frosinone,6
-2026-12-14,338670,Mile Svilar,Roma,,,,,0.0058,Milan,12
+2026-12-14,338070,Konstantinos Tsimikas,ha lasciato Roma,,,,,0.0035,Sassuolo,4
+2026-12-14,338425,Álex Berenguer,Athletic Bilbao,,,,,0.002,Udinese,2
+2026-12-14,338637,Daam Foulon,Royal Antwerp FC,,,,,0.0022,Frosinone,6
+2026-12-14,338670,Mile Svilar,Roma,,,,,0.006,Milan,12
 2026-12-14,339332,Noa Lang,Napoli,,,15.0,3.0,,,0
-2026-12-14,339808,Theo Hernández,Al-Hilal Saudi Football Club,,,,,0.0018,Milan,7
-2026-12-14,339816,Tete Morente,ha lasciato Lecce,,,,,0.0022,Lecce,1
-2026-12-14,340353,Maduka Okoye,Udinese,,,,,0.0056,Torino,17
+2026-12-14,339808,Theo Hernández,Al-Hilal Saudi Football Club,,,,,0.0018,Roma,5
+2026-12-14,339816,Tete Morente,ha lasciato Lecce,,,,,0.0023,Lecce,1
+2026-12-14,340353,Maduka Okoye,Udinese,,,,,0.0057,Napoli,17
 2026-12-14,340707,Leonardo Sernicola,US Cremonese,,,,,0.0048,Lecce,8
 2026-12-14,340918,Caoimhín Kelleher,Brentford FC,,,,,0.0011,Fiorentina,2
 2026-12-14,341092,Federico Chiesa,Liverpool FC,,,,,0.0055,Juventus,18
-2026-12-14,341227,Juan Miranda,Bologna,,,,,0.0073,Milan,17
+2026-12-14,341227,Juan Miranda,Bologna,,,,,0.0076,Milan,17
 2026-12-14,341647,Cengiz Ünder,Beşiktaş Jimnastik Kulübü,,,,,0.0018,Genoa,1
-2026-12-14,342046,Axel Tuanzebe,Burnley FC,,,,,0.0026,Lazio,9
-2026-12-14,342405,Mattias Svanberg,VfL Wolfsburg,,,,,0.003,Sassuolo,15
-2026-12-14,342877,Enzo Ebosse,Udinese,,,,,0.0041,Frosinone,1
-2026-12-14,343537,Artem Dovbyk,Bologna,,,13.0,1.0,0.0041,Milan,6
-2026-12-14,344072,Kelvin Amian,FC Nantes,,,,,0.005,Lecce,5
-2026-12-14,344381,Christopher Nkunku,ha lasciato Milan,,,,,0.0049,Roma,8
+2026-12-14,342046,Axel Tuanzebe,Burnley FC,,,,,0.0026,Lazio,8
+2026-12-14,342405,Mattias Svanberg,VfL Wolfsburg,,,,,0.0032,Sassuolo,15
+2026-12-14,342877,Enzo Ebosse,Udinese,,,,,0.004,Frosinone,1
+2026-12-14,343537,Artem Dovbyk,Bologna,,,13.0,1.0,0.0041,Milan,5
+2026-12-14,344072,Kelvin Amian,FC Nantes,,,,,0.0053,Lecce,5
+2026-12-14,344381,Christopher Nkunku,ha lasciato Milan,,,,,0.005,Roma,8
 2026-12-14,345452,Bartosz Mrozek,Udinese,,,,,,,0
-2026-12-14,345458,Sebastian Walukiewicz,Sassuolo,,,,,0.0076,Monza,18
-2026-12-14,345590,Jens Odgaard,Bologna,,,,0.0,0.0057,Milan,18
+2026-12-14,345458,Sebastian Walukiewicz,Sassuolo,,,,,0.0079,Monza,18
+2026-12-14,345590,Jens Odgaard,Bologna,,,,0.0,0.0059,Milan,18
 2026-12-14,346314,Trevoh Chalobah,Como,,,,,,,0
 2026-12-14,346551,Kamil Grabara,Juventus,crociato anteriore,2027-03-31,,,,,0
-2026-12-14,346561,Luca Ranieri,Fiorentina,,,,,0.0089,Monza,18
-2026-12-14,346567,Luca Pellegrini,Lazio,,,,,0.0088,Monza,19
-2026-12-14,346779,Ché Adams,Torino,,,13.0,6.0,0.004,Udinese,6
+2026-12-14,346561,Luca Ranieri,Fiorentina,,,,,0.0091,Monza,18
+2026-12-14,346567,Luca Pellegrini,Lazio,,,,,0.009,Monza,19
+2026-12-14,346779,Ché Adams,Torino,,,13.0,6.0,0.0041,Udinese,8
 2026-12-14,346853,Romano Schmid,Frosinone,,,15.0,7.0,,,0
-2026-12-14,346890,Noah Okafor,Leeds United,,,,,0.0058,Roma,11
+2026-12-14,346890,Noah Okafor,Leeds United,,,,,0.006,Roma,11
 2026-12-14,347253,Dany Mota,Monza,,,,0.0,,,0
-2026-12-14,347900,Jerdy Schouten,PSV Eindhoven,,,,,0.0044,Roma,9
-2026-12-14,348601,Mehdi Léris,Pisa Sporting Club,,,,,0.0037,Monza,3
-2026-12-14,349599,Pervis Estupiñán,Milan,,,,,0.0051,Bologna,12
-2026-12-14,350219,Fabián Ruiz,Paris Saint-Germain,,,,,0.0049,Roma,8
+2026-12-14,347900,Jerdy Schouten,PSV Eindhoven,,,,,0.0046,Roma,10
+2026-12-14,348601,Mehdi Léris,Pisa Sporting Club,,,,,0.0038,Monza,3
+2026-12-14,349599,Pervis Estupiñán,Milan,,,,,0.0052,Bologna,12
+2026-12-14,350219,Fabián Ruiz,Paris Saint-Germain,,,,,0.0052,Roma,8
 2026-12-14,351816,Ismaël Bennacer,GNK Dinamo Zagreb,,,,,0.0024,Torino,5
-2026-12-14,351955,Federico Baschirotto,US Cremonese,,,,,0.0069,Genoa,10
+2026-12-14,351955,Federico Baschirotto,US Cremonese,,,,,0.0074,Genoa,10
 2026-12-14,352041,Lucas Perri,Torino,,,,,,,0
-2026-12-14,353366,Benjamin Pavard,Inter,,,,,0.0049,Genoa,4
-2026-12-14,353922,Mert Müldür,Fenerbahce,,,,,0.002,Fiorentina,1
-2026-12-14,354352,Frédéric Guilbert,FC Nantes,,,,,0.0018,Lecce,1
+2026-12-14,353366,Benjamin Pavard,Inter,,,,,0.0052,Genoa,5
+2026-12-14,353922,Mert Müldür,Fenerbahce,,,,,0.0021,Fiorentina,1
+2026-12-14,354352,Frédéric Guilbert,FC Nantes,,,,,0.002,Lecce,1
 2026-12-14,354361,Frank Anguissa,Napoli,,,,,,,0
-2026-12-14,354362,Rodrigo Bentancur,Tottenham Hotspur,,,,,0.0046,Juventus,10
+2026-12-14,354362,Rodrigo Bentancur,Tottenham Hotspur,,,,,0.0048,Juventus,10
 2026-12-14,354814,M'Bala Nzola,Cagliari,,,9.0,2.0,0.0037,Monza,2
-2026-12-14,355915,Cristian Romero,Tottenham Hotspur,,,,,0.004,Juventus,5
-2026-12-14,356141,Daichi Kamada,Crystal Palace,,,,,0.0031,Lazio,13
+2026-12-14,355915,Cristian Romero,Tottenham Hotspur,,,,,0.0041,Juventus,6
+2026-12-14,356141,Daichi Kamada,Crystal Palace,,,,,0.0031,Lazio,11
 2026-12-14,356197,Alfonso Pedraza,Lazio,,,,,,,0
 2026-12-14,357117,Alban Lafont,Panathinaikos Athlitikos Omilos,,,,,0.0026,Monza,12
-2026-12-14,357147,Diogo Dalot,Manchester United,,,,,0.0056,Napoli,10
+2026-12-14,357147,Diogo Dalot,Manchester United,,,,,0.0058,Napoli,10
 2026-12-14,357158,Rúben Vinagre,Legia Warszawa,,,,,0.0015,Frosinone,1
-2026-12-14,357164,Rafael Leão,ha lasciato Milan,,,,,0.0049,Roma,6
+2026-12-14,357164,Rafael Leão,ha lasciato Milan,,,,,0.005,Roma,6
 2026-12-14,357498,Dušan Vlahović,ha lasciato Juventus,,,,,0.0054,Fiorentina,8
-2026-12-14,357778,Sandro Kulenović,Torino,,,15.0,2.0,0.004,Cagliari,6
+2026-12-14,357778,Sandro Kulenović,Torino,,,15.0,2.0,0.0039,Cagliari,6
 2026-12-14,357796,Domagoj Bradarić,Hellas Verona,,,,,0.0038,Lecce,7
-2026-12-14,357992,Raoul Bellanova,Atalanta,,,,,0.0101,Milan,18
-2026-12-14,358003,Simone Canestrelli,Pisa Sporting Club,,,,,0.0113,Monza,14
-2026-12-14,358008,Gianluca Gaetano,Atalanta,,,,,0.0097,Napoli,17
-2026-12-14,358032,Cyril Ngonge,Monza,,,,0.0,0.0052,Napoli,12
-2026-12-14,358166,Eldor Shomurodov,Basaksehir FK,,,,,0.0018,Torino,1
-2026-12-14,360518,Teun Koopmeiners,Juventus,,,,,0.0068,Fiorentina,5
+2026-12-14,357992,Raoul Bellanova,Atalanta,,,,,0.0104,Milan,18
+2026-12-14,358003,Simone Canestrelli,Pisa Sporting Club,,,,,0.0117,Monza,14
+2026-12-14,358008,Gianluca Gaetano,Atalanta,,,,,0.0103,Napoli,17
+2026-12-14,358032,Cyril Ngonge,Monza,,,,0.0,0.0053,Napoli,12
+2026-12-14,358166,Eldor Shomurodov,Basaksehir FK,,,,,0.0018,Torino,2
+2026-12-14,360518,Teun Koopmeiners,Juventus,,,,,0.0072,Fiorentina,5
 2026-12-14,361065,Mitchel Bakker,ha lasciato Atalanta,,,,,0.0056,Cagliari,9
-2026-12-14,361068,Jurgen Ekkelenkamp,Udinese,,,,,0.0057,Torino,3
-2026-12-14,361104,Sergiño Dest,PSV Eindhoven,,,,,0.006,Roma,17
-2026-12-14,361256,Berke Özer,LOSC Lille,,,,,0.0012,Juventus,4
+2026-12-14,361068,Jurgen Ekkelenkamp,Udinese,,,,,0.0058,Torino,3
+2026-12-14,361104,Sergiño Dest,PSV Eindhoven,,,,,0.0062,Roma,17
+2026-12-14,361256,Berke Özer,LOSC Lille,,,,,0.0013,Juventus,3
 2026-12-14,364133,Pietro Pellegri,Torino,,,10.0,1.0,,,0
-2026-12-14,364135,Moise Kean,Como,problema osseo alla tibia,2027-01-31,,0.0,0.013,Juventus,12
+2026-12-14,364135,Moise Kean,Como,problema osseo alla tibia,2027-01-31,,0.0,0.0136,Juventus,12
 2026-12-14,364206,Andrea Adorante,Venezia,,,3.0,2.0,,,0
 2026-12-14,365108,Dan Ndoye,Nottingham Forest,,,,,0.005,Juventus,10
-2026-12-14,367284,Leo Østigård,Genoa,dopo un ricovero per influenza,2026-12-22,,,0.0069,Juventus,10
-2026-12-14,367464,Luís Maximiano,Neom Sports Club,,,,,0.0016,Lecce,10
+2026-12-14,367284,Leo Østigård,Genoa,dopo un ricovero per influenza,2026-12-22,,,0.0073,Juventus,10
+2026-12-14,367464,Luís Maximiano,Neom Sports Club,,,,,0.0015,Lecce,10
 2026-12-14,367466,Thierry Correia,Venezia,,,,,,,0
-2026-12-14,367992,Jesper Karlsson,Aberdeen FC,,,,,0.0022,Lecce,6
-2026-12-14,368482,Riccardo Orsolini,Bologna,,,10.0,2.0,0.0089,Milan,19
+2026-12-14,367992,Jesper Karlsson,Aberdeen FC,,,,,0.0021,Lecce,6
+2026-12-14,368482,Riccardo Orsolini,Bologna,,,10.0,2.0,0.0093,Milan,19
 2026-12-14,368887,Loïs Openda,ha lasciato Juventus,,,,,0.006,Fiorentina,9
 2026-12-14,368891,Arthur Theate,Bologna,,,,,,,0
-2026-12-14,369674,Joakim Maehle,VfL Wolfsburg,,,,,0.0027,Sassuolo,10
-2026-12-14,369684,Rasmus Nissen Kristensen,Eintracht Frankfurt,,,,,0.0025,Torino,7
-2026-12-14,370846,Timothy Weah,Olympique Marseille,,,,,0.008,Inter,16
+2026-12-14,369674,Joakim Maehle,VfL Wolfsburg,,,,,0.003,Sassuolo,12
+2026-12-14,369684,Rasmus Nissen Kristensen,Eintracht Frankfurt,,,,,0.0027,Torino,7
+2026-12-14,370846,Timothy Weah,Olympique Marseille,,,,,0.0088,Inter,16
 2026-12-14,370998,Bartol Franjic,Venezia,operato alla spalla,2027-01-05,,,,,0
 2026-12-14,371001,Josip Sutalo,Lazio,muscolare (flessore),2026-12-22,,,,,0
-2026-12-14,371021,Arijanet Murić,Sassuolo,,,,,0.006,Monza,19
-2026-12-14,371149,Evan Ndicka,Roma,,,,,0.0055,Milan,3
-2026-12-14,371247,Gabriel Brazão,Santos Futebol Clube,,,,,0.0019,Lazio,18
-2026-12-14,371371,Marash Kumbulla,RCD Mallorca,,,,,0.0027,Cagliari,1
-2026-12-14,371851,Jaka Bijol,Leeds United,,,,,0.0053,Roma,11
+2026-12-14,371021,Arijanet Murić,Sassuolo,,,,,0.0062,Monza,19
+2026-12-14,371149,Evan Ndicka,Roma,,,,,0.0057,Inter,3
+2026-12-14,371247,Gabriel Brazão,Santos Futebol Clube,,,,,0.0018,Fiorentina,17
+2026-12-14,371371,Marash Kumbulla,RCD Mallorca,,,,,0.0028,Cagliari,2
+2026-12-14,371851,Jaka Bijol,Leeds United,,,,,0.0055,Roma,11
 2026-12-14,372445,Dani Silva,FC Midtjylland,,,,,0.0019,Frosinone,1
-2026-12-14,372720,Nicholas Pierini,Sassuolo,,,,0.0,0.0053,Frosinone,3
-2026-12-14,375391,Joel Asoro,FC Metz,,,,,0.002,Venezia,1
-2026-12-14,375816,Manuel De Luca,US Cremonese,,,,,0.0047,Frosinone,2
+2026-12-14,372720,Nicholas Pierini,Sassuolo,,,,0.0,0.0054,Frosinone,3
+2026-12-14,375391,Joel Asoro,FC Metz,,,,,0.0021,Venezia,2
+2026-12-14,375816,Manuel De Luca,US Cremonese,,,,,0.0045,Lecce,2
 2026-12-14,375877,Vakoun Bayo,Udinese,,,,0.0,,,0
-2026-12-14,376514,Mathías Olivera,Napoli,,,,,0.0046,Torino,1
-2026-12-14,377042,Michael Folorunsho,Monza,,,,,0.0073,Venezia,12
-2026-12-14,377243,Jakub Piotrowski,Udinese,muscolare (polpaccio),2026-12-22,,,,,0
+2026-12-14,376514,Mathías Olivera,Napoli,,,,,0.0047,Torino,1
+2026-12-14,377042,Michael Folorunsho,Monza,,,,,0.0075,Venezia,11
+2026-12-14,377243,Jakub Piotrowski,Udinese,muscolare (polpaccio),2026-12-22,,,0.0043,Torino,1
 2026-12-14,377665,Arnór Sigurdsson,Malmö Fotbollförening,,,,,0.0016,Frosinone,2
-2026-12-14,378260,David Schnegg,Charlotte Football Club,,,,,0.0015,Frosinone,1
-2026-12-14,379163,Marius Marin,Pisa Sporting Club,,,,,0.0044,Monza,1
-2026-12-14,380350,Igor Julio,West Ham United,,,,,0.0037,Genoa,5
-2026-12-14,381950,Alexis Saelemaekers,Milan,operato alla caviglia,2027-02-15,,,0.0065,Atalanta,11
-2026-12-14,384859,Fabien Centonze,FC Nantes,,,,,0.0025,Lecce,2
-2026-12-14,385394,Alberto Dossena,Como,,,,,0.0071,Monza,9
+2026-12-14,378260,David Schnegg,Charlotte Football Club,,,,,0.0014,Frosinone,1
+2026-12-14,379163,Marius Marin,Pisa Sporting Club,,,,,0.0045,Monza,1
+2026-12-14,380350,Igor Julio,West Ham United,,,,,0.0036,Genoa,5
+2026-12-14,381950,Alexis Saelemaekers,Milan,operato alla caviglia,2027-02-15,,,0.0068,Atalanta,11
+2026-12-14,384859,Fabien Centonze,FC Nantes,,,,,0.0026,Lecce,2
+2026-12-14,385394,Alberto Dossena,Como,,,,,0.007,Monza,8
 2026-12-14,386446,Alessandro Buongiorno,Napoli,operato al menisco,2027-01-05,,,0.0069,Atalanta,9
 2026-12-14,386455,Riccardo Sottil,Fiorentina,,,,0.0,0.0072,Frosinone,14
-2026-12-14,386552,Lassana Coulibaly,Lecce,,,,,0.0041,Frosinone,1
-2026-12-14,386914,Sam Lammers,FC Twente Enschede,,,,,0.0037,Parma,12
+2026-12-14,386552,Lassana Coulibaly,Lecce,,,,,0.0043,Frosinone,1
+2026-12-14,386914,Sam Lammers,FC Twente Enschede,,,,,0.0039,Parma,12
 2026-12-14,387047,Danilho Doekhi,Lazio,,,,,,,0
-2026-12-14,387626,Leon Bailey,ha lasciato Roma,,,,,0.0042,Roma,12
+2026-12-14,387626,Leon Bailey,ha lasciato Roma,,,,,0.0044,Roma,10
 2026-12-14,388516,Josep Martínez,Inter,,,,,0.0046,Monza,17
-2026-12-14,389837,Nicolò Casale,Bologna,,,,,0.0062,Lecce,6
-2026-12-14,390163,Andrea Ghion,Sassuolo,,,,,0.0045,Frosinone,1
-2026-12-14,390304,Federico Ravaglia,ha lasciato Bologna,,,,,0.0088,Frosinone,17
-2026-12-14,390638,Arthur Cabral,S. A. F. Botafogo,,,,,0.0019,Udinese,1
-2026-12-14,391065,Hamed Traoré,Genoa,,,13.0,3.0,0.0058,Juventus,15
-2026-12-14,392085,Nicolò Zaniolo,Udinese,,,10.0,4.0,0.0083,Napoli,17
-2026-12-14,392516,Antonino Gallo,Lecce,,,,,0.0089,Frosinone,17
-2026-12-14,392538,Tommaso Pobega,Bologna,,,,,0.0082,Milan,18
-2026-12-14,392569,Gabriele Zappa,ha lasciato Cagliari,,,,,0.0092,Monza,10
-2026-12-14,392771,Ethan Ampadu,Leeds United,,,,,0.0069,Roma,11
-2026-12-14,392956,Enrico Delprato,Parma,,,,,0.0101,Venezia,14
+2026-12-14,389837,Nicolò Casale,Bologna,,,,,0.0061,Lecce,6
+2026-12-14,390163,Andrea Ghion,Sassuolo,,,,,0.0046,Frosinone,1
+2026-12-14,390304,Federico Ravaglia,ha lasciato Bologna,,,,,0.0089,Frosinone,17
+2026-12-14,391065,Hamed Traoré,Genoa,,,13.0,3.0,0.006,Lazio,15
+2026-12-14,392085,Nicolò Zaniolo,Udinese,,,10.0,4.0,0.0084,Napoli,17
+2026-12-14,392516,Antonino Gallo,Lecce,,,,,0.0091,Frosinone,17
+2026-12-14,392538,Tommaso Pobega,Bologna,,,,,0.0085,Milan,18
+2026-12-14,392569,Gabriele Zappa,ha lasciato Cagliari,,,,,0.0095,Monza,10
+2026-12-14,392771,Ethan Ampadu,Leeds United,,,,,0.0072,Roma,11
+2026-12-14,392956,Enrico Delprato,Parma,,,,,0.0104,Venezia,14
 2026-12-14,392959,Andrea Colpani,Monza,,,15.0,1.0,,,0
-2026-12-14,392966,Nadir Zortea,Bologna,,,,,0.0078,Milan,19
-2026-12-14,393238,Zakaria Aboukhlal,Torino,,,,,0.0048,Udinese,18
-2026-12-14,394300,Davide Frattesi,Lazio,,,,,0.0077,Atalanta,12
+2026-12-14,392966,Nadir Zortea,Bologna,,,,,0.0082,Milan,19
+2026-12-14,393238,Zakaria Aboukhlal,Torino,,,,,0.0047,Udinese,18
+2026-12-14,394300,Davide Frattesi,Lazio,,,,,0.0077,Atalanta,11
 2026-12-14,394346,Emanuel Vignato,Athlitiki Enosi Larisas,,,,,0.0026,Frosinone,4
-2026-12-14,395237,Maxence Caqueret,Como,,,,,0.0053,Bologna,6
-2026-12-14,395512,Antoine Bernede,Hellas Verona,,,,,0.0051,Monza,7
-2026-12-14,396638,Manor Solomon,Villarreal CF,,,,,0.0045,Juventus,17
-2026-12-14,397033,Sandro Tonali,Newcastle United,,,,,0.005,Juventus,6
-2026-12-14,397225,Alessandro Zanoli,Udinese,muscolare (adduttore),2027-01-05,,,0.008,Torino,18
-2026-12-14,397486,Dennis Man,PSV Eindhoven,,,,,0.0042,Roma,16
-2026-12-14,398073,Achraf Hakimi,Paris Saint-Germain,,,,,0.0038,Roma,4
+2026-12-14,395237,Maxence Caqueret,Como,,,,,0.0054,Bologna,6
+2026-12-14,395512,Antoine Bernede,Hellas Verona,,,,,0.0053,Monza,7
+2026-12-14,396638,Manor Solomon,Villarreal CF,,,,,0.0046,Juventus,16
+2026-12-14,397033,Sandro Tonali,Newcastle United,,,,,0.0051,Juventus,6
+2026-12-14,397225,Alessandro Zanoli,Udinese,muscolare (adduttore),2027-01-05,,,0.0081,Torino,17
+2026-12-14,397486,Dennis Man,PSV Eindhoven,,,,,0.0044,Roma,16
+2026-12-14,398073,Achraf Hakimi,Paris Saint-Germain,,,,,0.0039,Roma,4
 2026-12-14,398163,Gonzalo Villar,GNK Dinamo Zagreb,,,,,0.0023,Lecce,1
-2026-12-14,400489,Eljif Elmas,Atalanta,,,14.0,5.0,0.0061,Torino,18
-2026-12-14,400536,Mads Hermansen,West Ham United,,,,,0.0011,Milan,3
-2026-12-14,401529,Dodô,Fiorentina,,,,,0.008,Juventus,13
+2026-12-14,400489,Eljif Elmas,Atalanta,,,14.0,5.0,0.0063,Torino,18
+2026-12-14,400536,Mads Hermansen,West Ham United,,,,,0.0011,Milan,2
+2026-12-14,401529,Dodô,Fiorentina,,,,,0.0085,Juventus,13
 2026-12-14,401922,Samuel Chukwueze,Milan,operato all'anca,2027-03-31,,0.0,0.0038,Napoli,9
 2026-12-14,403151,Robert Sánchez,Como,,,,,0.0014,Milan,4
 2026-12-14,404260,Aleksa Terzic,Frosinone,,,,,,,0
-2026-12-14,404418,Dávid Hancko,Atlético de Madrid,,,,,0.0037,Atalanta,2
+2026-12-14,404418,Dávid Hancko,Atlético de Madrid,,,,,0.004,Atalanta,2
 2026-12-14,405385,Yukinari Sugawara,Cagliari,,,,,,,0
-2026-12-14,405670,Yannik Engelhardt,Borussia Mönchengladbach,,,,,0.0026,Udinese,13
+2026-12-14,405670,Yannik Engelhardt,Borussia Mönchengladbach,,,,,0.0028,Como,15
 2026-12-14,405885,Giacomo Raspadori,Atalanta,muscolare (bicipite femorale),2026-12-22,7.0,1.0,0.0087,Milan,16
 2026-12-14,406040,Ademola Lookman,ha lasciato Atalanta,,,,,0.004,Inter,9
-2026-12-14,406151,Zé Pedro,Cagliari,,,,,,,0
+2026-12-14,406151,Zé Pedro,Cagliari,,,,,0.0037,Venezia,1
 2026-12-14,406625,Lautaro Martínez,Inter,,,10.0,10.0,0.0025,Roma,1
-2026-12-14,406632,Cas Odenthal,Sassuolo,,,,,0.0055,Frosinone,1
-2026-12-14,409344,Calvin Stengs,Pisa Sporting Club,,,,,0.004,Monza,7
+2026-12-14,406632,Cas Odenthal,Sassuolo,,,,,0.0054,Frosinone,1
+2026-12-14,409344,Calvin Stengs,Pisa Sporting Club,,,,,0.0039,Monza,7
 2026-12-14,410787,Joël Monteiro,Lecce,,,,,,,0
 2026-12-14,412366,Brenner,Club de Regatas Vasco da Gama,,,,,0.002,Udinese,2
 2026-12-14,412616,Giorgi Chakvetadze,Udinese,,,,0.0,,,0
-2026-12-14,412660,Keinan Davis,Udinese,muscolare (bicipite femorale),2027-01-20,,0.0,0.0046,Torino,4
+2026-12-14,412660,Keinan Davis,Udinese,muscolare (bicipite femorale),2027-01-20,,0.0,0.0047,Torino,4
 2026-12-14,412758,Giorgi Kvernadze,Frosinone,,,14.0,7.0,,,0
-2026-12-14,413507,Nikola Milenković,Nottingham Forest,,,,,0.0049,Juventus,9
-2026-12-14,413565,Jhon Lucumí,Juventus,,,,,0.0061,Milan,4
+2026-12-14,413507,Nikola Milenković,Nottingham Forest,,,,,0.0051,Juventus,9
+2026-12-14,413565,Jhon Lucumí,Juventus,,,,,0.0063,Milan,4
 2026-12-14,413605,David Okereke,US Cremonese,,,,,0.0027,Lecce,1
-2026-12-14,417346,Jack Harrison,Leeds United,,,,,0.0034,Sassuolo,14
-2026-12-14,417575,Uros Racic,Aris Thessalonikis,,,,,0.0021,Lecce,4
-2026-12-14,418571,Hamza Rafia,ha lasciato Lecce,,,,,0.0038,Frosinone,1
+2026-12-14,417346,Jack Harrison,Leeds United,,,,,0.0035,Bologna,14
+2026-12-14,417575,Uros Racic,Aris Thessalonikis,,,,,0.0021,Venezia,5
+2026-12-14,418571,Hamza Rafia,ha lasciato Lecce,,,,,0.0037,Frosinone,1
 2026-12-14,418659,Amine Gouiri,Olympique Marseille,,,,,0.0019,Inter,2
 2026-12-14,420465,Tiago Djaló,Beşiktaş Jimnastik Kulübü,,,,,0.003,Genoa,1
-2026-12-14,421873,Elia Caprile,Cagliari,,,,,0.0175,Atalanta,18
-2026-12-14,422951,Victor Nelsson,Hellas Verona,,,,,0.006,Torino,8
+2026-12-14,421873,Elia Caprile,Cagliari,,,,,0.0188,Atalanta,18
+2026-12-14,422951,Victor Nelsson,Hellas Verona,,,,,0.0063,Udinese,9
 2026-12-14,423744,Billy Gilmour,Napoli,,,,,0.0049,Torino,6
 2026-12-14,424015,Nathan Patterson,Torino,,,,,,,0
-2026-12-14,424042,Nahuel Molina,Roma,,,,,0.0037,Atalanta,7
-2026-12-14,425918,Jakub Kiwior,Arsenal FC,,,,,0.0033,Juventus,1
+2026-12-14,424042,Nahuel Molina,Roma,,,,,0.004,Atalanta,7
+2026-12-14,425334,Matty Cash,Aston Villa,,,,,0.0016,Roma,1
+2026-12-14,425918,Jakub Kiwior,Arsenal FC,,,,,0.0037,Juventus,1
 2026-12-14,426620,Pedro Gonçalves,Fiorentina,,,,0.0,,,0
-2026-12-14,428563,Lewis Ferguson,Bologna,,,,,0.0063,Milan,8
-2026-12-14,430280,Hans Nicolussi Caviglia,Parma,,,,,0.0084,Venezia,13
+2026-12-14,428563,Lewis Ferguson,Bologna,,,,,0.0065,Milan,7
+2026-12-14,430280,Hans Nicolussi Caviglia,Parma,,,,,0.0084,Venezia,11
 2026-12-14,431811,Ola Solbakken,FC Nordsjaelland,,,,,0.0019,Frosinone,3
-2026-12-14,432090,Nicolò Fagioli,Fiorentina,,,,,0.0156,Juventus,18
-2026-12-14,432092,Roberto Piccoli,Bologna,,,12.0,1.0,0.0137,Juventus,18
-2026-12-14,432298,Zion Suzuki,ha lasciato Parma,,,,,0.0073,Atalanta,18
+2026-12-14,432090,Nicolò Fagioli,Fiorentina,,,,,0.0166,Juventus,18
+2026-12-14,432092,Roberto Piccoli,Bologna,,,12.0,1.0,0.0144,Juventus,18
+2026-12-14,432298,Zion Suzuki,ha lasciato Parma,,,,,0.0074,Atalanta,18
 2026-12-14,432895,Pedro,Clube de Regatas do Flamengo,,,,,0.0021,Juventus,4
-2026-12-14,432982,Andreas Skov Olsen,Rangers FC,,,,,0.0024,Sassuolo,5
-2026-12-14,433181,Tino Anjorin,ha lasciato Torino,,,,,0.0051,Cagliari,5
+2026-12-14,432982,Andreas Skov Olsen,Rangers FC,,,,,0.0023,Parma,5
+2026-12-14,433181,Tino Anjorin,ha lasciato Torino,,,,,0.005,Cagliari,5
 2026-12-14,433188,Curtis Jones,Inter,,,,,,,0
 2026-12-14,433329,Corrie Ndaba,Lecce,,,,,0.0034,Frosinone,1
-2026-12-14,433584,Alessio Zerbin,Frosinone,,,,,0.007,Lecce,10
+2026-12-14,433584,Alessio Zerbin,Frosinone,,,,,0.0071,Lecce,10
 2026-12-14,433984,Sam Beukema,Napoli,,,,,,,0
 2026-12-14,434295,Lazar Nikolic,FK Vojvodina Novi Sad,,,,,0.0018,Venezia,2
-2026-12-14,434433,Nikola Krstović,Atalanta,,,15.0,12.0,0.0057,Milan,9
-2026-12-14,434551,Michele Collocolo,US Cremonese,,,,,0.0065,Lecce,8
-2026-12-14,435228,Ardian Ismajli,Torino,,,,,0.0041,Udinese,1
+2026-12-14,434433,Nikola Krstović,Atalanta,,,15.0,12.0,0.0058,Inter,10
+2026-12-14,434551,Michele Collocolo,US Cremonese,,,,,0.0064,Lecce,8
+2026-12-14,435228,Ardian Ismajli,Torino,,,,,0.0042,Udinese,1
 2026-12-14,435406,Demba Thiam,Monza,,,,,,,0
-2026-12-14,435648,Joshua Zirkzee,Manchester United,,,,,0.0063,Napoli,15
-2026-12-14,435772,Charles De Ketelaere,Atalanta,,,15.0,6.0,0.0065,Milan,16
-2026-12-14,439072,Matías Viña,Club Atlético River Plate,,,,,0.0014,Cagliari,3
-2026-12-14,439292,Sydney van Hooijdonk,NAC Breda,,,,,0.0023,Frosinone,1
+2026-12-14,435648,Joshua Zirkzee,Manchester United,,,,,0.0064,Napoli,15
+2026-12-14,435772,Charles De Ketelaere,Atalanta,,,15.0,6.0,0.0067,Inter,16
+2026-12-14,439292,Sydney van Hooijdonk,NAC Breda,,,,,0.0023,Frosinone,2
 2026-12-14,439914,John Yeboah,Venezia,,,15.0,1.0,,,0
 2026-12-14,441515,Daniel Boloca,Sassuolo,operato al ginocchio,2027-01-20,,,0.0082,Monza,8
 2026-12-14,441986,Yann Bisseck,Inter,,,,,0.0048,Roma,1
-2026-12-14,442703,Ylber Ramadani,ha lasciato Lecce,,,,,0.0042,Frosinone,1
+2026-12-14,442703,Ylber Ramadani,ha lasciato Lecce,,,,,0.0044,Frosinone,1
 2026-12-14,444523,Lucas Paquetá,West Ham United,,,,,0.0031,Milan,11
-2026-12-14,445126,Emanuele Valeri,Parma,,,,,0.0095,Venezia,14
-2026-12-14,446491,Daan Heymans,KRC Genk,,,,,0.0028,Sassuolo,13
-2026-12-14,447661,Douglas Luiz,Juventus,,,,,0.005,Roma,1
-2026-12-14,448466,Jovane Cabral,CF Estrela Amadora,,,,,0.0019,Lecce,1
-2026-12-14,448632,Yehvann Diouf,OGC Nice,,,,,0.0013,Sassuolo,1
-2026-12-14,449151,Junior Messias,Genoa,,,15.0,5.0,0.002,Frosinone,2
-2026-12-14,450936,Tanguy Ndombélé,OGC Nice,,,,,0.0022,Lecce,5
+2026-12-14,445126,Emanuele Valeri,Parma,,,,,0.0099,Venezia,15
+2026-12-14,446491,Daan Heymans,KRC Genk,,,,,0.003,Sassuolo,14
+2026-12-14,447661,Douglas Luiz,Juventus,,,,,0.0052,Roma,1
+2026-12-14,448466,Jovane Cabral,CF Estrela Amadora,,,,,0.0022,Lecce,1
+2026-12-14,448632,Yehvann Diouf,OGC Nice,,,,,0.0014,Sassuolo,1
+2026-12-14,449151,Junior Messias,Genoa,,,15.0,5.0,0.0021,Venezia,2
+2026-12-14,450936,Tanguy Ndombélé,OGC Nice,,,,,0.0023,Sassuolo,5
 2026-12-14,454386,Adrian Benedyczak,Kasimpasa,,,,,0.0021,Parma,1
-2026-12-14,454863,András Schäfer,1.FC Union Berlin,,,,,0.0031,Genoa,3
-2026-12-14,455068,Emil Kornvig,Widzew Lodz,,,,,0.0018,Lecce,5
+2026-12-14,454863,András Schäfer,1.FC Union Berlin,,,,,0.0034,Genoa,3
+2026-12-14,455068,Emil Kornvig,Widzew Lodz,,,,,0.0017,Lecce,5
 2026-12-14,455661,Nick Woltemade,Juventus,,,13.0,5.0,,,0
 2026-12-14,457422,Samuele Mulattieri,ha lasciato Sassuolo,,,,,0.0095,Monza,16
 2026-12-14,457444,Giuseppe Aurelio,Cagliari,,,,,,,0
 2026-12-14,457673,Gabriel Strefezza,Olympiakos Syndesmos Filathlon Peiraios,,,,,0.0038,Venezia,15
-2026-12-14,457674,Alessandro Di Pardo,ha lasciato Cagliari,,,,,0.0038,Frosinone,1
+2026-12-14,457674,Alessandro Di Pardo,ha lasciato Cagliari,,,,,0.0038,Frosinone,2
 2026-12-14,457736,Tijjani Noslin,Lazio,,,15.0,12.0,0.0045,Monza,8
 2026-12-14,457931,Luiz Felipe,Rayo Vallecano,,,,,0.0025,Frosinone,2
-2026-12-14,459128,Marco Brescianini,Fiorentina,,,,,0.0087,Juventus,17
-2026-12-14,459151,Nicolò Cambiaghi,Bologna,,,,0.0,0.0117,Milan,19
-2026-12-14,459658,Andrea Cambiaso,Juventus,,,,,0.0142,Fiorentina,17
-2026-12-14,459661,Eddie Salcedo,Omilos Filathlon Irakliou FC,,,,,0.0044,Frosinone,7
-2026-12-14,459665,Patrizio Masini,Frosinone,,,,,0.0138,Venezia,16
-2026-12-14,459763,Marco Carnesecchi,Atalanta,operato al menisco,2027-01-20,,,0.0111,Milan,16
-2026-12-14,459988,Gennaro Borrelli,ha lasciato Cagliari,,,,,0.009,Monza,14
-2026-12-14,460939,Tijjani Reijnders,Manchester City,,,,,0.0044,Inter,4
+2026-12-14,459128,Marco Brescianini,Fiorentina,,,,,0.009,Juventus,17
+2026-12-14,459151,Nicolò Cambiaghi,Bologna,,,,0.0,0.0122,Milan,19
+2026-12-14,459658,Andrea Cambiaso,Juventus,,,,,0.015,Fiorentina,17
+2026-12-14,459661,Eddie Salcedo,Omilos Filathlon Irakliou FC,,,,,0.0044,Frosinone,10
+2026-12-14,459665,Patrizio Masini,Frosinone,,,,,0.0143,Venezia,16
+2026-12-14,459763,Marco Carnesecchi,Atalanta,operato al menisco,2027-01-20,,,0.0116,Milan,16
+2026-12-14,459988,Gennaro Borrelli,ha lasciato Cagliari,,,,,0.0092,Monza,14
+2026-12-14,460939,Tijjani Reijnders,Manchester City,,,,,0.0045,Inter,4
 2026-12-14,461019,Samuele Birindelli,Monza,,,,,,,0
+2026-12-14,461496,Morten Hjulmand,Sporting CP,,,,,0.0019,Inter,1
 2026-12-14,461943,Daniel Bragança,Torino,,,,,,,0
-2026-12-14,462250,João Félix,Al-Nassr Football Club,,,,,0.0022,Inter,5
+2026-12-14,462250,João Félix,Al-Nassr Football Club,,,,,0.0021,Inter,5
 2026-12-14,462699,Franz Stolz,Genoa,,,,,,,0
-2026-12-14,462823,Gustav Isaksen,Lazio,,,15.0,8.0,0.0069,Juventus,16
-2026-12-14,463600,Lucas Chevalier,Paris Saint-Germain,,,,,0.002,Roma,7
+2026-12-14,462823,Gustav Isaksen,Lazio,,,15.0,8.0,0.0071,Juventus,16
+2026-12-14,463600,Lucas Chevalier,Paris Saint-Germain,,,,,0.0021,Roma,7
 2026-12-14,463603,Benoît Badiashile,Napoli,,,,,,,0
-2026-12-14,463618,Khéphren Thuram,Juventus,operato al ginocchio,2027-01-20,,,0.0067,Fiorentina,7
+2026-12-14,463618,Khéphren Thuram,Juventus,operato al ginocchio,2027-01-20,,,0.0069,Fiorentina,7
 2026-12-14,463620,Willem Geubbels,Lecce,,,10.0,1.0,,,0
-2026-12-14,463665,Oumar Solet,Udinese,,,,,0.0059,Napoli,4
-2026-12-14,464195,Filip Stojilkovic,Cracovia,,,,,0.0042,Monza,3
+2026-12-14,463665,Oumar Solet,Udinese,,,,,0.0061,Napoli,4
+2026-12-14,464195,Filip Stojilkovic,Cracovia,,,,,0.0042,Monza,4
 2026-12-14,464446,Andri Fannar Baldursson,Kasimpasa,,,,,0.0021,Frosinone,2
-2026-12-14,464469,Torbjørn Heggem,Bologna,,,,,0.0062,Milan,6
+2026-12-14,464469,Torbjørn Heggem,Bologna,,,,,0.0064,Milan,7
 2026-12-14,464598,Casper Tengstedt,Feyenoord Rotterdam,,,,,0.0039,Torino,13
 2026-12-14,465555,Djordje Petrovic,AFC Bournemouth,,,,,0.0014,Roma,5
-2026-12-14,465830,Mattéo Guendouzi,ha lasciato Lazio,,,,,0.0057,Juventus,2
+2026-12-14,465830,Mattéo Guendouzi,ha lasciato Lazio,,,,,0.0058,Juventus,2
 2026-12-14,466268,Juan Brunetta,Tigres UANL,,,,,0.0017,Udinese,1
-2026-12-14,466802,Adrián Bernabé,Parma,,,,,0.0067,Atalanta,7
-2026-12-14,467563,Armel Bella-Kotchap,Venezia,,,,,0.007,Lazio,8
-2026-12-14,467992,Samuele Ricci,Como,,,,,0.0114,Roma,11
+2026-12-14,466802,Adrián Bernabé,Parma,,,,,0.0069,Atalanta,6
+2026-12-14,467563,Armel Bella-Kotchap,Venezia,,,,,0.0072,Lazio,8
+2026-12-14,467992,Samuele Ricci,Como,,,,,0.0117,Roma,11
 2026-12-14,468192,Daniel Bîrligea,Frosinone,muscolare (bicipite femorale),2026-12-22,10.0,2.0,,,0
 2026-12-14,468301,Marcos Antônio,São Paulo Futebol Clube,,,,,0.0035,Lazio,3
-2026-12-14,469822,David Neres,Napoli,nuovo problema muscolare,2027-01-10,,0.0,0.0031,Fiorentina,10
-2026-12-14,470394,Kenneth Taylor,Lazio,,,,,0.0078,Juventus,6
-2026-12-14,470794,Ivan Ilić,Lecce,muscolare (retto femorale),2027-03-31,,,0.0054,Napoli,4
-2026-12-14,471004,Luis Binks,Bröndby IF,,,,,0.003,Genoa,10
-2026-12-14,471936,Oliver Christensen,Fiorentina,,,,,0.004,Lecce,6
-2026-12-14,475208,Bryan Reynolds,KVC Westerlo,,,,,0.0032,Parma,10
-2026-12-14,475410,Matteo Tramoni,Pisa Sporting Club,,,,,0.0055,Monza,15
-2026-12-14,479648,Félix Correia,LOSC Lille,,,,,0.0061,Juventus,19
-2026-12-14,480116,Lloyd Kelly,Juventus,,,,,0.0073,Fiorentina,7
-2026-12-14,481173,Mady Camara,Panthessalonikios Athlitikos Omilos Konstantinoupoliton,,,,,0.0023,Cagliari,1
+2026-12-14,469822,David Neres,Napoli,nuovo problema muscolare,2027-01-10,,0.0,0.003,Torino,10
+2026-12-14,470394,Kenneth Taylor,Lazio,,,,,0.008,Juventus,6
+2026-12-14,470794,Ivan Ilić,Lecce,muscolare (retto femorale),2027-03-31,,,0.0055,Napoli,4
+2026-12-14,471004,Luis Binks,Bröndby IF,,,,,0.0031,Genoa,10
+2026-12-14,471936,Oliver Christensen,Fiorentina,,,,,0.004,Lecce,5
+2026-12-14,475208,Bryan Reynolds,KVC Westerlo,,,,,0.0034,Parma,10
+2026-12-14,475410,Matteo Tramoni,Pisa Sporting Club,,,,,0.0056,Monza,15
+2026-12-14,479648,Félix Correia,LOSC Lille,,,,,0.0065,Juventus,19
+2026-12-14,480116,Lloyd Kelly,Juventus,,,,,0.0077,Fiorentina,7
+2026-12-14,481173,Mady Camara,Panthessalonikios Athlitikos Omilos Konstantinoupoliton,,,,,0.0023,Cagliari,2
 2026-12-14,481344,Alessandro Russo,Sassuolo,,,,,,,0
-2026-12-14,481675,Christos Mandas,Lazio,,,,,0.0047,Monza,18
+2026-12-14,481675,Christos Mandas,Lazio,,,,,0.0046,Monza,17
 2026-12-14,481834,Andrea Carboni,Monza,,,,,,,0
-2026-12-14,483348,Djed Spence,Inter,,,,,0.006,Juventus,10
-2026-12-14,485584,Anass Salah-Eddine,PSV Eindhoven,,,,,0.0053,Napoli,19
+2026-12-14,483348,Djed Spence,Inter,,,,,0.0062,Juventus,10
+2026-12-14,485584,Anass Salah-Eddine,PSV Eindhoven,,,,,0.0055,Napoli,19
 2026-12-14,485585,Ian Maatsen,Aston Villa,,,,,0.002,Roma,2
-2026-12-14,486031,Nico González,Juventus,,,9.0,1.0,0.0035,Atalanta,1
-2026-12-14,486046,Maarten Vandevoordt,RB Leipzig,,,,,0.0009,Roma,1
+2026-12-14,486031,Nico González,Juventus,,,9.0,1.0,0.0037,Atalanta,1
+2026-12-14,486046,Maarten Vandevoordt,RB Leipzig,,,,,0.001,Napoli,2
 2026-12-14,486604,Vitezslav Jaros,Ajax Amsterdam,,,,,0.0014,Torino,1
-2026-12-14,486624,Musa Barrow,Al-Taawoun Football Club,,,,,0.0018,Bologna,1
-2026-12-14,487465,Pedro Neto,Chelsea FC,,,,,0.0053,Inter,7
-2026-12-14,487474,Francisco Conceição,Juventus,,,11.0,3.0,0.009,Fiorentina,14
-2026-12-14,487834,Lorenzo Pirola,Olympiakos Syndesmos Filathlon Peiraios,,,,,0.0066,Roma,18
+2026-12-14,487465,Pedro Neto,Chelsea FC,,,,,0.0054,Inter,7
+2026-12-14,487474,Francisco Conceição,Juventus,,,11.0,3.0,0.0093,Fiorentina,14
+2026-12-14,487834,Lorenzo Pirola,Olympiakos Syndesmos Filathlon Peiraios,,,,,0.007,Roma,18
 2026-12-14,487836,Simone Panada,Venezia,,,,,,,0
-2026-12-14,487843,Lorenzo Colombo,Genoa,crociato anteriore,2027-05-31,,0.0,0.0123,Juventus,19
-2026-12-14,487969,Randal Kolo Muani,Juventus,,,13.0,4.0,0.0047,Atalanta,8
-2026-12-14,488785,Martin Frese,Hellas Verona,,,,,0.0042,Monza,9
-2026-12-14,488996,Thórir Jóhann Helgason,Venezia,,,,0.0,0.0045,Frosinone,4
-2026-12-14,490384,Koni De Winter,Milan,,,,,0.0079,Atalanta,10
-2026-12-14,490423,Ignace Van der Brempt,Sassuolo,,,,,0.0072,Cagliari,10
-2026-12-14,491693,Nehuén Pérez,FC Porto,,,,,0.003,Juventus,2
+2026-12-14,487843,Lorenzo Colombo,Genoa,crociato anteriore,2027-05-31,,0.0,0.0131,Juventus,19
+2026-12-14,487969,Randal Kolo Muani,Juventus,,,13.0,4.0,0.0049,Atalanta,9
+2026-12-14,488785,Martin Frese,Hellas Verona,,,,,0.0043,Monza,10
+2026-12-14,488996,Thórir Jóhann Helgason,Venezia,,,,0.0,0.0044,Frosinone,4
+2026-12-14,490384,Koni De Winter,Milan,,,,,0.0081,Atalanta,9
+2026-12-14,490423,Ignace Van der Brempt,Sassuolo,,,,,0.0074,Cagliari,10
+2026-12-14,491693,Nehuén Pérez,FC Porto,,,,,0.0033,Juventus,2
+2026-12-14,491705,Facundo Colidio,Club Atlético River Plate,,,,,0.0017,Fiorentina,1
 2026-12-14,492319,Franco Israel,Torino,,,,,0.0047,Frosinone,14
-2026-12-14,493702,Mattia Viti,ha lasciato Fiorentina,,,,,0.0096,Lecce,15
-2026-12-14,495667,Lucas Da Cunha,Como,,,,,0.0058,Bologna,10
+2026-12-14,493702,Mattia Viti,ha lasciato Fiorentina,,,,,0.0095,Lecce,15
+2026-12-14,495667,Lucas Da Cunha,Como,,,,,0.0059,Bologna,10
 2026-12-14,495722,Devis Vásquez,Roma,,,,,,,0
-2026-12-14,495839,Andrias Edmundsson,Wisla Plock,,,,,0.0048,Monza,4
-2026-12-14,496745,Emil Holm,Bologna,operato (tendine hamstring),2027-03-31,,,0.0052,Milan,12
-2026-12-14,496857,Edon Zhegrova,Juventus,,,14.0,5.0,0.0058,Fiorentina,15
-2026-12-14,497291,Nicolás Domínguez,Nottingham Forest,,,,,0.0047,Bologna,13
+2026-12-14,495839,Andrias Edmundsson,Wisla Plock,,,,,0.0048,Monza,3
+2026-12-14,496745,Emil Holm,Bologna,operato (tendine hamstring),2027-03-31,,,0.0053,Milan,11
+2026-12-14,496857,Edon Zhegrova,Juventus,,,14.0,5.0,0.0059,Fiorentina,14
+2026-12-14,497291,Nicolás Domínguez,Nottingham Forest,,,,,0.0048,Bologna,10
 2026-12-14,502670,Khvicha Kvaratskhelia,Paris Saint-Germain,,,,,0.0026,Roma,2
-2026-12-14,502676,Giorgi Mamardashvili,Liverpool FC,,,,,0.0012,Juventus,3
-2026-12-14,502821,Riccardo Calafiori,Arsenal FC,,,,,0.0078,Roma,11
-2026-12-14,503075,Isak Hien,Atalanta,muscolare (semimembranoso),2026-12-22,,,0.0057,Milan,4
+2026-12-14,502676,Giorgi Mamardashvili,Liverpool FC,,,,,0.0011,Juventus,2
+2026-12-14,502821,Riccardo Calafiori,Arsenal FC,,,,,0.0079,Roma,11
+2026-12-14,503075,Isak Hien,Atalanta,muscolare (semimembranoso),2026-12-22,,,0.0058,Milan,4
+2026-12-14,503482,Min-jae Kim,Bayern Munich,,,,,0.0023,Lazio,1
 2026-12-14,503638,Mohamed Ihattaren,Fortuna Sittardia Combinatie,,,,,0.0041,Lecce,13
-2026-12-14,503680,Neco Williams,Nottingham Forest,,,,,0.0015,Juventus,1
-2026-12-14,503866,Albert Grønbaek,Hamburger SV,,,,,0.0025,Genoa,11
-2026-12-14,503871,Morten Frendrup,Genoa,,,,,0.0085,Juventus,12
+2026-12-14,503680,Neco Williams,Nottingham Forest,,,,,0.0016,Juventus,1
+2026-12-14,503866,Albert Grønbaek,Hamburger SV,,,,,0.0026,Genoa,11
+2026-12-14,503871,Morten Frendrup,Genoa,,,,,0.009,Juventus,11
 2026-12-14,503881,Aster Vranckx,ha lasciato Sassuolo,,,,,0.0077,Monza,9
-2026-12-14,503883,Senne Lammens,Royal Antwerp FC,,,,,0.0015,Napoli,7
-2026-12-14,503991,Yunus Musah,Milan,,,,,0.0063,Torino,14
-2026-12-14,504085,Tomás Esteves,Pisa Sporting Club,,,,,0.0031,Frosinone,2
-2026-12-14,504148,Tariq Lamptey,ha lasciato Fiorentina,,,,,0.0055,Lecce,11
+2026-12-14,503883,Senne Lammens,Royal Antwerp FC,,,,,0.0015,Napoli,6
+2026-12-14,503991,Yunus Musah,Milan,,,,,0.0062,Torino,13
+2026-12-14,504085,Tomás Esteves,Pisa Sporting Club,,,,,0.003,Frosinone,2
+2026-12-14,504148,Tariq Lamptey,ha lasciato Fiorentina,,,,,0.0054,Lecce,10
 2026-12-14,504209,Gianluca Busio,Venezia,,,,,,,0
 2026-12-14,507479,Darian Males,BSC Young Boys,,,,,0.0018,Venezia,2
-2026-12-14,507486,Simon Sohm,Venezia,,,,,0.0053,Milan,8
-2026-12-14,508371,Emil Konradsen Ceide,Rosenborg Ballklub,,,,,0.002,Frosinone,3
-2026-12-14,509022,Federico Gatti,Juventus,,,,,0.0107,Fiorentina,13
+2026-12-14,507486,Simon Sohm,Venezia,,,,,0.0054,Milan,8
+2026-12-14,508371,Emil Konradsen Ceide,Rosenborg Ballklub,,,,,0.002,Sassuolo,3
+2026-12-14,509022,Federico Gatti,Juventus,,,,,0.0111,Fiorentina,13
 2026-12-14,510103,Tomas Bobcek,Frosinone,,,13.0,5.0,,,0
-2026-12-14,513245,Jesper Lindstrøm,VfL Wolfsburg,,,,,0.0029,Lecce,6
-2026-12-14,514888,Oliver Sørensen,FC Midtjylland,,,,,0.0062,Venezia,7
-2026-12-14,515544,Trai Hume,Sunderland AFC,,,,,0.0017,Roma,1
-2026-12-14,516716,Bremer,Juventus,,,,,0.004,Roma,1
-2026-12-14,520530,Fali Candé,Sassuolo,,,,,0.0046,Frosinone,6
-2026-12-14,521407,Walid Cheddira,ha lasciato Napoli,,,,,0.0037,Frosinone,1
-2026-12-14,521964,Malick Thiaw,Newcastle United,,,,,0.0056,Juventus,8
+2026-12-14,513245,Jesper Lindstrøm,VfL Wolfsburg,,,,,0.0031,Lecce,7
+2026-12-14,514888,Oliver Sørensen,FC Midtjylland,,,,,0.0063,Venezia,7
+2026-12-14,515544,Trai Hume,Sunderland AFC,,,,,0.0018,Roma,1
+2026-12-14,516716,Bremer,Juventus,,,,,0.0041,Roma,1
+2026-12-14,520530,Fali Candé,Sassuolo,,,,,0.0047,Monza,6
+2026-12-14,521407,Walid Cheddira,ha lasciato Napoli,,,,,0.0036,Frosinone,1
+2026-12-14,521964,Malick Thiaw,Newcastle United,,,,,0.0057,Juventus,7
 2026-12-14,522681,Ben Lhassine Kone,Frosinone,,,,,,,0
-2026-12-14,522784,Taty Castellanos,West Ham United,,,,,0.0036,Milan,12
-2026-12-14,523318,Anastasios Douvikas,Como,,,15.0,8.0,0.0042,Milan,8
+2026-12-14,522784,Taty Castellanos,West Ham United,,,,,0.0036,Milan,11
+2026-12-14,523318,Anastasios Douvikas,Como,,,15.0,8.0,0.0042,Milan,9
 2026-12-14,524010,Oier Zarraga,Udinese,,,,,,,0
-2026-12-14,525299,Miguel Gutiérrez,ha lasciato Napoli,,,,,0.005,Fiorentina,15
-2026-12-14,525704,Nicolò Rovella,Lazio,,,,,0.011,Juventus,10
+2026-12-14,525299,Miguel Gutiérrez,ha lasciato Napoli,,,,,0.005,Torino,15
+2026-12-14,525704,Nicolò Rovella,Lazio,,,,,0.0111,Juventus,10
 2026-12-14,526845,Noah Atubolu,SC Freiburg,,,,,0.0007,Inter,1
 2026-12-14,527698,Kike Pérez,Venezia,,,,,,,0
-2026-12-14,528181,Edoardo Corvi,Parma,,,,,0.0077,Venezia,11
-2026-12-14,528833,Lazar Samardžić,Atalanta,,,15.0,1.0,0.007,Milan,17
-2026-12-14,530742,Fisayo Dele-Bashiru,Lazio,,,,,0.0058,Monza,4
+2026-12-14,528181,Edoardo Corvi,Parma,,,,,0.0079,Venezia,12
+2026-12-14,528833,Lazar Samardžić,Atalanta,,,15.0,1.0,0.0071,Milan,17
+2026-12-14,530742,Fisayo Dele-Bashiru,Lazio,,,,,0.0059,Monza,4
 2026-12-14,531065,Oussama El Azzouzi,Bologna,,,,,0.0036,Frosinone,2
 2026-12-14,531957,Cody Drameh,Genoa,,,,,,,0
-2026-12-14,532826,Mason Greenwood,Olympique Marseille,,,,,0.0023,Inter,1
-2026-12-14,532937,Johan Vásquez,Genoa,,,,,0.0063,Juventus,8
-2026-12-14,533738,Jonathan David,ha lasciato Juventus,,,,,0.0065,Fiorentina,10
-2026-12-14,535955,Nuno Tavares,Lazio,,,,,0.0056,Juventus,16
-2026-12-14,536835,Amad Diallo,Manchester United,,,,,0.0058,Napoli,10
-2026-12-14,537602,João Mário,Fiorentina,,,,,0.0045,Milan,13
+2026-12-14,532826,Mason Greenwood,Olympique Marseille,,,,,0.0025,Inter,1
+2026-12-14,532937,Johan Vásquez,Genoa,,,,,0.0067,Juventus,9
+2026-12-14,533738,Jonathan David,ha lasciato Juventus,,,,,0.0067,Fiorentina,10
+2026-12-14,535955,Nuno Tavares,Lazio,,,,,0.0058,Juventus,14
+2026-12-14,536835,Amad Diallo,Manchester United,,,,,0.006,Napoli,10
+2026-12-14,537602,João Mário,Fiorentina,,,,,0.0046,Milan,12
 2026-12-14,537765,Pablo Rodríguez,Lech Poznan,,,,,0.0029,Lecce,5
-2026-12-14,537844,Anatoliy Trubin,SL Benfica,,,,,0.001,Roma,2
-2026-12-14,538072,Ibrahim Karamoko,Standard Liège,,,,,0.0043,Genoa,6
+2026-12-14,537844,Anatoliy Trubin,SL Benfica,,,,,0.0011,Roma,3
+2026-12-14,538072,Ibrahim Karamoko,Standard Liège,,,,,0.0048,Genoa,7
 2026-12-14,538079,Alessio Furlanetto,Lazio,,,,,,,0
-2026-12-14,538918,Sebastiano Esposito,Sassuolo,,,13.0,4.0,0.0181,Atalanta,19
-2026-12-14,538964,Thijs Dallinga,ha lasciato Bologna,,,,,0.0053,Milan,12
-2026-12-14,539134,Daniel Maldini,Cagliari,,,15.0,6.0,0.0083,Juventus,18
-2026-12-14,540333,Tomas Suslov,Hellas Verona,,,,,0.0056,Monza,16
-2026-12-14,540941,Mikkel Damsgaard,Brentford FC,,,,,0.0046,Fiorentina,12
-2026-12-14,542452,Jonathan Fischer,FC Metz,,,,,0.0015,Venezia,2
+2026-12-14,538918,Sebastiano Esposito,Sassuolo,,,13.0,4.0,0.0193,Atalanta,19
+2026-12-14,538964,Thijs Dallinga,ha lasciato Bologna,,,,,0.0055,Milan,12
+2026-12-14,539134,Daniel Maldini,Cagliari,,,15.0,6.0,0.0084,Juventus,18
+2026-12-14,540333,Tomas Suslov,Hellas Verona,,,,,0.0056,Torino,16
+2026-12-14,540941,Mikkel Damsgaard,Brentford FC,,,,,0.0047,Fiorentina,11
+2026-12-14,542452,Jonathan Fischer,FC Metz,,,,,0.0016,Venezia,3
 2026-12-14,542819,Milutin Osmajic,Genoa,,,14.0,7.0,,,0
-2026-12-14,543666,Stefano Turati,Sassuolo,,,,,0.0108,Monza,19
-2026-12-14,543771,Kristjan Asllani,ha lasciato Torino,,,,,0.008,Napoli,12
+2026-12-14,543666,Stefano Turati,Sassuolo,,,,,0.011,Monza,19
+2026-12-14,543771,Kristjan Asllani,ha lasciato Torino,,,,,0.0083,Napoli,12
 2026-12-14,544149,David Zima,SK Slavia Prague,,,,,0.0024,Torino,1
-2026-12-14,545538,Lameck Banda,ha lasciato Lecce,,,,,0.0052,Frosinone,13
-2026-12-14,546880,Brandon Soppy,Football Club Lausanne-Sport,,,,,0.0021,Frosinone,4
-2026-12-14,546926,Jay Idzes,Sassuolo,,,,,0.0068,Como,10
-2026-12-14,547786,Louis Munteanu,CFR Cluj,,,,,0.0038,Torino,13
-2026-12-14,547985,Fabiano Parisi,Fiorentina,riabilitazione dal crociato,2026-12-22,,0.0,0.0093,Monza,18
-2026-12-14,550106,Matteo Cancellieri,Lazio,,,13.0,2.0,0.0109,Monza,19
-2026-12-14,550108,Nicola Zalewski,Atalanta,,,,,0.0077,Milan,16
+2026-12-14,545538,Lameck Banda,ha lasciato Lecce,,,,,0.0053,Frosinone,14
+2026-12-14,546880,Brandon Soppy,Football Club Lausanne-Sport,,,,,0.002,Frosinone,3
+2026-12-14,546926,Jay Idzes,Sassuolo,,,,,0.0072,Como,10
+2026-12-14,547786,Louis Munteanu,CFR Cluj,,,,,0.0021,Monza,11
+2026-12-14,547985,Fabiano Parisi,Fiorentina,riabilitazione dal crociato,2026-12-22,,0.0,0.0095,Monza,18
+2026-12-14,550106,Matteo Cancellieri,Lazio,,,13.0,2.0,0.0111,Monza,19
+2026-12-14,550108,Nicola Zalewski,Atalanta,,,,,0.0079,Milan,16
 2026-12-14,550116,Ilario Monterisi,Frosinone,,,,,,,0
 2026-12-14,550550,Gonçalo Ramos,Milan,,,15.0,5.0,,,0
-2026-12-14,550829,Matej Kovar,PSV Eindhoven,,,,,0.0011,Napoli,4
-2026-12-14,551752,Demba Seck,FK Partizan Belgrade,,,,,0.0019,Lecce,5
+2026-12-14,550829,Matej Kovar,PSV Eindhoven,,,,,0.0011,Parma,4
+2026-12-14,551752,Demba Seck,FK Partizan Belgrade,,,,,0.0019,Torino,4
 2026-12-14,552223,Filip Stanković,Venezia,,,,,,,0
 2026-12-14,552655,Troy Parrott,AZ Alkmaar,,,,,0.0014,Inter,1
-2026-12-14,552955,Santiago Gimenez,ha lasciato Milan,,,,,0.0063,Atalanta,12
+2026-12-14,552955,Santiago Gimenez,ha lasciato Milan,,,,,0.0064,Atalanta,12
 2026-12-14,554389,Konstantinos Tzolakis,Olympiakos Syndesmos Filathlon Peiraios,,,,,0.0014,Roma,3
-2026-12-14,554903,Mateo Retegui,Al-Qadsiah Saudi Football Club,,,,,0.0033,Atalanta,9
-2026-12-14,555106,Filip Marchwinski,ha lasciato Lecce,,,,,0.0048,Frosinone,4
-2026-12-14,555820,Martín Payero,US Cremonese,,,,,0.0051,Genoa,3
-2026-12-14,556385,Destiny Udogie,Tottenham Hotspur,,,,,0.0116,Juventus,17
+2026-12-14,554903,Mateo Retegui,Al-Qadsiah Saudi Football Club,,,,,0.0032,Atalanta,8
+2026-12-14,555106,Filip Marchwinski,ha lasciato Lecce,,,,,0.0047,Frosinone,4
+2026-12-14,555820,Martín Payero,US Cremonese,,,,,0.0052,Genoa,3
+2026-12-14,556385,Destiny Udogie,Tottenham Hotspur,,,,,0.0119,Juventus,17
 2026-12-14,557149,Kang-in Lee,Paris Saint-Germain,,,,,0.0019,Roma,2
-2026-12-14,557407,Devyne Rensch,Roma,muscolare,2026-12-22,,,0.0074,Genoa,18
-2026-12-14,557613,Quentin Merlin,Stade Rennais FC,,,,,0.0018,Genoa,4
+2026-12-14,557407,Devyne Rensch,Roma,muscolare,2026-12-22,,,0.0075,Sassuolo,18
+2026-12-14,557613,Quentin Merlin,Stade Rennais FC,,,,,0.0019,Genoa,4
 2026-12-14,559333,Kian Fitz-Jim,Torino,,,,,,,0
 2026-12-14,561613,Joan García,FC Barcelona,,,,,0.001,Como,1
-2026-12-14,562742,Leo Román,RCD Mallorca,,,,,0.0009,Lazio,1
-2026-12-14,564305,Michel Adopo,Cagliari,,,,,0.007,Napoli,11
-2026-12-14,564785,Kristian Thorstvedt,Sassuolo,,,,,0.0055,Como,9
-2026-12-14,565093,Bart Verbruggen,Brighton & Hove Albion,,,,,0.0015,Roma,8
+2026-12-14,562742,Leo Román,RCD Mallorca,,,,,0.001,Lazio,1
+2026-12-14,564305,Michel Adopo,Cagliari,,,,,0.0074,Napoli,11
+2026-12-14,564785,Kristian Thorstvedt,Sassuolo,,,,,0.0057,Como,9
+2026-12-14,565093,Bart Verbruggen,Brighton & Hove Albion,,,,,0.0015,Roma,7
 2026-12-14,565822,Harvey Elliott,Liverpool FC,,,,,0.0018,Roma,1
-2026-12-14,566615,Mikael Egill Ellertsson,Genoa,,,,,0.0099,Venezia,19
+2026-12-14,566615,Mikael Egill Ellertsson,Genoa,,,,,0.0104,Venezia,19
 2026-12-14,566626,Elias Havel,Genoa,,,,0.0,,,0
-2026-12-14,566799,James Trafford,Manchester City,,,,,0.0013,Como,3
-2026-12-14,567129,Josh Doig,Sassuolo,,,,,0.0086,Monza,19
+2026-12-14,566799,James Trafford,Manchester City,,,,,0.0013,Milan,3
+2026-12-14,567129,Josh Doig,Sassuolo,,,,,0.009,Monza,19
 2026-12-14,567454,Lorenzo Lucchesi,Monza,,,,,,,0
 2026-12-14,567465,Sebastiano Desplanches,Frosinone,,,,,,,0
-2026-12-14,568005,Jeremy Sarmiento,US Cremonese,,,,,0.0061,Genoa,18
-2026-12-14,568333,Adam Obert,Cagliari,,,,,0.0084,Napoli,19
+2026-12-14,568005,Jeremy Sarmiento,US Cremonese,,,,,0.0061,Genoa,17
+2026-12-14,568333,Adam Obert,Cagliari,,,,,0.0089,Napoli,19
 2026-12-14,568559,Radu Drăgușin,Fiorentina,,,,,0.0059,Juventus,5
-2026-12-14,568617,Răzvan Sava,ha lasciato Udinese,,,,,0.0041,Torino,14
+2026-12-14,568617,Răzvan Sava,ha lasciato Udinese,,,,,0.0042,Torino,14
 2026-12-14,568693,Pape Matar Sarr,Juventus,,,,,,,0
-2026-12-14,569384,Lucien Agoumé,Sevilla FC,,,,,0.0039,Inter,16
-2026-12-14,569387,Valentin Gendrey,TSG 1899 Hoffenheim,,,,,0.0027,Bologna,4
-2026-12-14,569598,Youssouf Fofana,ha lasciato Milan,,,,,0.0059,Roma,7
-2026-12-14,569939,Tommaso Barbieri,US Cremonese,,,,,0.0115,Genoa,20
-2026-12-14,570466,Mateusz Legowski,Eyüpspor,,,,,0.0021,Frosinone,2
-2026-12-14,571149,Gjivai Zechiël,FC Utrecht,,,,,0.0021,Sassuolo,1
-2026-12-14,571271,Ivan Smolcic,Como,,,,,0.007,Cagliari,12
-2026-12-14,571604,Giorgio Scalvini,Atalanta,,,,,0.0138,Inter,15
-2026-12-14,571607,Fabio Miretti,ha lasciato Juventus,,,,,0.0164,Fiorentina,20
-2026-12-14,572265,Lorenzo Lucca,Napoli,,,,0.0,0.007,Torino,16
+2026-12-14,569384,Lucien Agoumé,Sevilla FC,,,,,0.0043,Inter,16
+2026-12-14,569387,Valentin Gendrey,TSG 1899 Hoffenheim,,,,,0.0029,Bologna,5
+2026-12-14,569598,Youssouf Fofana,ha lasciato Milan,,,,,0.0061,Atalanta,7
+2026-12-14,569939,Tommaso Barbieri,US Cremonese,,,,,0.012,Genoa,20
+2026-12-14,570466,Mateusz Legowski,Eyüpspor,,,,,0.002,Frosinone,1
+2026-12-14,571149,Gjivai Zechiël,FC Utrecht,,,,,0.0022,Sassuolo,1
+2026-12-14,571271,Ivan Smolcic,Como,,,,,0.0073,Cagliari,12
+2026-12-14,571604,Giorgio Scalvini,Atalanta,,,,,0.0143,Inter,15
+2026-12-14,571607,Fabio Miretti,ha lasciato Juventus,,,,,0.0169,Fiorentina,20
+2026-12-14,572265,Lorenzo Lucca,Napoli,,,,0.0,0.0069,Torino,14
 2026-12-14,574495,Kristoffer Askildsen,Viking Fotballklubb,,,,,0.0024,Venezia,1
 2026-12-14,574669,Bogdan Jocic,FC Rubin Kazan,,,,,0.0023,Frosinone,1
-2026-12-14,574671,Strahinja Pavlović,Milan,,,,,0.0072,Roma,6
+2026-12-14,574671,Strahinja Pavlović,Milan,,,,,0.0074,Roma,6
 2026-12-14,575998,Leonardo Balerdi,Roma,,,,,,,0
-2026-12-14,577394,Denso Kasius,AZ Alkmaar,,,,,0.0075,Bologna,20
+2026-12-14,577394,Denso Kasius,AZ Alkmaar,,,,,0.0079,Bologna,20
 2026-12-14,578391,Rayan Aït-Nouri,Manchester City,,,,,0.0013,Inter,1
-2026-12-14,579294,Aimar Sher,Sarpsborg 08 Fotballforening,,,,,0.0022,Frosinone,2
-2026-12-14,579930,Armand Laurienté,Sassuolo,,,15.0,3.0,0.0061,Como,13
-2026-12-14,580451,Martin Baturina,Como,,,15.0,4.0,0.0052,Milan,14
-2026-12-14,581672,Samuel Iling-Junior,Pisa Sporting Club,,,,,0.0061,Monza,20
-2026-12-14,582353,Mattia Zanotti,FC Lugano,,,,,0.005,Udinese,20
-2026-12-14,582664,Álex Sala,ha lasciato Lecce,,,,,0.0039,Frosinone,1
-2026-12-14,583046,Medon Berisha,Lecce,muscolare (retto femorale),2027-01-10,,,0.0061,Parma,7
-2026-12-14,583404,Marcus Pedersen,ha lasciato Torino,,,,,0.0055,Cagliari,12
+2026-12-14,579294,Aimar Sher,Sarpsborg 08 Fotballforening,,,,,0.0022,Frosinone,1
+2026-12-14,579930,Armand Laurienté,Sassuolo,,,15.0,3.0,0.0063,Como,13
+2026-12-14,580451,Martin Baturina,Como,,,15.0,4.0,0.0051,Milan,13
+2026-12-14,581672,Samuel Iling-Junior,Pisa Sporting Club,,,,,0.0059,Monza,20
+2026-12-14,582353,Mattia Zanotti,FC Lugano,,,,,0.0049,Udinese,20
+2026-12-14,582664,Álex Sala,ha lasciato Lecce,,,,,0.0038,Frosinone,1
+2026-12-14,583046,Medon Berisha,Lecce,muscolare (retto femorale),2027-01-10,,,0.0061,Parma,9
+2026-12-14,583404,Marcus Pedersen,ha lasciato Torino,,,,,0.0056,Cagliari,12
 2026-12-14,585323,Filip Jørgensen,Chelsea FC,,,,,0.0016,Milan,5
-2026-12-14,585949,Pierre Kalulu,Juventus,,,,,0.0074,Fiorentina,7
-2026-12-14,585982,Carlos Augusto,Inter,muscolare (soleo),2026-12-22,,,0.005,Atalanta,3
+2026-12-14,585949,Pierre Kalulu,Juventus,,,,,0.0078,Fiorentina,7
+2026-12-14,585982,Carlos Augusto,Inter,muscolare (soleo),2026-12-22,,,0.0051,Atalanta,3
 2026-12-14,586756,Festy Ebosele,Basaksehir FK,,,,,0.0026,Lecce,2
-2026-12-14,586853,Vitinha,Genoa,,,,0.0,0.0069,Venezia,15
-2026-12-14,586984,Daniel Oyegoke,Hellas Verona,,,,,0.0035,Frosinone,2
+2026-12-14,586853,Vitinha,Genoa,,,,0.0,0.0071,Venezia,16
+2026-12-14,586984,Daniel Oyegoke,Hellas Verona,,,,,0.0034,Frosinone,2
 2026-12-14,587505,Nikola Cavlina,GNK Dinamo Zagreb,,,,,0.0041,Frosinone,3
-2026-12-14,588426,Saúl Coco,Torino,,,,,0.0062,Napoli,6
-2026-12-14,589737,Kelvin Yeboah,Minnesota United FC,,,,,0.0039,Genoa,17
-2026-12-14,591193,Niels Nkounkou,ha lasciato Torino,,,,,0.0045,Frosinone,9
+2026-12-14,588426,Saúl Coco,Torino,,,,,0.0065,Napoli,7
+2026-12-14,589737,Kelvin Yeboah,Minnesota United FC,,,,,0.0038,Genoa,17
+2026-12-14,591193,Niels Nkounkou,ha lasciato Torino,,,,,0.0044,Frosinone,9
 2026-12-14,591949,Aaron Hickey,Brentford FC,,,,,0.0059,Fiorentina,18
-2026-12-14,592924,Andreas Jungdal,KVC Westerlo,,,,,0.0034,Parma,18
-2026-12-14,592975,Woyo Coulibaly,ha lasciato Sassuolo,,,,,0.0058,Frosinone,4
+2026-12-14,592924,Andreas Jungdal,KVC Westerlo,,,,,0.0037,Parma,19
+2026-12-14,592975,Woyo Coulibaly,ha lasciato Sassuolo,,,,,0.006,Frosinone,4
 2026-12-14,593774,Anouar El Azzouzi,Frosinone,,,,,,,0
-2026-12-14,594505,Raimonds Krollis,FC Slovan Liberec,,,,,0.0021,Frosinone,2
+2026-12-14,594505,Raimonds Krollis,FC Slovan Liberec,,,,,0.002,Frosinone,1
 2026-12-14,595650,Nikola Stulic,Lecce,,,,0.0,0.0051,Frosinone,7
-2026-12-14,595809,Beto,Fiorentina,,,,0.0,0.0039,Napoli,7
+2026-12-14,595809,Beto,Fiorentina,,,,0.0,0.004,Juventus,7
 2026-12-14,598491,Rayane Bounida,Ajax Amsterdam,,,,,0.0021,Torino,1
 2026-12-14,599663,Faris Moumbagna,US Cremonese,,,,,0.0043,Genoa,9
-2026-12-14,600041,Mattia Felici,Cagliari,crociato anteriore,2027-05-31,,,0.0084,Monza,14
+2026-12-14,600041,Mattia Felici,Cagliari,crociato anteriore,2027-05-31,,,0.0085,Monza,14
 2026-12-14,600936,Luca Moro,ha lasciato Sassuolo,,,,,0.01,Frosinone,7
+2026-12-14,601883,Matheus Nunes,Manchester City,,,,,0.0012,Inter,1
 2026-12-14,602124,Alessandro Bianco,Panthessalonikios Athlitikos Omilos Konstantinoupoliton,,,,,0.0061,Cagliari,16
 2026-12-14,603675,Francesco Folino,US Cremonese,,,,,0.0054,Frosinone,2
-2026-12-14,604113,Jamil Siebert,Lecce,,,,,0.0055,Parma,4
+2026-12-14,604113,Jamil Siebert,Lecce,,,,,0.0056,Parma,5
 2026-12-14,604207,Filippo Rinaldi,ha lasciato Parma,,,,,0.0042,Frosinone,3
-2026-12-14,605396,Samuel Dahl,SL Benfica,,,,,0.0044,Roma,18
+2026-12-14,605396,Samuel Dahl,SL Benfica,,,,,0.005,Roma,18
 2026-12-14,607034,Akor Adams,Venezia,,,15.0,2.0,,,0
 2026-12-14,607226,Loum Tchaouna,Burnley FC,,,,,0.0055,Lazio,19
 2026-12-14,607720,Jonas Urbig,Bayern Munich,,,,,0.001,Roma,2
-2026-12-14,607854,Éderson,Atalanta,,,,,0.0055,Inter,3
-2026-12-14,608172,Ardon Jashari,Milan,,,,,0.007,Roma,9
+2026-12-14,607854,Éderson,Atalanta,,,,,0.0056,Inter,4
+2026-12-14,608172,Ardon Jashari,Milan,,,,,0.0071,Roma,8
 2026-12-14,610442,Rasmus Højlund,Napoli,,,14.0,3.0,0.005,Inter,7
 2026-12-14,610849,Liam Delap,Chelsea FC,,,,,0.0018,Milan,3
-2026-12-14,613393,Gaetano Oristanio,Torino,,,,0.0,0.0112,Venezia,18
-2026-12-14,613781,Vasilios Zagaritis,SC Heerenveen,,,,,0.0041,Lecce,13
+2026-12-14,613393,Gaetano Oristanio,Torino,,,,0.0,0.0113,Venezia,18
+2026-12-14,613781,Vasilios Zagaritis,SC Heerenveen,,,,,0.0041,Venezia,14
 2026-12-14,614742,Drissa Camara,Gaziantep FK,,,,,0.0021,Parma,10
-2026-12-14,615930,Matei Ilie,CFR Cluj,,,,,0.0035,Lecce,4
+2026-12-14,615930,Matei Ilie,CFR Cluj,,,,,0.0034,Lecce,4
 2026-12-14,616228,Filippo Neri,Venezia,,,,,,,0
 2026-12-14,616628,Giorgio Cittadini,Frosinone,,,,,,,0
-2026-12-14,616631,Matteo Ruggeri,Atlético de Madrid,,,,,0.0097,Atalanta,16
-2026-12-14,618341,Mario Gila,Milan,,,,,0.0071,Juventus,2
-2026-12-14,620295,Mio Backhaus,SV Werder Bremen,,,,,0.0011,Juventus,2
-2026-12-14,620313,Lucas Gourna-Douath,Le Havre AC,,,,,0.0074,Parma,18
-2026-12-14,620322,Malo Gusto,Chelsea FC,,,,,0.0019,Milan,4
-2026-12-14,620477,Kaio Jorge,Cruzeiro Esporte Clube,,,,,0.0031,Inter,8
-2026-12-14,621965,Daan Dierckx,Standard Liège,,,,,0.0028,Frosinone,3
-2026-12-14,622380,Cesare Casadei,Torino,,,,,0.0165,Napoli,17
-2026-12-14,623412,Mihai Popa,ha lasciato Torino,,,,,0.0036,Frosinone,1
-2026-12-14,624690,Manu Koné,Roma,,,,,0.0061,Inter,3
+2026-12-14,616631,Matteo Ruggeri,Atlético de Madrid,,,,,0.0104,Atalanta,16
+2026-12-14,618341,Mario Gila,Milan,,,,,0.0073,Juventus,2
+2026-12-14,620295,Mio Backhaus,SV Werder Bremen,,,,,0.0012,Juventus,4
+2026-12-14,620313,Lucas Gourna-Douath,Le Havre AC,,,,,0.0076,Parma,18
+2026-12-14,620322,Malo Gusto,Chelsea FC,,,,,0.0019,Milan,3
+2026-12-14,620477,Kaio Jorge,Cruzeiro Esporte Clube,,,,,0.003,Inter,8
+2026-12-14,621965,Daan Dierckx,Standard Liège,,,,,0.0029,Frosinone,3
+2026-12-14,622380,Cesare Casadei,Torino,,,,,0.0173,Napoli,17
+2026-12-14,623412,Mihai Popa,ha lasciato Torino,,,,,0.0035,Frosinone,1
+2026-12-14,624690,Manu Koné,Roma,,,,,0.0062,Inter,3
 2026-12-14,624942,Raúl Moro,CA Osasuna,,,,,0.0027,Venezia,10
-2026-12-14,625202,Lautaro Valenti,Parma,,,,,0.0048,Venezia,3
+2026-12-14,625202,Lautaro Valenti,Parma,,,,,0.005,Venezia,3
 2026-12-14,626913,Boulaye Dia,ha lasciato Lazio,,,,,0.0042,Monza,4
-2026-12-14,627226,Reinier,Clube Atlético Mineiro,,,,,0.0021,Frosinone,3
+2026-12-14,627226,Reinier,Clube Atlético Mineiro,,,,,0.002,Lecce,3
 2026-12-14,627228,Yan Couto,Como,,,,,,,0
 2026-12-14,627626,Wilfried Gnonto,Fiorentina,,,,0.0,0.0026,Roma,2
-2026-12-14,628365,Gabriele Piccinini,Pisa Sporting Club,,,,,0.009,Monza,8
-2026-12-14,628366,Lucas Beltrán,Club Atlético River Plate,,,,,0.0041,Sassuolo,17
+2026-12-14,628365,Gabriele Piccinini,Pisa Sporting Club,,,,,0.0091,Monza,8
+2026-12-14,628366,Lucas Beltrán,Club Atlético River Plate,,,,,0.0043,Sassuolo,17
 2026-12-14,628558,Riccardo Ciervo,Cagliari,,,,0.0,,,0
-2026-12-14,631007,Filippo Terracciano,Milan,,,,,0.0146,Genoa,16
-2026-12-14,631927,Saud Abdulhamid,RC Lens,,,,,0.0046,Fiorentina,19
-2026-12-14,632831,Nicolò Bertola,Udinese,muscolare (semimembranoso),2026-12-22,,,0.0128,Torino,18
+2026-12-14,631007,Filippo Terracciano,Milan,,,,,0.0154,Genoa,16
+2026-12-14,631927,Saud Abdulhamid,RC Lens,,,,,0.0048,Fiorentina,19
+2026-12-14,632831,Nicolò Bertola,Udinese,muscolare (semimembranoso),2026-12-22,,,0.0131,Torino,18
 2026-12-14,633306,Iván Azón,ha lasciato Como,,,,,0.0068,Cagliari,8
-2026-12-14,633530,Jordan Zemura,ha lasciato Udinese,,,,,0.0049,Torino,14
-2026-12-14,633668,Giovanni Fabbian,Parma,,,13.0,3.0,0.0116,Milan,19
-2026-12-14,633992,Enzo Le Fée,Sunderland AFC,,,,,0.0059,Roma,15
-2026-12-14,638793,Tajon Buchanan,Villarreal CF,,,,,0.0034,Milan,13
-2026-12-14,640109,Martín Satriano,Getafe CF,,,,,0.0037,Roma,16
-2026-12-14,641537,Tommaso Baldanzi,Genoa,,,13.0,3.0,0.0119,Venezia,19
-2026-12-14,644032,Cheikh Niasse,Hellas Verona,,,,,0.0038,Lecce,2
-2026-12-14,644408,Oliver Provstgaard,Lazio,,,,,0.0086,Juventus,9
-2026-12-14,644613,Sadik Fofana,Lecce,,,,,0.0041,Frosinone,1
-2026-12-14,644771,Odilon Kossounou,Atalanta,,,,,0.0062,Milan,12
-2026-12-14,645686,Lamare Bogarde,Aston Villa,,,,,0.0022,Roma,1
-2026-12-14,646707,Wouter Goes,AZ Alkmaar,,,,,0.0025,Bologna,1
+2026-12-14,633530,Jordan Zemura,ha lasciato Udinese,,,,,0.0049,Torino,11
+2026-12-14,633668,Giovanni Fabbian,Parma,,,13.0,3.0,0.0118,Milan,19
+2026-12-14,633992,Enzo Le Fée,Sunderland AFC,,,,,0.0062,Roma,15
+2026-12-14,638793,Tajon Buchanan,Villarreal CF,,,,,0.0036,Milan,13
+2026-12-14,640109,Martín Satriano,Getafe CF,,,,,0.0039,Roma,17
+2026-12-14,641537,Tommaso Baldanzi,Genoa,,,13.0,3.0,0.012,Venezia,19
+2026-12-14,644032,Cheikh Niasse,Hellas Verona,,,,,0.0037,Lecce,1
+2026-12-14,644408,Oliver Provstgaard,Lazio,,,,,0.0089,Juventus,8
+2026-12-14,644613,Sadik Fofana,Lecce,,,,,0.004,Frosinone,1
+2026-12-14,644771,Odilon Kossounou,Atalanta,,,,,0.0062,Milan,11
+2026-12-14,645686,Lamare Bogarde,Aston Villa,,,,,0.0023,Roma,1
+2026-12-14,646707,Wouter Goes,AZ Alkmaar,,,,,0.0026,Bologna,1
 2026-12-14,646747,Rafa Obrador,Sassuolo,,,,,0.0071,Udinese,19
-2026-12-14,646991,Robin Roefs,Sunderland AFC,,,,,0.0019,Roma,7
+2026-12-14,646991,Robin Roefs,Sunderland AFC,,,,,0.0019,Roma,5
 2026-12-14,647280,Kieron Bowie,Sassuolo,,,14.0,2.0,0.0028,Udinese,3
 2026-12-14,648032,James Abankwah,Udinese,,,,,,,0
-2026-12-14,648046,Evan Ferguson,ha lasciato Roma,,,,,0.0089,Milan,15
+2026-12-14,648046,Evan Ferguson,ha lasciato Roma,,,,,0.0091,Milan,13
 2026-12-14,648779,Wilfried Singo,Galatasaray,,,,,0.0028,Napoli,1
 2026-12-14,649016,El Bilal Touré,Parma,,,,0.0,0.0031,Genoa,5
 2026-12-14,649490,Konan N’Dri,Lecce,,,15.0,2.0,0.0046,Frosinone,1
 2026-12-14,650966,Samuele Vignato,HNK Rijeka,,,,,0.006,Monza,10
-2026-12-14,650993,Filippo Missori,ha lasciato Sassuolo,,,,,0.013,Frosinone,7
-2026-12-14,651005,Cher Ndour,Fiorentina,,,,,0.0214,Juventus,18
-2026-12-14,651569,Daniel Mosquera,Hellas Verona,,,,,0.0034,Lecce,3
-2026-12-14,652054,Martin Vitík,Bologna,,,,,0.0084,Milan,10
-2026-12-14,652275,Hákon Arnar Haraldsson,LOSC Lille,,,,,0.0023,Juventus,3
+2026-12-14,650993,Filippo Missori,ha lasciato Sassuolo,,,,,0.0131,Frosinone,7
+2026-12-14,651005,Cher Ndour,Fiorentina,,,,,0.0227,Juventus,18
+2026-12-14,651569,Daniel Mosquera,Hellas Verona,,,,,0.0033,Monza,3
+2026-12-14,652054,Martin Vitík,Bologna,,,,,0.0087,Milan,10
+2026-12-14,652275,Hákon Arnar Haraldsson,LOSC Lille,,,,,0.0024,Juventus,3
 2026-12-14,653415,Leonardo Buta,Rio Ave FC,,,,,0.0015,Frosinone,1
-2026-12-14,653610,Igor Paixão,Olympique Marseille,,,,,0.0021,Inter,1
+2026-12-14,653610,Igor Paixão,Olympique Marseille,,,,,0.0022,Inter,1
 2026-12-14,654539,Adrien Truffert,AFC Bournemouth,,,,,0.0017,Roma,3
-2026-12-14,654991,Samuel Mbangula,Bologna,,,12.0,3.0,0.0031,Genoa,16
+2026-12-14,654991,Samuel Mbangula,Bologna,,,12.0,3.0,0.0032,Parma,16
 2026-12-14,655006,Diego Moreira,Milan,,,13.0,8.0,,,0
 2026-12-14,655009,Richie Sagrado,Venezia,,,,,,,0
 2026-12-14,655207,Laurs Skjellerup,Sassuolo,,,,0.0,,,0
-2026-12-14,655217,Samson Baidoo,RC Lens,,,,,0.0025,Roma,1
+2026-12-14,655217,Samson Baidoo,RC Lens,,,,,0.0027,Roma,1
 2026-12-14,655525,Yeferson Paz,Sassuolo,,,,,0.0031,Frosinone,1
-2026-12-14,656316,Gabriel Slonina,Chelsea FC,,,,,0.0012,Venezia,1
-2026-12-14,658674,Luan Patrick,CF Estrela Amadora,,,,,0.0043,Lecce,2
-2026-12-14,659516,Warren Bondo,Milan,,,,,0.0089,Genoa,12
-2026-12-14,659520,Bilal Nadir,Olympique Marseille,,,,,0.0025,Genoa,4
-2026-12-14,659542,Elye Wahi,OGC Nice,,,,,0.0016,Juventus,1
-2026-12-14,659648,Gioele Zacchi,ha lasciato Sassuolo,,,,,0.0069,Frosinone,4
+2026-12-14,656316,Gabriel Slonina,Chelsea FC,,,,,0.0011,Venezia,1
+2026-12-14,658674,Luan Patrick,CF Estrela Amadora,,,,,0.0049,Lecce,3
+2026-12-14,659516,Warren Bondo,Milan,,,,,0.0093,Genoa,13
+2026-12-14,659520,Bilal Nadir,Olympique Marseille,,,,,0.0026,Genoa,4
+2026-12-14,659648,Gioele Zacchi,ha lasciato Sassuolo,,,,,0.0071,Frosinone,4
 2026-12-14,660746,Fedde Leysen,Sassuolo,crociato anteriore,2027-05-31,,,,,0
-2026-12-14,660860,Diego Coppola,Paris FC,,,,,0.0098,Fiorentina,18
+2026-12-14,660860,Diego Coppola,Paris FC,,,,,0.0099,Fiorentina,18
 2026-12-14,661132,Exequiel Zeballos,Monza,,,11.0,1.0,,,0
-2026-12-14,661212,Mathias Løvik,Trabzonspor,,,,,0.0029,Udinese,11
-2026-12-14,662261,Rafa Marín,Napoli,,,,,0.0047,Milan,3
+2026-12-14,661212,Mathias Løvik,Trabzonspor,,,,,0.0029,Udinese,10
+2026-12-14,662261,Rafa Marín,Napoli,,,,,0.005,Milan,3
 2026-12-14,663237,Jacob Ondrejka,ha lasciato Parma,,,,,0.0065,Venezia,15
-2026-12-14,663900,Giovanni Bonfanti,Pisa Sporting Club,,,,,0.0056,Frosinone,3
-2026-12-14,666547,Zito Luvumbo,RCD Mallorca,,,,,0.0033,Cagliari,8
-2026-12-14,666974,Mikayil Faye,Stade Rennais FC,,,,,0.0074,Genoa,10
+2026-12-14,663900,Giovanni Bonfanti,Pisa Sporting Club,,,,,0.0054,Frosinone,3
+2026-12-14,666547,Zito Luvumbo,RCD Mallorca,,,,,0.0034,Cagliari,8
+2026-12-14,666974,Mikayil Faye,Stade Rennais FC,,,,,0.0074,Genoa,9
 2026-12-14,667640,Alexandru Borbei,Lecce,,,,,,,0
-2026-12-14,668207,Petar Sučić,Inter,,,,,0.007,Roma,5
+2026-12-14,668207,Petar Sučić,Inter,,,,,0.0071,Roma,4
 2026-12-14,668512,David Romero,Parma,,,13.0,2.0,,,0
 2026-12-14,668547,Máximo Perrone,Como,,,,,0.0054,Milan,6
-2026-12-14,668951,Matías Soulé,Roma,,,15.0,8.0,0.0075,Milan,13
+2026-12-14,668951,Matías Soulé,Roma,,,15.0,8.0,0.0077,Milan,12
 2026-12-14,669380,Konstantinos Koulierakis,Roma,,,,,,,0
-2026-12-14,670096,Tanner Tessmann,Olympique Lyon,,,,,0.0054,Sassuolo,19
-2026-12-14,670717,Dário Essugo,Chelsea FC,,,,,0.0021,Milan,1
+2026-12-14,670096,Tanner Tessmann,Olympique Lyon,,,,,0.0055,Sassuolo,19
 2026-12-14,670845,Omari Forson,Monza,,,,0.0,,,0
 2026-12-14,670858,Lewis Hall,Newcastle United,,,,,0.0018,Juventus,2
-2026-12-14,671915,Enzo Barrenechea,SL Benfica,,,,,0.0031,Roma,7
-2026-12-14,672381,Jonathan Rowe,Atalanta,,,,0.0,0.0078,Milan,10
+2026-12-14,671915,Enzo Barrenechea,SL Benfica,,,,,0.0036,Roma,10
+2026-12-14,672381,Jonathan Rowe,Atalanta,,,,0.0,0.0079,Milan,9
 2026-12-14,673514,Abdoulaye Ndiaye,Parma,,,,,0.0061,Venezia,3
-2026-12-14,674806,Santiago Pierotti,Lecce,frattura alla caviglia,2027-01-20,,0.0,0.0055,Frosinone,15
+2026-12-14,674806,Santiago Pierotti,Lecce,frattura alla caviglia,2027-01-20,,0.0,0.0056,Frosinone,15
 2026-12-14,678035,Jay Enem,Bologna,,,6.0,1.0,,,0
 2026-12-14,678546,Mexx Meerdink,AZ Alkmaar,,,,,0.002,Bologna,1
-2026-12-14,679423,Tarik Muharemović,ha lasciato Sassuolo,,,,,0.0093,Como,9
-2026-12-14,680218,Matthieu Epolo,Standard Liège,,,,,0.002,Genoa,1
-2026-12-14,682032,Marley Aké,Zulte Waregem,,,,,0.0024,Lecce,5
-2026-12-14,683620,Antoni Milambo,Brentford FC,,,,,0.0017,Fiorentina,1
+2026-12-14,679423,Tarik Muharemović,ha lasciato Sassuolo,,,,,0.0097,Como,9
+2026-12-14,680218,Matthieu Epolo,Standard Liège,,,,,0.0022,Genoa,1
+2026-12-14,682032,Marley Aké,Zulte Waregem,,,,,0.0025,Lecce,5
 2026-12-14,686965,Juan Cabal,Juventus,operato all'adduttore,2027-02-15,,,0.0064,Genoa,18
-2026-12-14,691316,Luis Henrique,Inter,,,,,0.0066,Atalanta,16
-2026-12-14,691482,Jacopo Fazzini,Cagliari,,,,,0.0115,Juventus,19
+2026-12-14,691316,Luis Henrique,Inter,,,,,0.0067,Atalanta,16
+2026-12-14,691482,Jacopo Fazzini,Cagliari,,,,,0.012,Juventus,19
 2026-12-14,691825,Edoardo Pieragnolo,Sassuolo,,,,,0.0119,Frosinone,12
 2026-12-14,694186,Kristian Hlynsson,FC Twente Enschede,,,,,0.0021,Parma,1
-2026-12-14,698259,Thomas Kristensen,Atalanta,,,,,0.0071,Napoli,3
-2026-12-14,698548,Marko Lazetić,Aberdeen FC,,,,,0.0027,Lecce,2
-2026-12-14,699442,Kacper Urbański,Legia Warszawa,,,,,0.0028,Frosinone,6
-2026-12-14,700053,Edoardo Iannoni,ha lasciato Sassuolo,,,,,0.0073,Frosinone,2
-2026-12-14,701057,Rico Lewis,Manchester City,,,,,0.0017,Como,2
-2026-12-14,701819,Daniele Ghilardi,Roma,,,,,0.0128,Milan,15
-2026-12-14,703245,Antonio Vergara,Napoli,muscolare (bicipite femorale),2027-02-15,10.0,1.0,0.0113,Torino,19
-2026-12-14,704772,Rome-Jayden Owusu-Oduro,AZ Alkmaar,,,,,0.0023,Bologna,12
-2026-12-14,705063,Samuele Angori,Pisa Sporting Club,,,,,0.0147,Monza,20
+2026-12-14,698259,Thomas Kristensen,Atalanta,,,,,0.0074,Napoli,3
+2026-12-14,698548,Marko Lazetić,Aberdeen FC,,,,,0.0028,Lecce,2
+2026-12-14,699442,Kacper Urbański,Legia Warszawa,,,,,0.0027,Frosinone,7
+2026-12-14,700053,Edoardo Iannoni,ha lasciato Sassuolo,,,,,0.0074,Frosinone,2
+2026-12-14,701057,Rico Lewis,Manchester City,,,,,0.0017,Inter,2
+2026-12-14,701819,Daniele Ghilardi,Roma,,,,,0.0131,Milan,15
+2026-12-14,703245,Antonio Vergara,Napoli,muscolare (bicipite femorale),2027-02-15,10.0,1.0,0.0114,Torino,19
+2026-12-14,704772,Rome-Jayden Owusu-Oduro,AZ Alkmaar,,,,,0.0024,Bologna,13
+2026-12-14,705063,Samuele Angori,Pisa Sporting Club,,,,,0.0153,Monza,20
 2026-12-14,705355,Lorenzo Palmisani,Frosinone,,,,,,,0
-2026-12-14,707295,Giuseppe Ambrosino,ha lasciato Napoli,,,,,0.0097,Cagliari,9
+2026-12-14,707295,Giuseppe Ambrosino,ha lasciato Napoli,,,,,0.0099,Cagliari,9
 2026-12-14,707809,Joël Schingtienne,Venezia,,,,,,,0
-2026-12-14,707844,Mandela Keita,Parma,,,,,0.0079,Atalanta,10
-2026-12-14,708072,Nicolò Savona,Nottingham Forest,,,,,0.0121,Bologna,19
-2026-12-14,708086,Romano Floriani Mussolini,Lazio,,,,,0.01,Lecce,16
-2026-12-14,708635,Lorenzo Bernasconi,Atalanta,,,,,0.0148,Milan,19
+2026-12-14,707844,Mandela Keita,Parma,,,,,0.0082,Atalanta,10
+2026-12-14,708072,Nicolò Savona,Nottingham Forest,,,,,0.0124,Bologna,19
+2026-12-14,708086,Romano Floriani Mussolini,Lazio,,,,,0.0101,Lecce,16
+2026-12-14,708635,Lorenzo Bernasconi,Atalanta,,,,,0.0153,Milan,19
 2026-12-14,708678,Isaak Touré,FC Lorient,,,,,0.0034,Frosinone,3
-2026-12-14,709957,Álex Valle,Como,,,,,0.0089,Sassuolo,19
-2026-12-14,710886,Leo Sauer,Feyenoord Rotterdam,,,,,0.0023,Torino,2
+2026-12-14,709957,Álex Valle,Como,,,,,0.0092,Sassuolo,19
+2026-12-14,710886,Leo Sauer,Feyenoord Rotterdam,,,,,0.0023,Torino,3
 2026-12-14,710968,Uros Kabic,OFK Beograd,,,,,0.0017,Frosinone,1
-2026-12-14,711976,Andy Diouf,Inter,,,,,0.0065,Atalanta,16
-2026-12-14,712107,Luiz Júnior,Villarreal CF,,,,,0.001,Lazio,3
+2026-12-14,711976,Andy Diouf,Inter,,,,,0.0064,Atalanta,16
+2026-12-14,712107,Luiz Júnior,Villarreal CF,,,,,0.0011,Milan,4
 2026-12-14,713644,Bryan Zaragoza,ha lasciato Roma,,,,,0.003,Lazio,14
-2026-12-14,717329,Nicolò Tresoldi,Club Brugge KV,,,,,0.0014,Inter,1
+2026-12-14,717329,Nicolò Tresoldi,Club Brugge KV,,,,,0.0015,Inter,1
 2026-12-14,718201,Kevin Carlos,Cagliari,,,,0.0,,,0
 2026-12-14,719673,Ben Gannon-Doak,Liverpool FC,,,,,0.002,Napoli,1
-2026-12-14,723485,Léandre Kuavita,Standard Liège,,,,,0.0018,Frosinone,1
+2026-12-14,723485,Léandre Kuavita,Standard Liège,,,,,0.0019,Frosinone,1
 2026-12-14,724069,Kevin Martins,Monza,,,,,,,0
-2026-12-14,724106,Luca Lipani,Sassuolo,,,,,0.0158,Monza,19
-2026-12-14,724129,Matias Fernandez-Pardo,LOSC Lille,,,,,0.0025,Juventus,4
-2026-12-14,724178,Luis Hasa,Frosinone,,,,,0.0065,Cagliari,6
-2026-12-14,725816,Bernt Klaverboer,SC Heerenveen,,,,,0.0015,Venezia,10
-2026-12-14,725912,Antonín Kinský,Tottenham Hotspur,,,,,0.0015,Juventus,9
+2026-12-14,724106,Luca Lipani,Sassuolo,,,,,0.0162,Monza,19
+2026-12-14,724129,Matias Fernandez-Pardo,LOSC Lille,,,,,0.0026,Juventus,4
+2026-12-14,724178,Luis Hasa,Frosinone,,,,,0.0066,Cagliari,6
+2026-12-14,725816,Bernt Klaverboer,SC Heerenveen,,,,,0.0015,Monza,11
+2026-12-14,725912,Antonín Kinský,Tottenham Hotspur,,,,,0.0015,Juventus,6
 2026-12-14,726114,Mario Mitaj,Genoa,,,,,,,0
 2026-12-14,727089,Noah Sadiki,Sunderland AFC,,,,,0.0022,Roma,1
-2026-12-14,728485,Danilo Veiga,Lecce,,,,,0.0076,Frosinone,12
-2026-12-14,728733,Brooke Norton-Cuffy,ha lasciato Genoa,,,,,0.0105,Juventus,18
+2026-12-14,728485,Danilo Veiga,Lecce,,,,,0.0078,Frosinone,14
+2026-12-14,728733,Brooke Norton-Cuffy,ha lasciato Genoa,,,,,0.0111,Juventus,18
 2026-12-14,729010,Tom de Graaff,PEC Zwolle,,,,,0.0011,Frosinone,1
-2026-12-14,730531,Noel Törnqvist,Monza,,,,,0.006,Frosinone,10
-2026-12-14,730861,Milos Kerkez,Liverpool FC,,,,,0.0017,Juventus,2
+2026-12-14,730531,Noel Törnqvist,Monza,,,,,0.0059,Frosinone,10
+2026-12-14,730861,Milos Kerkez,Liverpool FC,,,,,0.0018,Juventus,2
 2026-12-14,731491,Franco Carboni,Parma,,,,,0.0036,Frosinone,3
-2026-12-14,735568,Natan,Real Betis Balompié,,,,,0.0043,Napoli,10
+2026-12-14,735568,Natan,Real Betis Balompié,,,,,0.0046,Napoli,10
 2026-12-14,738476,Silvano Vos,Milan,,,,,,,0
 2026-12-14,740517,Eldin Lolic,Frosinone,,,,,,,0
 2026-12-14,741090,Jonas Rouhi,ha lasciato Juventus,,,,,0.008,Frosinone,12
 2026-12-14,741238,Omari Hutchinson,Milan,,,13.0,1.0,,,0
-2026-12-14,741257,Álex Jiménez,Fiorentina,,,,,0.0089,Napoli,14
-2026-12-14,741292,Iker Bravo,ha lasciato Udinese,,,,,0.0073,Torino,15
-2026-12-14,743091,Emirhan İlkhan,Torino,,,,,0.0079,Udinese,15
-2026-12-14,743387,Stanis Idumbo,Sevilla FC,,,,,0.002,Torino,1
-2026-12-14,743413,Nico O'Reilly,Manchester City,,,,,0.0019,Inter,2
-2026-12-14,743496,Kévin Danois,AJ Auxerre,,,,,0.002,Inter,1
+2026-12-14,741257,Álex Jiménez,Fiorentina,,,,,0.0092,Napoli,14
+2026-12-14,741292,Iker Bravo,ha lasciato Udinese,,,,,0.0073,Torino,14
+2026-12-14,743091,Emirhan İlkhan,Torino,,,,,0.008,Udinese,14
+2026-12-14,743387,Stanis Idumbo,Sevilla FC,,,,,0.0021,Torino,1
+2026-12-14,743413,Nico O'Reilly,Manchester City,,,,,0.002,Inter,2
+2026-12-14,743496,Kévin Danois,AJ Auxerre,,,,,0.0021,Inter,1
 2026-12-14,743498,Wilson Odobert,Tottenham Hotspur,,,,,0.0019,Atalanta,1
-2026-12-14,743515,Robin Risser,RC Lens,,,,,0.003,Roma,9
-2026-12-14,744728,Arijon Ibrahimovic,1. Fußballclub Heidenheim 1846,,,,,0.0043,Lazio,20
-2026-12-14,745202,Yllan Okou,RAAL La Louvière,,,,,0.0033,Frosinone,5
-2026-12-14,745461,Luca Koleosho,RCD Espanyol Barcelona,,,,,0.0024,Sassuolo,7
-2026-12-14,746695,Kamaldeen Sulemana,Atalanta,,,,0.0,0.007,Milan,16
+2026-12-14,743515,Robin Risser,RC Lens,,,,,0.0032,Roma,9
+2026-12-14,744728,Arijon Ibrahimovic,1. Fußballclub Heidenheim 1846,,,,,0.0047,Bologna,20
+2026-12-14,745202,Yllan Okou,RAAL La Louvière,,,,,0.0035,Frosinone,5
+2026-12-14,745461,Luca Koleosho,RCD Espanyol Barcelona,,,,,0.0023,Sassuolo,7
+2026-12-14,746695,Kamaldeen Sulemana,Atalanta,,,,0.0,0.0071,Milan,16
 2026-12-14,746711,Alessandro Calligaris,ha lasciato Inter,,,,,0.0034,Frosinone,3
-2026-12-14,746712,Pietro Comuzzo,Torino,,,,,0.0221,Juventus,18
-2026-12-14,746891,Cristian Volpato,Sassuolo,,,10.0,1.0,0.0071,Napoli,19
+2026-12-14,746712,Pietro Comuzzo,Torino,,,,,0.0236,Juventus,18
+2026-12-14,746891,Cristian Volpato,Sassuolo,,,10.0,1.0,0.0072,Napoli,19
 2026-12-14,747720,Jayden Addai,Como,,,,0.0,0.0073,Bologna,17
 2026-12-14,748319,Carlos Alcaraz,Everton FC,,,,,0.0056,Napoli,18
 2026-12-14,748382,Amin Sarr,Hellas Verona,,,,,0.0048,Monza,9
 2026-12-14,748679,Olaf Gorter,Lecce,,,,,,,0
-2026-12-14,748804,Mika Godts,Ajax Amsterdam,,,,,0.0024,Juventus,2
-2026-12-14,748807,Joseph Nonge,Kocaelispor,,,,,0.0028,Cagliari,6
-2026-12-14,749552,Alieu Fadera,Cagliari,,,,0.0,0.0073,Monza,15
-2026-12-14,750878,Obed Nkambadio,Paris FC,,,,,0.0013,Sassuolo,5
-2026-12-14,766412,Théo Le Bris,FC Lorient,,,,,0.0018,Udinese,1
-2026-12-14,769063,Luka Romero,CD Cruz Azul,,,,,0.0029,Lecce,11
-2026-12-14,770436,Simon Ebonog,Le Havre AC,,,,,0.0021,Parma,1
-2026-12-14,780136,Aleksandar Stanković,Inter,,,,,0.0058,Milan,4
-2026-12-14,780548,Omri Gandelman,Lecce,,,,0.0,0.0021,Frosinone,7
+2026-12-14,748804,Mika Godts,Ajax Amsterdam,,,,,0.0025,Juventus,2
+2026-12-14,748807,Joseph Nonge,Kocaelispor,,,,,0.0029,Cagliari,6
+2026-12-14,749552,Alieu Fadera,Cagliari,,,,0.0,0.0074,Monza,15
+2026-12-14,750878,Obed Nkambadio,Paris FC,,,,,0.0013,Sassuolo,3
+2026-12-14,750904,Tom Louchet,OGC Nice,,,,,0.0017,Sassuolo,1
+2026-12-14,766412,Théo Le Bris,FC Lorient,,,,,0.0019,Udinese,1
+2026-12-14,769063,Luka Romero,CD Cruz Azul,,,,,0.0028,Lecce,11
+2026-12-14,770436,Simon Ebonog,Le Havre AC,,,,,0.0022,Parma,1
+2026-12-14,780136,Aleksandar Stanković,Inter,,,,,0.0064,Milan,4
+2026-12-14,780548,Omri Gandelman,Lecce,,,,0.0,0.0022,Venezia,7
 2026-12-14,780630,Willy Kambwala,Como,,,,,,,0
-2026-12-14,787618,Valentín Carboni,Racing Club Asociación Civil de Avellaneda,,,,,0.0093,Venezia,20
-2026-12-14,787907,Benjamin Tahirović,Bröndby IF,,,,,0.0036,Genoa,14
-2026-12-14,790669,Kayne van Oevelen,FC Volendam,,,,,0.0012,Udinese,3
+2026-12-14,787618,Valentín Carboni,Racing Club Asociación Civil de Avellaneda,,,,,0.0094,Venezia,20
+2026-12-14,787907,Benjamin Tahirović,Bröndby IF,,,,,0.0037,Genoa,14
+2026-12-14,790669,Kayne van Oevelen,FC Volendam,,,,,0.0013,Udinese,3
 2026-12-14,795918,Ousmane Diallo,Parma,,,,,,,0
-2026-12-14,797572,Stefan Lekovic,CF Estrela Amadora,,,,,0.0041,Lecce,2
-2026-12-14,798929,Gvidas Gineitis,Torino,,,,,0.0084,Udinese,15
-2026-12-14,800948,Jan-Carlo Simić,RSC Anderlecht,,,,,0.0046,Bologna,15
-2026-12-14,801734,Mathys Tel,Tottenham Hotspur,,,,,0.0022,Juventus,2
-2026-12-14,801886,Isak Jensen,AZ Alkmaar,,,,,0.002,Bologna,1
-2026-12-14,804799,Ange N'Guessan,FC Slovan Liberec,,,,,0.0039,Torino,7
+2026-12-14,797572,Stefan Lekovic,CF Estrela Amadora,,,,,0.0045,Lecce,2
+2026-12-14,798929,Gvidas Gineitis,Torino,,,,,0.0087,Udinese,15
+2026-12-14,800948,Jan-Carlo Simić,RSC Anderlecht,,,,,0.0048,Bologna,16
+2026-12-14,801734,Mathys Tel,Tottenham Hotspur,,,,,0.0023,Juventus,2
+2026-12-14,801886,Isak Jensen,AZ Alkmaar,,,,,0.0021,Bologna,1
+2026-12-14,804799,Ange N'Guessan,FC Slovan Liberec,,,,,0.0039,Torino,6
 2026-12-14,804812,Anthony Oyono,Frosinone,,,,,,,0
-2026-12-14,805714,Renato Veiga,Villarreal CF,,,,,0.0057,Inter,10
-2026-12-14,805886,Gaby Jean,Lecce,,,,,0.0041,Frosinone,1
-2026-12-14,808348,Mamadou Sangaré,RC Lens,,,,,0.0018,Inter,1
-2026-12-14,810092,Warren Zaïre-Emery,Paris Saint-Germain,,,,,0.0021,Roma,2
-2026-12-14,810909,Lucas Michal,FC Metz,,,,,0.002,Udinese,2
+2026-12-14,805714,Renato Veiga,Villarreal CF,,,,,0.0061,Milan,10
+2026-12-14,805886,Gaby Jean,Lecce,,,,,0.004,Frosinone,1
+2026-12-14,810092,Warren Zaïre-Emery,Paris Saint-Germain,,,,,0.0022,Roma,2
+2026-12-14,810411,Pablo Pagis,FC Lorient,,,,,0.0016,Udinese,1
+2026-12-14,810909,Lucas Michal,FC Metz,,,,,0.0021,Udinese,2
 2026-12-14,811779,Alejandro Garnacho,Chelsea FC,,,,,0.0021,Milan,1
-2026-12-14,812625,Agustín Álvarez,ha lasciato Sassuolo,,,,,0.0061,Frosinone,4
-2026-12-14,813137,Niccolò Pisilli,Roma,,,,,0.0142,Milan,12
+2026-12-14,812625,Agustín Álvarez,ha lasciato Sassuolo,,,,,0.006,Frosinone,4
+2026-12-14,813137,Niccolò Pisilli,Roma,,,,,0.0146,Milan,11
 2026-12-14,814446,Luca Marianucci,Napoli,,,,,0.0123,Udinese,19
 2026-12-14,814473,Giovanni Daffara,Parma,,,,,,,0
-2026-12-14,818448,Alessandro Marcandalli,Genoa,,,,,0.0156,Juventus,17
+2026-12-14,818448,Alessandro Marcandalli,Genoa,,,,,0.0165,Juventus,17
 2026-12-14,818878,Wisdom Amey,Frosinone,,,,,,,0
-2026-12-14,818880,Tommaso Corazza,ha lasciato Bologna,,,,,0.0111,Frosinone,8
+2026-12-14,818880,Tommaso Corazza,ha lasciato Bologna,,,,,0.0111,Frosinone,9
 2026-12-14,818888,Antonio Raimondo,Frosinone,,,13.0,8.0,,,0
 2026-12-14,818892,Nicola Bagnolini,Bologna,,,,,,,0
 2026-12-14,820635,Costantino Favasuli,Napoli,,,,,,,0
 2026-12-14,821105,Davide Franzini,Bologna,,,,,,,0
-2026-12-14,822959,Tom Bischof,Bayern Munich,,,,,0.0013,Inter,1
-2026-12-14,823486,Michael Kayode,Brentford FC,,,,,0.0106,Fiorentina,15
+2026-12-14,822959,Tom Bischof,Bayern Munich,,,,,0.0014,Inter,1
+2026-12-14,823486,Michael Kayode,Brentford FC,,,,,0.011,Fiorentina,15
 2026-12-14,827734,Ange-Yoan Bonny,Inter,,,13.0,2.0,0.0068,Roma,10
-2026-12-14,830365,Alisson Santos,Napoli,,,,0.0,0.0046,Atalanta,14
-2026-12-14,834397,Mike Penders,RC Strasbourg Alsace,,,,,0.0017,Atalanta,10
+2026-12-14,830365,Alisson Santos,Napoli,,,,0.0,0.0045,Atalanta,14
+2026-12-14,834397,Mike Penders,RC Strasbourg Alsace,,,,,0.0017,Inter,10
 2026-12-14,834752,Unai Gómez,Udinese,,,,0.0,,,0
 2026-12-14,836441,Gaspar,Lecce,,,,,0.0041,Frosinone,1
 2026-12-14,840149,Matija Frigan,Parma,,,,0.0,,,0
 2026-12-14,842338,Enzo Tchato,Frosinone,,,,,,,0
-2026-12-14,843286,Felipe Loyola,Pisa Sporting Club,,,,,0.0047,Monza,3
-2026-12-14,845566,Mihajlo Ilić,RSC Anderlecht,,,,,0.0028,Frosinone,5
-2026-12-14,845654,Kenan Yıldız,Juventus,operato al piede,2026-12-31,,0.0,0.0063,Roma,8
-2026-12-14,846254,Petar Ratkov,ha lasciato Lazio,,,,,0.0057,Juventus,16
-2026-12-14,848509,Jackson Tchatchoua,Wolverhampton Wanderers,,,,,0.0043,Como,19
-2026-12-14,849520,Santiago Castro,Roma,,,15.0,4.0,0.0101,Milan,10
-2026-12-14,851385,Tobias Slotsager,Hellas Verona,,,,,0.0079,Monza,10
-2026-12-14,854325,Étienne Camara,Royal Charleroi Sporting Club,,,,,0.0058,Venezia,13
-2026-12-14,855308,Arthur Atta,Fiorentina,,,,,0.0075,Napoli,8
-2026-12-14,856530,Mateo Pellegrino,Fiorentina,,,15.0,6.0,0.0073,Atalanta,15
-2026-12-14,858719,Telasco Segovia,Club Internacional de Fútbol Miami,,,,,0.0036,Parma,15
-2026-12-14,859035,Kees Smit,AZ Alkmaar,,,,,0.0022,Inter,2
-2026-12-14,860992,Nicolás Valentini,Hellas Verona,,,,,0.0054,Monza,7
-2026-12-14,861192,Dimitrios Keramitsis,Pogon Szczecin,,,,,0.0027,Frosinone,3
-2026-12-14,861981,Alan Matturro,Levante UD,,,,,0.0045,Genoa,13
-2026-12-14,862606,Nesta Elphege,Parma,,,12.0,3.0,0.0054,Venezia,7
+2026-12-14,843286,Felipe Loyola,Pisa Sporting Club,,,,,0.0046,Bologna,3
+2026-12-14,845566,Mihajlo Ilić,RSC Anderlecht,,,,,0.0029,Frosinone,5
+2026-12-14,845654,Kenan Yıldız,Juventus,operato al piede,2026-12-31,,0.0,0.0064,Roma,8
+2026-12-14,846254,Petar Ratkov,ha lasciato Lazio,,,,,0.0058,Juventus,14
+2026-12-14,848509,Jackson Tchatchoua,Wolverhampton Wanderers,,,,,0.0044,Como,18
+2026-12-14,849520,Santiago Castro,Roma,,,15.0,4.0,0.0106,Milan,10
+2026-12-14,851385,Tobias Slotsager,Hellas Verona,,,,,0.008,Monza,9
+2026-12-14,854325,Étienne Camara,Royal Charleroi Sporting Club,,,,,0.0063,Venezia,13
+2026-12-14,855308,Arthur Atta,Fiorentina,,,,,0.0077,Atalanta,8
+2026-12-14,856530,Mateo Pellegrino,Fiorentina,,,15.0,6.0,0.0075,Atalanta,15
+2026-12-14,858719,Telasco Segovia,Club Internacional de Fútbol Miami,,,,,0.0035,Parma,14
+2026-12-14,859035,Kees Smit,AZ Alkmaar,,,,,0.0023,Bologna,2
+2026-12-14,860992,Nicolás Valentini,Hellas Verona,,,,,0.0055,Monza,7
+2026-12-14,861192,Dimitrios Keramitsis,Pogon Szczecin,,,,,0.0027,Frosinone,2
+2026-12-14,861981,Alan Matturro,Levante UD,,,,,0.0048,Genoa,13
+2026-12-14,862606,Nesta Elphege,Parma,,,12.0,3.0,0.0053,Venezia,7
 2026-12-14,864112,Başar Önal,NEC Nijmegen,,,,,0.0018,Bologna,1
-2026-12-14,864306,Rafik Belghali,Torino,spalla,2027-01-31,,,0.0072,Lazio,19
+2026-12-14,864306,Rafik Belghali,Torino,spalla,2027-01-31,,,0.0074,Lazio,18
 2026-12-14,866246,Lucas Bergvall,Tottenham Hotspur,,,,,0.0021,Juventus,3
-2026-12-14,866250,Seydou Fini,Frosinone,,,,0.0,0.0102,Venezia,6
+2026-12-14,866250,Seydou Fini,Frosinone,,,,0.0,0.0107,Venezia,6
 2026-12-14,866255,Valerio Farcomeni,Lazio,,,,,,,0
 2026-12-14,866607,Niko Kovač,Lecce,,,,,,,0
-2026-12-14,867137,Alessandro Circati,ha lasciato Parma,,,,,0.0081,Atalanta,16
-2026-12-14,867688,Jack Hinshelwood,Brighton & Hove Albion,,,,,0.0019,Roma,2
-2026-12-14,873981,Diego González,Atlas Guadalajara,,,,,0.0033,Lazio,11
-2026-12-14,874967,Ernestas Lysionok,ha lasciato Genoa,,,,,0.0049,Frosinone,3
-2026-12-14,875334,Semih Kılıçsoy,Beşiktaş Jimnastik Kulübü,,,,,0.0116,Napoli,18
-2026-12-14,876298,Matteo Prati,ha lasciato Torino,,,,,0.0129,Monza,19
+2026-12-14,867137,Alessandro Circati,ha lasciato Parma,,,,,0.0085,Atalanta,15
+2026-12-14,867688,Jack Hinshelwood,Brighton & Hove Albion,,,,,0.0019,Roma,1
+2026-12-14,873981,Diego González,Atlas Guadalajara,,,,,0.0034,Lazio,11
+2026-12-14,874967,Ernestas Lysionok,ha lasciato Genoa,,,,,0.005,Frosinone,3
+2026-12-14,875334,Semih Kılıçsoy,Beşiktaş Jimnastik Kulübü,,,,,0.0121,Napoli,18
+2026-12-14,876298,Matteo Prati,ha lasciato Torino,,,,,0.0131,Monza,18
 2026-12-14,876631,Habib Diarra,Sunderland AFC,,,,,0.0017,Roma,1
-2026-12-14,877124,Rosen Bozhinov,Royal Antwerp FC,,,,,0.0046,Parma,12
-2026-12-14,877139,Alberto Costa,FC Porto,,,,,0.006,Juventus,15
+2026-12-14,877124,Rosen Bozhinov,Royal Antwerp FC,,,,,0.005,Parma,12
+2026-12-14,877139,Alberto Costa,FC Porto,,,,,0.0069,Juventus,16
 2026-12-14,884228,Leonardo Bovo,Inter,,,,,,,0
-2026-12-14,885226,Riyad Idrissi,Cagliari,,,,,0.0152,Monza,19
+2026-12-14,885226,Riyad Idrissi,Cagliari,,,,,0.0156,Monza,19
 2026-12-14,885228,Alessandro Vinciguerra,ha lasciato Cagliari,,,,,0.0036,Frosinone,1
-2026-12-14,885623,Issiaka Kamate,ha lasciato Inter,,,,,0.0048,Monza,5
-2026-12-14,887638,Davide Bartesaghi,Milan,,,,,0.0205,Atalanta,18
+2026-12-14,885623,Issiaka Kamate,ha lasciato Inter,,,,,0.005,Monza,5
+2026-12-14,887638,Davide Bartesaghi,Milan,,,,,0.0218,Roma,18
 2026-12-14,888738,Farès Ghedjemis,Frosinone,,,13.0,8.0,,,0
-2026-12-14,890290,Dean Huijsen,Real Madrid,,,,,0.0039,Roma,6
-2026-12-14,890385,Sebastian Otoa,Genoa,,,,,0.0101,Venezia,6
-2026-12-14,890719,Ethan Nwaneri,Olympique Marseille,,,,,0.0035,Inter,6
+2026-12-14,890290,Dean Huijsen,Real Madrid,,,,,0.0041,Roma,6
+2026-12-14,890385,Sebastian Otoa,Genoa,,,,,0.0105,Venezia,6
+2026-12-14,890719,Ethan Nwaneri,Olympique Marseille,,,,,0.0036,Inter,6
 2026-12-14,890721,Myles Lewis-Skelly,Arsenal FC,,,,,0.0017,Roma,2
 2026-12-14,891869,Leonardo Colombo,Monza,,,,,,,0
-2026-12-14,893675,Amir Richardson,ha lasciato Fiorentina,,,,,0.0036,Cagliari,8
-2026-12-14,895937,Marco Palestra,ha lasciato Cagliari,,,,,0.0225,Atalanta,17
+2026-12-14,893675,Amir Richardson,ha lasciato Fiorentina,,,,,0.0036,Cagliari,7
+2026-12-14,895937,Marco Palestra,ha lasciato Cagliari,,,,,0.0241,Atalanta,17
 2026-12-14,897423,David Odogu,ha lasciato Milan,,,,,0.0096,Monza,13
 2026-12-14,897505,Lazar Jovanovic,Udinese,,,,0.0,,,0
-2026-12-14,898812,Christos Alexiou,ha lasciato Inter,,,,,0.0048,Monza,3
-2026-12-14,900909,Paul Wanner,PSV Eindhoven,,,,,0.0023,Roma,1
+2026-12-14,897510,Mihajlo Cvetkovic,RSC Anderlecht,,,,,0.0017,Bologna,1
+2026-12-14,898812,Christos Alexiou,ha lasciato Inter,,,,,0.005,Monza,3
+2026-12-14,900909,Paul Wanner,PSV Eindhoven,,,,,0.0024,Roma,1
 2026-12-14,901019,Neil El Aynaoui,ha lasciato Roma,,,,,0.0064,Milan,5
-2026-12-14,903666,Ethan Mbappé,LOSC Lille,,,,,0.0019,Juventus,1
-2026-12-14,903693,Senny Mayulu,Paris Saint-Germain,,,,,0.0031,Roma,3
+2026-12-14,903666,Ethan Mbappé,LOSC Lille,,,,,0.002,Juventus,1
+2026-12-14,903693,Senny Mayulu,Paris Saint-Germain,,,,,0.0033,Roma,3
 2026-12-14,903706,Albion Rrahmani,Venezia,,,,0.0,,,0
 2026-12-14,904802,Jorrel Hato,Chelsea FC,,,,,0.0022,Inter,4
-2026-12-14,906160,Saba Goglichidze,Monza,,,,,0.0062,Torino,3
+2026-12-14,905011,Ibrahim Maza,Bayer 04 Leverkusen,,,,,0.0017,Roma,1
+2026-12-14,906160,Saba Goglichidze,Monza,,,,,0.0062,Torino,1
 2026-12-14,911224,Alessandro Romano,Cagliari,,,,,,,0
 2026-12-14,911328,Mohamed Kaba,Lecce,muscolare (bicipite femorale),2027-01-10,,,0.0037,Frosinone,1
-2026-12-14,912902,Guillaume Restes,FC Toulouse,,,,,0.0018,Bologna,15
+2026-12-14,912902,Guillaume Restes,FC Toulouse,,,,,0.0019,Bologna,14
 2026-12-14,913660,Redouane Halhal,Venezia,,,,,,,0
-2026-12-14,914934,Henrik Meister,Pisa Sporting Club,,,,,0.008,Monza,14
+2026-12-14,914934,Henrik Meister,Pisa Sporting Club,,,,,0.0082,Monza,14
 2026-12-14,915849,Yanis Massolin,Cagliari,,,,,,,0
-2026-12-14,916430,Edoardo Motta,Lazio,,,,,0.0126,Monza,19
+2026-12-14,916430,Edoardo Motta,Lazio,,,,,0.0127,Monza,19
 2026-12-14,917375,Antoine Hainaut,Venezia,,,,,,,0
 2026-12-14,918957,Davide Renzetti,Lazio,,,,,,,0
 2026-12-14,919669,Simone Cinquegrano,Sassuolo,,,,,,,0
-2026-12-14,921655,Ismaël Koné,Sassuolo,frattura di tibia e perone,2027-01-20,,,0.0086,Como,9
+2026-12-14,921655,Ismaël Koné,Sassuolo,frattura di tibia e perone,2027-01-20,,,0.0089,Como,8
 2026-12-14,922563,Oliver Scarles,West Ham United,,,,,0.0021,Genoa,3
 2026-12-14,922693,Archie Gray,Tottenham Hotspur,,,,,0.0023,Juventus,2
-2026-12-14,922769,Lewis Miley,Newcastle United,,,,,0.0023,Juventus,3
-2026-12-14,924857,Lennon Miller,Udinese,,,,,0.0098,Torino,15
-2026-12-14,925838,Francesco Coppola,Pisa Sporting Club,,,,,0.0133,Monza,14
-2026-12-14,926694,Arthur Vermeeren,Olympique Marseille,,,,,0.0026,Juventus,6
+2026-12-14,922769,Lewis Miley,Newcastle United,,,,,0.0024,Juventus,3
+2026-12-14,924857,Lennon Miller,Udinese,,,,,0.01,Torino,15
+2026-12-14,925838,Francesco Coppola,Pisa Sporting Club,,,,,0.0135,Monza,14
+2026-12-14,926694,Arthur Vermeeren,Olympique Marseille,,,,,0.0028,Inter,6
 2026-12-14,926839,Ivan Sulev,Cagliari,,,,,,,0
-2026-12-14,926952,Patrick Dorgu,Manchester United,,,,,0.008,Napoli,15
-2026-12-14,928592,Marvin Young,Sparta Rotterdam,,,,,0.0027,Sassuolo,1
-2026-12-14,929494,Chukwubuikem Ikwuemesi,Oud-Heverlee Leuven,,,,,0.0026,Lecce,2
+2026-12-14,926952,Patrick Dorgu,Manchester United,,,,,0.0083,Napoli,15
+2026-12-14,927970,Juho Lähteenmäki,FC Nordsjaelland,,,,,0.0014,Venezia,1
+2026-12-14,928592,Marvin Young,Sparta Rotterdam,,,,,0.0029,Sassuolo,1
+2026-12-14,929494,Chukwubuikem Ikwuemesi,Oud-Heverlee Leuven,,,,,0.0028,Lecce,2
 2026-12-14,929746,Leonardo Di Tommaso,Lazio,,,,,,,0
 2026-12-14,929899,Rahim Alhassane,Bologna,,,,,,,0
 2026-12-14,929994,Kerim Alajbegovic,Juventus,,,15.0,3.0,,,0
-2026-12-14,930571,Oscar Gloukh,Fußballclub Red Bull Salzburg,,,,,0.0019,Juventus,2
-2026-12-14,930768,Matteo Spinaccè,ha lasciato Inter,,,,,0.01,Monza,9
-2026-12-14,930780,Thomas Berenbruch,ha lasciato Inter,,,,,0.0106,Monza,7
-2026-12-14,930781,Pio Esposito,Inter,,,15.0,9.0,0.013,Roma,15
+2026-12-14,930571,Oscar Gloukh,Fußballclub Red Bull Salzburg,,,,,0.002,Juventus,2
+2026-12-14,930768,Matteo Spinaccè,ha lasciato Inter,,,,,0.0106,Monza,9
+2026-12-14,930780,Thomas Berenbruch,ha lasciato Inter,,,,,0.0111,Monza,7
+2026-12-14,930781,Pio Esposito,Inter,,,15.0,9.0,0.0133,Roma,15
 2026-12-14,931841,Amar Fatah,Lecce,,,14.0,1.0,,,0
 2026-12-14,931900,Gustavo Varela,Monza,,,14.0,13.0,,,0
-2026-12-14,932187,Sascha Britschgi,Parma,muscolare (flessore),2026-12-22,,,0.0092,Genoa,19
-2026-12-14,934159,Tommaso Martinelli,ha lasciato Fiorentina,,,,,0.0153,Lecce,19
-2026-12-14,934514,Riccardo Braschi,ha lasciato Fiorentina,,,,,0.0167,Lecce,15
-2026-12-14,934527,Alieu Njie,Fiorentina,,,15.0,5.0,0.0072,Frosinone,10
-2026-12-14,934878,Jeff Ekhator,Juventus,,,,0.0,0.02,Atalanta,19
-2026-12-14,935760,Rafiu Durosinmi,Pisa Sporting Club,,,,,0.0056,Monza,13
-2026-12-14,936536,João Costa,Al-Ettifaq Football Club,,,,,0.003,Frosinone,10
-2026-12-14,936739,Dominic Vavassori,ha lasciato Atalanta,,,,,0.0164,Frosinone,15
+2026-12-14,932187,Sascha Britschgi,Parma,muscolare (flessore),2026-12-22,,,0.0094,Genoa,19
+2026-12-14,934159,Tommaso Martinelli,ha lasciato Fiorentina,,,,,0.0155,Lecce,19
+2026-12-14,934514,Riccardo Braschi,ha lasciato Fiorentina,,,,,0.0171,Lecce,15
+2026-12-14,934527,Alieu Njie,Fiorentina,,,15.0,5.0,0.0071,Frosinone,9
+2026-12-14,934878,Jeff Ekhator,Juventus,,,,0.0,0.021,Atalanta,19
+2026-12-14,935760,Rafiu Durosinmi,Pisa Sporting Club,,,,,0.0055,Bologna,10
+2026-12-14,936536,João Costa,Al-Ettifaq Football Club,,,,,0.0029,Lecce,10
+2026-12-14,936739,Dominic Vavassori,ha lasciato Atalanta,,,,,0.0167,Frosinone,15
 2026-12-14,936755,Alberto Manzoni,Atalanta,,,,,,,0
 2026-12-14,938144,Diego Kochen,FC Barcelona,,,,,0.0011,Lecce,1
 2026-12-14,938158,Marc Guiu,Chelsea FC,,,,,0.0022,Milan,2
-2026-12-14,939745,Lorenzo Torriani,Milan,,,,,0.0064,Lecce,8
-2026-12-14,940135,Christos Papadopoulos,APO Levadiakos Football Club,,,,,0.0016,Frosinone,1
-2026-12-14,940553,Relja Obric,Atalanta,,,,,0.0072,Frosinone,2
+2026-12-14,939745,Lorenzo Torriani,Milan,,,,,0.0064,Lecce,7
+2026-12-14,940135,Christos Papadopoulos,APO Levadiakos Football Club,,,,,0.0015,Frosinone,1
+2026-12-14,940553,Relja Obric,Atalanta,,,,,0.0074,Frosinone,2
 2026-12-14,942004,Giorgio De Marzi,Roma,,,,,,,0
-2026-12-14,942103,Lapo Siviero,Torino,,,,,0.0065,Frosinone,5
-2026-12-14,944570,Vasilije Adžić,Sassuolo,operato al ginocchio,2027-05-31,11.0,4.0,0.0113,Fiorentina,19
+2026-12-14,942103,Lapo Siviero,Torino,,,,,0.0067,Frosinone,5
+2026-12-14,944570,Vasilije Adžić,Sassuolo,operato al ginocchio,2027-05-31,11.0,4.0,0.0117,Fiorentina,19
 2026-12-14,947360,Kassoum Ouattara,AS Monaco,,,,,0.0022,Torino,2
-2026-12-14,947411,Chris Rigg,Sunderland AFC,,,,,0.0024,Roma,2
-2026-12-14,948278,Jacobo Ramón,Como,,,,,0.0071,Milan,10
-2026-12-14,948294,Nico Paz,Como,,,15.0,9.0,0.004,Inter,8
-2026-12-14,950091,Stefanos Tzimas,Brighton & Hove Albion,,,,,0.0017,Napoli,1
+2026-12-14,947411,Chris Rigg,Sunderland AFC,,,,,0.0025,Roma,2
+2026-12-14,948278,Jacobo Ramón,Como,,,,,0.0073,Milan,9
+2026-12-14,948294,Nico Paz,Como,,,15.0,9.0,0.0039,Inter,8
 2026-12-14,950393,Viery,Fiorentina,muscolare (bicipite femorale),2026-12-22,,,,,0
-2026-12-14,950593,Damián Pizarro,Le Havre AC,,,,,0.0048,Frosinone,11
+2026-12-14,950593,Damián Pizarro,Le Havre AC,,,,,0.0047,Frosinone,12
 2026-12-14,952282,Afonso Moreira,Olympique Lyon,,,,,0.0019,Como,1
-2026-12-14,955281,Nhoa Sangui,Paris FC,,,,,0.0021,Bologna,4
-2026-12-14,955357,Junior Kroupi,AFC Bournemouth,,,,,0.0018,Inter,2
-2026-12-14,956588,Alessandro Nunziante,ha lasciato Udinese,,,,,0.0081,Frosinone,17
-2026-12-14,957241,Elijah Dijkstra,AZ Alkmaar,,,,,0.0027,Bologna,2
-2026-12-14,957653,Rodrigo Mora,Roma,,,15.0,6.0,,,0
-2026-12-14,957822,Eddy Kouadio,Monza,,,,,0.0166,Lecce,11
-2026-12-14,958649,Zinedin Smajlović,Sandefjord Fotball,,,,,0.0026,Lecce,4
-2026-12-14,961022,Benja Domínguez,Sassuolo,,,,0.0,0.0071,Milan,18
-2026-12-14,962125,Buba Sangaré,ha lasciato Roma,,,,,0.006,Lecce,13
+2026-12-14,955281,Nhoa Sangui,Paris FC,,,,,0.0021,Fiorentina,4
+2026-12-14,955357,Junior Kroupi,AFC Bournemouth,,,,,0.0018,Inter,1
+2026-12-14,956588,Alessandro Nunziante,ha lasciato Udinese,,,,,0.0081,Torino,17
+2026-12-14,957241,Elijah Dijkstra,AZ Alkmaar,,,,,0.0028,Bologna,2
+2026-12-14,957653,Rodrigo Mora,Roma,,,15.0,6.0,0.0018,Juventus,1
+2026-12-14,957822,Eddy Kouadio,Monza,,,,,0.017,Lecce,11
+2026-12-14,958649,Zinedin Smajlović,Sandefjord Fotball,,,,,0.0025,Lecce,4
+2026-12-14,961022,Benja Domínguez,Sassuolo,,,,0.0,0.0072,Milan,18
+2026-12-14,962125,Buba Sangaré,ha lasciato Roma,,,,,0.0063,Sassuolo,13
 2026-12-14,964087,Alphadjo Cissè,Milan,,,15.0,6.0,,,0
-2026-12-14,964580,Wesley,Roma,muscolare (adduttore),2027-01-10,,,0.008,Inter,10
+2026-12-14,964580,Wesley,Roma,muscolare (adduttore),2027-01-10,,,0.0083,Inter,10
 2026-12-14,967346,Eliezer Mayenda,Sunderland AFC,,,,,0.0018,Roma,1
-2026-12-14,969192,Ebenezer Akinsanmiro,Monza,,,,,0.008,Bologna,14
-2026-12-14,972475,Matteo Lavelli,ha lasciato Inter,,,,,0.0048,Frosinone,2
-2026-12-14,975347,Aladji Bamba,AS Monaco,,,,,0.0022,Milan,1
-2026-12-14,976207,Federico Serra,Lazio,,,,0.0,0.0029,Frosinone,1
-2026-12-14,979766,Mathis Lambourde,Hellas Verona,,,,,0.0039,Frosinone,2
+2026-12-14,969192,Ebenezer Akinsanmiro,Monza,,,,,0.0082,Bologna,14
+2026-12-14,972475,Matteo Lavelli,ha lasciato Inter,,,,,0.0049,Frosinone,3
+2026-12-14,975347,Aladji Bamba,AS Monaco,,,,,0.0023,Milan,1
+2026-12-14,976207,Federico Serra,Lazio,,,,0.0,0.0028,Frosinone,1
+2026-12-14,979766,Mathis Lambourde,Hellas Verona,,,,,0.0038,Frosinone,2
 2026-12-14,979850,Andrea Cogoni,ha lasciato Cagliari,,,,,0.004,Frosinone,1
 2026-12-14,980575,Oumar Ngom,Lecce,,,,,0.0068,Frosinone,4
-2026-12-14,980576,Amine Salama,NAC Breda,,,,,0.0023,Frosinone,1
-2026-12-14,980632,Sergiu Perciun,ha lasciato Torino,,,,,0.0077,Frosinone,10
-2026-12-14,981196,Joaquin Seys,Club Brugge KV,,,,,0.0014,Inter,1
+2026-12-14,980576,Amine Salama,NAC Breda,,,,,0.0022,Frosinone,1
+2026-12-14,980632,Sergiu Perciun,ha lasciato Torino,,,,,0.0077,Frosinone,9
+2026-12-14,981196,Joaquin Seys,Club Brugge KV,,,,,0.0016,Inter,1
 2026-12-14,982267,Ibrahim Sulemana,Sassuolo,,,,,0.0065,Monza,8
-2026-12-14,982855,Reda Belahyane,Lazio,,,,,0.0074,Monza,9
+2026-12-14,982855,Reda Belahyane,Lazio,,,,,0.0074,Monza,8
 2026-12-14,983677,Mats Rots,FC Twente Enschede,,,,,0.0025,Parma,7
 2026-12-14,983989,Facundo Buonanotte,Chelsea FC,,,,,0.0019,Milan,1
-2026-12-14,984964,Niccolò Fortini,Torino,,,,,0.0175,Juventus,19
-2026-12-14,986288,Sidiki Chérif,Angers SCO,,,,,0.0016,Como,2
+2026-12-14,984964,Niccolò Fortini,Torino,,,,,0.0184,Juventus,19
+2026-12-14,986288,Sidiki Chérif,Angers SCO,,,,,0.0016,Como,1
+2026-12-14,987370,Thijs Kraaijeveld,Feyenoord Rotterdam,,,,,0.0024,Torino,1
 2026-12-14,988964,Mattia Liberali,Como,,,13.0,1.0,,,0
-2026-12-14,988987,Matteo Cocchi,ha lasciato Inter,,,,,0.0156,Monza,12
-2026-12-14,989621,İsak Vural,Pisa Sporting Club,,,,,0.0096,Monza,14
-2026-12-14,990148,Konstantinos Karetsas,KRC Genk,,,,,0.0015,Como,2
-2026-12-14,990637,Zachary Athekame,ha lasciato Milan,,,,,0.0088,Bologna,18
+2026-12-14,988987,Matteo Cocchi,ha lasciato Inter,,,,,0.0165,Monza,12
+2026-12-14,989621,İsak Vural,Pisa Sporting Club,,,,,0.0098,Monza,14
+2026-12-14,990148,Konstantinos Karetsas,KRC Genk,,,,,0.0016,Como,2
+2026-12-14,990637,Zachary Athekame,ha lasciato Milan,,,,,0.0089,Bologna,16
 2026-12-14,991459,Daniel Mikołajewski,ha lasciato Parma,,,,,0.003,Frosinone,1
-2026-12-14,991487,Abdoul Ouattara,RC Strasbourg Alsace,,,,,0.0015,Como,4
-2026-12-14,991744,Luka Topalović,ha lasciato Inter,,,,,0.0114,Monza,11
-2026-12-14,992569,Massimo Pessina,Bologna,,,,,0.0168,Lecce,19
-2026-12-14,993645,Tomás Palacios,Club Estudiantes de La Plata,,,,,0.0024,Sassuolo,8
-2026-12-14,996897,Diego Gómez,Brighton & Hove Albion,,,,,0.0016,Roma,1
+2026-12-14,991487,Abdoul Ouattara,RC Strasbourg Alsace,,,,,0.0016,Napoli,4
+2026-12-14,991744,Luka Topalović,ha lasciato Inter,,,,,0.0118,Monza,11
+2026-12-14,992569,Massimo Pessina,Bologna,,,,,0.0172,Lecce,19
+2026-12-14,993645,Tomás Palacios,Club Estudiantes de La Plata,,,,,0.0023,Parma,5
 2026-12-14,997478,Othniël Raterink,ha lasciato Cagliari,,,,,0.0053,Frosinone,4
 2026-12-14,997903,Givairo Read,Feyenoord Rotterdam,,,,,0.0013,Inter,1
 2026-12-14,998101,Alex Tóth,AFC Bournemouth,,,,,0.0019,Napoli,3
-2026-12-14,999127,Benja Cremaschi,Parma,,,,,0.0081,Venezia,15
+2026-12-14,999127,Benja Cremaschi,Parma,,,,,0.0081,Venezia,14
 2026-12-14,1002305,Sondre Ørjasæter,FC Twente Enschede,,,,,0.002,Parma,1
 2026-12-14,1004344,Ali Dembélé,Lecce,,,,,,,0
-2026-12-14,1004619,Dehmaine Tabibou,FC Nantes,,,,,0.002,Lecce,1
-2026-12-14,1004723,Fellipe Jack,ha lasciato Como,,,,,0.0151,Frosinone,10
-2026-12-14,1004834,George Ilenikhena,Al-Ittihad Football Club,,,,,0.0025,Torino,2
-2026-12-14,1005165,Giovane,Napoli,,,,0.0,0.009,Fiorentina,17
+2026-12-14,1004619,Dehmaine Tabibou,FC Nantes,,,,,0.0021,Lecce,1
+2026-12-14,1004723,Fellipe Jack,ha lasciato Como,,,,,0.0153,Frosinone,10
+2026-12-14,1004834,George Ilenikhena,Al-Ittihad Football Club,,,,,0.0026,Torino,2
+2026-12-14,1005165,Giovane,Napoli,,,,0.0,0.0092,Fiorentina,16
 2026-12-14,1008570,Mattia Mosconi,Inter,,,,0.0,,,0
 2026-12-14,1009030,Lorran,Clube de Regatas do Flamengo,,,,,0.0089,Monza,19
 2026-12-14,1009616,Dominik Drobnic,Parma,,,,,,,0
-2026-12-14,1009633,David Pejičić,ha lasciato Udinese,,,,,0.0041,Frosinone,6
-2026-12-14,1009658,Julio Soler,AFC Bournemouth,,,,,0.0015,Napoli,1
+2026-12-14,1009633,David Pejičić,ha lasciato Udinese,,,,,0.004,Frosinone,6
 2026-12-14,1011131,Josh King,Fulham FC,,,,,0.0026,Milan,3
-2026-12-14,1012421,Matija Popović,PFK CSKA Moskva,,,,,0.005,Lecce,6
-2026-12-14,1012731,Luis Balbo,ha lasciato Fiorentina,,,,,0.0102,Lecce,18
-2026-12-14,1015822,Eman Košpo,ha lasciato Fiorentina,,,,,0.0097,Lecce,5
-2026-12-14,1016015,Ngal'ayel Mukau,LOSC Lille,,,,,0.0024,Juventus,4
+2026-12-14,1012421,Matija Popović,PFK CSKA Moskva,,,,,0.0051,Lecce,6
+2026-12-14,1012731,Luis Balbo,ha lasciato Fiorentina,,,,,0.0103,Lecce,18
+2026-12-14,1015822,Eman Košpo,ha lasciato Fiorentina,,,,,0.01,Lecce,5
+2026-12-14,1016015,Ngal'ayel Mukau,LOSC Lille,,,,,0.0025,Juventus,4
 2026-12-14,1017950,Vernon Addo,Lecce,,,,,,,0
 2026-12-14,1018026,Ukko Happonen,Bologna,distorsione a un dito della mano,2026-12-20,,,,,0
-2026-12-14,1018259,Gift Orban,Hellas Verona,,,,,0.008,Lazio,17
+2026-12-14,1018259,Gift Orban,Hellas Verona,,,,,0.0084,Lazio,17
 2026-12-14,1018395,Adrian Przyborek,Lazio,,,,0.0,0.0094,Monza,19
 2026-12-14,1019116,Giorgio Vezzosi,Sassuolo,,,,,,,0
-2026-12-14,1020191,Ismaëlo Ganiou,RC Lens,,,,,0.0028,Roma,2
-2026-12-14,1026255,Saná Fernandes,ha lasciato Lazio,,,,,0.003,Frosinone,1
-2026-12-14,1028162,Antoine Joujou,FC Famalicão,,,,,0.002,Frosinone,4
+2026-12-14,1020191,Ismaëlo Ganiou,RC Lens,,,,,0.003,Roma,2
+2026-12-14,1026255,Saná Fernandes,ha lasciato Lazio,,,,,0.0029,Frosinone,1
+2026-12-14,1028162,Antoine Joujou,FC Famalicão,,,,,0.0021,Frosinone,5
 2026-12-14,1036405,Omar Fayed,Frosinone,,,,,,,0
 2026-12-14,1041129,Yvan Maye,Monza,,,,,,,0
-2026-12-14,1041614,Renato Marin,Paris Saint-Germain,,,,,0.0077,Frosinone,12
-2026-12-14,1042886,Chido Obi,Manchester United,,,,,0.0018,Monza,2
-2026-12-14,1043646,Christian Ordóñez,Parma,,,,,0.0078,Venezia,13
+2026-12-14,1041614,Renato Marin,Paris Saint-Germain,,,,,0.0078,Frosinone,12
+2026-12-14,1042886,Chido Obi,Manchester United,,,,,0.0018,Napoli,2
+2026-12-14,1043646,Christian Ordóñez,Parma,,,,,0.0079,Venezia,13
 2026-12-14,1045124,Jay Robinson,Monza,,,15.0,4.0,,,0
-2026-12-14,1045344,Artem Stepanov,FC Utrecht,,,,,0.0024,Sassuolo,2
-2026-12-14,1046867,Jan Ziolkowski,Monza,,,,,0.0085,Milan,12
+2026-12-14,1045344,Artem Stepanov,FC Utrecht,,,,,0.0025,Sassuolo,2
+2026-12-14,1046867,Jan Ziolkowski,Monza,,,,,0.0086,Milan,11
 2026-12-14,1048013,Nicola Grandu,Cagliari,,,,,,,0
-2026-12-14,1053208,Quentin Ndjantou,Paris Saint-Germain,,,,,0.0021,Juventus,8
-2026-12-14,1055220,Fran González,Real Madrid,,,,,0.0011,Frosinone,1
+2026-12-14,1053208,Quentin Ndjantou,Paris Saint-Germain,,,,,0.0022,Juventus,7
 2026-12-14,1056993,Estêvão,Chelsea FC,,,,,0.0019,Inter,1
 2026-12-14,1057316,Franco Mastantuono,Fiorentina,,,15.0,4.0,,,0
-2026-12-14,1058354,Matteo Palma,Udinese,,,,,0.0105,Torino,13
-2026-12-14,1058359,Samuele Inácio,Borussia Dortmund,,,,,0.0017,Fiorentina,8
-2026-12-14,1058368,Francesco Camarda,Milan,,,,0.0,0.0227,Fiorentina,19
-2026-12-14,1058514,Montrell Culbreath,Bayer 04 Leverkusen,,,,,0.0018,Atalanta,2
-2026-12-14,1060087,Charalampos Kostoulas,Brighton & Hove Albion,,,,,0.0021,Roma,3
-2026-12-14,1061282,Assane Diao,Como,,,9.0,3.0,0.0065,Milan,14
-2026-12-14,1061820,Lorenzo Venturino,Genoa,,,,0.0,0.0149,Sassuolo,19
+2026-12-14,1058354,Matteo Palma,Udinese,,,,,0.0107,Torino,13
+2026-12-14,1058359,Samuele Inácio,Borussia Dortmund,,,,,0.0018,Fiorentina,10
+2026-12-14,1058368,Francesco Camarda,Milan,,,,0.0,0.0239,Fiorentina,19
+2026-12-14,1058514,Montrell Culbreath,Bayer 04 Leverkusen,,,,,0.002,Atalanta,2
+2026-12-14,1060087,Charalampos Kostoulas,Brighton & Hove Albion,,,,,0.002,Roma,3
+2026-12-14,1061282,Assane Diao,Como,,,9.0,3.0,0.0064,Milan,14
+2026-12-14,1061820,Lorenzo Venturino,Genoa,,,,0.0,0.0152,Sassuolo,19
 2026-12-14,1066206,Toni Fernández,Venezia,,,,0.0,,,0
-2026-12-14,1070979,Wael Mohya,Borussia Mönchengladbach,,,,,0.0017,Como,1
-2026-12-14,1071596,Dro Fernández,FC Barcelona,,,,,0.0026,Juventus,10
+2026-12-14,1070979,Wael Mohya,Borussia Mönchengladbach,,,,,0.0019,Como,2
+2026-12-14,1071596,Dro Fernández,FC Barcelona,,,,,0.0027,Roma,9
 2026-12-14,1073632,Vasilije Kostov,Red Star Belgrade,,,,,0.0012,Inter,1
-2026-12-14,1077175,Honest Ahanor,ha lasciato Atalanta,,,,,0.0213,Milan,17
+2026-12-14,1077175,Honest Ahanor,ha lasciato Atalanta,,,,,0.0225,Milan,17
 2026-12-14,1078784,Giulio Vinciati,Udinese,,,,0.0,,,0
 2026-12-14,1078812,Antonio Pirrò,Fiorentina,,,,0.0,,,0
 2026-12-14,1082581,Pedro Felipe,ha lasciato Juventus,,,,,0.0081,Frosinone,4
-2026-12-14,1082774,Amorim,FC Alverca,,,,,0.0043,Udinese,15
+2026-12-14,1082774,Amorim,FC Alverca,,,,,0.0048,Udinese,16
 2026-12-14,1084756,Plamen Penev,Lecce,,,,,,,0
-2026-12-14,1085031,Elia Plicco,ha lasciato Parma,,,,,0.0055,Frosinone,4
+2026-12-14,1085031,Elia Plicco,ha lasciato Parma,,,,,0.0056,Frosinone,4
 2026-12-14,1086258,Souza,Tottenham Hotspur,,,,,0.0019,Juventus,5
-2026-12-14,1086619,Giovanni Leoni,Liverpool FC,,,,,0.0144,Juventus,18
+2026-12-14,1086619,Giovanni Leoni,Liverpool FC,,,,,0.0146,Juventus,17
 2026-12-14,1087009,Abdou-Salam Konate,Parma,,,,,,,0
 2026-12-14,1088199,Arsène Kouassi,FC Lorient,,,,,0.0019,Udinese,2
-2026-12-14,1097113,Kaïl Boudache,OGC Nice,,,,,0.002,Sassuolo,1
-2026-12-14,1097139,Ayyoub Bouaddi,LOSC Lille,,,,,0.0028,Juventus,4
-2026-12-14,1099924,Yael Trepy,Cagliari,,,,0.0,0.0075,Monza,8
-2026-12-14,1103958,Prosper Peter,Angers SCO,,,,,0.0018,Fiorentina,8
+2026-12-14,1097113,Kaïl Boudache,OGC Nice,,,,,0.0021,Sassuolo,1
+2026-12-14,1097139,Ayyoub Bouaddi,LOSC Lille,,,,,0.003,Juventus,4
+2026-12-14,1099924,Yael Trepy,Cagliari,,,,0.0,0.0076,Monza,9
+2026-12-14,1103958,Prosper Peter,Angers SCO,,,,,0.0019,Udinese,9
 2026-12-14,1104206,Agustín Albarracín,ha lasciato Cagliari,,,,,0.0074,Monza,12
 2026-12-14,1105124,Elijah Scott,Lecce,,,,,,,0
-2026-12-14,1105532,Jorthy Mokio,Ajax Amsterdam,,,,,0.0029,Torino,2
-2026-12-14,1105541,Nathan De Cat,RSC Anderlecht,,,,,0.0022,Inter,1
-2026-12-14,1105547,Lucca Brughmans,KRC Genk,,,,,0.0012,Sassuolo,3
+2026-12-14,1105532,Jorthy Mokio,Ajax Amsterdam,,,,,0.003,Torino,2
+2026-12-14,1105541,Nathan De Cat,RSC Anderlecht,,,,,0.0024,Inter,1
+2026-12-14,1105547,Lucca Brughmans,KRC Genk,,,,,0.0012,Sassuolo,4
 2026-12-14,1105948,Mamedi Doucouré,Genoa,,,,,,,0
-2026-12-14,1107733,Harrison Armstrong,Everton FC,,,,,0.002,Napoli,5
-2026-12-14,1108466,Rio Ngumoha,Liverpool FC,,,,,0.0026,Juventus,3
+2026-12-14,1107733,Harrison Armstrong,Everton FC,,,,,0.002,Napoli,4
+2026-12-14,1108466,Rio Ngumoha,Liverpool FC,,,,,0.0027,Juventus,3
 2026-12-14,1110406,Ibrahim Osman,AJ Auxerre,,,,,0.002,Parma,1
 2026-12-14,1110645,Filipe Bordon,Lazio,,,,,,,0
-2026-12-14,1111063,Sean Steur,Ajax Amsterdam,,,,,0.0028,Torino,1
+2026-12-14,1111063,Sean Steur,Ajax Amsterdam,,,,,0.0029,Torino,1
 2026-12-14,1111589,El Hadji Malick Diouf,West Ham United,,,,,0.0019,Milan,3
-2026-12-14,1111663,Kingstone Mutandwa,SV Ried,,,,,0.0041,Cagliari,10
-2026-12-14,1111777,Sadibou Sané,FC Metz,,,,,0.0028,Udinese,1
-2026-12-14,1112449,Tiago Gabriel,Lecce,,,,,0.0123,Fiorentina,14
+2026-12-14,1111663,Kingstone Mutandwa,SV Ried,,,,,0.0041,Cagliari,7
+2026-12-14,1111777,Sadibou Sané,FC Metz,,,,,0.0029,Udinese,1
+2026-12-14,1112449,Tiago Gabriel,Lecce,,,,,0.013,Fiorentina,14
 2026-12-14,1118086,Sebastian Esposito,Lecce,,,,,,,0
-2026-12-14,1118347,Juan Arizala,Udinese,,,,,0.0069,Torino,15
-2026-12-14,1119453,Herba Guirassy,FC Nantes,,,,,0.0018,Lecce,1
-2026-12-14,1121298,Juma Bah,OGC Nice,,,,,0.0024,Sassuolo,1
+2026-12-14,1118347,Juan Arizala,Udinese,,,,,0.007,Torino,15
+2026-12-14,1119453,Herba Guirassy,FC Nantes,,,,,0.0019,Lecce,1
+2026-12-14,1119456,Louis Leroux,FC Nantes,,,,,0.0014,Lecce,1
+2026-12-14,1121298,Juma Bah,OGC Nice,,,,,0.0025,Sassuolo,1
 2026-12-14,1124104,Riccardo Radu,Juventus,,,,,,,0
 2026-12-14,1126888,Lamine Fanne,Venezia,,,,,,,0
-2026-12-14,1129198,Eivind Helland,Bologna,,,,,0.0079,Milan,15
-2026-12-14,1131161,Robinio Vaz,Olympique Marseille,,,,,0.0127,Juventus,18
-2026-12-14,1134251,Abdelhamid Ait Boudlal,Stade Rennais FC,,,,,0.0027,Genoa,1
-2026-12-14,1134304,Joseph Liteta,Cagliari,distorsione al ginocchio (collaterale e crociato),da definire,,,0.0091,Monza,10
+2026-12-14,1129198,Eivind Helland,Bologna,,,,,0.0081,Milan,15
+2026-12-14,1131161,Robinio Vaz,Olympique Marseille,,,,,0.0135,Juventus,18
+2026-12-14,1134251,Abdelhamid Ait Boudlal,Stade Rennais FC,,,,,0.0029,Genoa,2
+2026-12-14,1134304,Joseph Liteta,Cagliari,distorsione al ginocchio (collaterale e crociato),da definire,,,0.0093,Monza,9
 2026-12-14,1136279,Valeri Vladimirov,Milan,,,,,,,0
 2026-12-14,1136766,Zalán Kugyela,Torino,,,,,,,0
 2026-12-14,1141560,Kader Meïté,Stade Rennais FC,,,,,0.0024,Como,6
 2026-12-14,1143375,Foe Ondoa,Monza,,,,0.0,,,0
-2026-12-14,1144700,Matías Moreno,Venezia,,,,,0.0053,Genoa,2
+2026-12-14,1144700,Matías Moreno,Venezia,,,,,0.0056,Genoa,3
 2026-12-14,1148082,Kornel Lisman,Venezia,,,,0.0,,,0
-2026-12-14,1159864,Mariano Troilo,Parma,,,,,0.007,Genoa,11
+2026-12-14,1159864,Mariano Troilo,Parma,,,,,0.007,Genoa,10
 2026-12-14,1160814,Rayan Fofana,RC Lens,,,,,0.0019,Fiorentina,2
-2026-12-14,1161403,Nazar Domchak,Karpaty Lviv,,,,,0.0013,Venezia,7
+2026-12-14,1161403,Nazar Domchak,Karpaty Lviv,,,,,0.0013,Monza,7
 2026-12-14,1168024,Lorenzo Nyarko,Sassuolo,,,,,,,0
-2026-12-14,1170286,Darryl Bakola,Sassuolo,,,,0.0,0.0109,Monza,19
+2026-12-14,1170286,Darryl Bakola,Sassuolo,,,,0.0,0.0111,Monza,19
 2026-12-14,1172166,Franz-Ethan Meichtry,Genoa,,,,,,,0
 2026-12-14,1175298,Emanuele Lulli,Roma,,,,,,,0
 2026-12-14,1175410,Matías Pérez,ha lasciato Lecce,,,,,0.0033,Frosinone,1
 2026-12-14,1176345,Mahamadou Nagida,Stade Rennais FC,,,,,0.0026,Genoa,1
-2026-12-14,1178488,Idrissa Gueye,Udinese,operato alla caviglia,2027-01-25,5.0,1.0,0.0093,Torino,18
-2026-12-14,1178489,Alpha Touré,FC Metz,,,,,0.0031,Udinese,2
+2026-12-14,1178488,Idrissa Gueye,Udinese,operato alla caviglia,2027-01-25,5.0,1.0,0.0094,Torino,18
+2026-12-14,1178489,Alpha Touré,FC Metz,,,,,0.0033,Udinese,2
 2026-12-14,1178695,Kenny Quetant,Le Havre AC,,,,,0.0018,Parma,1
-2026-12-14,1185888,Ibrahim Mbaye,Paris Saint-Germain,,,,,0.0037,Roma,6
+2026-12-14,1185888,Ibrahim Mbaye,Paris Saint-Germain,,,,,0.0039,Roma,6
 2026-12-14,1185980,Matteo Pittarella,Milan,,,,,,,0
 2026-12-14,1186245,Víctor Valdepeñas,Fiorentina,muscolare,da definire,,,,,0
-2026-12-14,1187629,Max Dowman,Arsenal FC,,,,,0.0027,Roma,7
+2026-12-14,1187629,Max Dowman,Arsenal FC,,,,,0.0028,Roma,7
 2026-12-14,1187942,Khalis Merah,Olympique Lyon,,,,,0.0021,Como,5
 2026-12-14,1188619,Alessio Cacciamani,Torino,,,,0.0,,,0
 2026-12-14,1188667,Elia Spicuglia,Genoa,,,,0.0,,,0
-2026-12-14,1189172,Ruud Nijstad,FC Twente Enschede,,,,,0.0029,Parma,1
+2026-12-14,1189172,Ruud Nijstad,FC Twente Enschede,,,,,0.003,Parma,1
 2026-12-14,1190411,Jesús Rodríguez,Como,muscolare (secondo grado),2026-12-22,,0.0,0.0072,Milan,15
-2026-12-14,1191444,Dayann Methalie,FC Toulouse,,,,,0.0018,Bologna,9
-2026-12-14,1191520,Nils Zätterström,ha lasciato Genoa,,,,,0.0109,Venezia,6
+2026-12-14,1191444,Dayann Methalie,FC Toulouse,,,,,0.0019,Bologna,9
+2026-12-14,1191520,Nils Zätterström,ha lasciato Genoa,,,,,0.0111,Venezia,6
 2026-12-14,1200423,Rémi Himbert,Olympique Lyon,,,,,0.002,Sassuolo,2
 2026-12-14,1200427,Alexis Vossah,FC Toulouse,,,,,0.0023,Bologna,1
-2026-12-14,1210116,Abdoulaye Camara,ha lasciato Udinese,,,,,0.0057,Frosinone,4
-2026-12-14,1226357,Brian Madjo,FC Metz,,,,,0.0034,Udinese,9
-2026-12-14,1228231,Juan Rodríguez,Cagliari,,,,,0.0115,Napoli,16
-2026-12-14,1228317,Stephan Zagadou,Le Havre AC,,,,,0.0028,Parma,2
-2026-12-14,1230661,Mateus Mané,Wolverhampton Wanderers,,,,,0.0022,Como,6
+2026-12-14,1210116,Abdoulaye Camara,ha lasciato Udinese,,,,,0.0056,Frosinone,4
+2026-12-14,1226357,Brian Madjo,FC Metz,,,,,0.0035,Udinese,9
+2026-12-14,1228231,Juan Rodríguez,Cagliari,,,,,0.0121,Napoli,15
+2026-12-14,1228317,Stephan Zagadou,Le Havre AC,,,,,0.0029,Parma,2
+2026-12-14,1230661,Mateus Mané,Wolverhampton Wanderers,,,,,0.0022,Como,5
 2026-12-14,1231230,Thomás De Martis,Parma,,,,0.0,,,0
-2026-12-14,1231993,Adrian Lahdo,Como,,,,,0.0111,Sassuolo,18
+2026-12-14,1231993,Adrian Lahdo,Como,,,,,0.0113,Sassuolo,16
 2026-12-14,1241211,Rudy Matondo,AJ Auxerre,,,,,0.0022,Fiorentina,1
 2026-12-14,1251220,Antonio Arena,Roma,,,,0.0,,,0
-2026-12-14,1255744,Lushendry Martes,Sparta Rotterdam,,,,,0.0023,Sassuolo,3
-2026-12-14,1259706,Henrique Menke,ha lasciato Como,,,,,0.0099,Frosinone,13
-2026-12-14,1263687,Moncef Zekri,KV Mechelen,,,,,0.0018,Parma,2
+2026-12-14,1255744,Lushendry Martes,Sparta Rotterdam,,,,,0.0025,Sassuolo,3
+2026-12-14,1259706,Henrique Menke,ha lasciato Como,,,,,0.0101,Frosinone,13
+2026-12-14,1263687,Moncef Zekri,KV Mechelen,,,,,0.002,Parma,2
 2026-12-14,1279526,Christ Inao Oulaï,Fiorentina,,,,,,,0
 2026-12-14,1283311,Mikel Amondarain,Bologna,,,,,,,0
 2026-12-14,1283997,Diego León,Manchester United,,,,,0.0016,Monza,2
-2026-12-14,1297673,Believe Munongo,FC Metz,,,,,0.0042,Udinese,3
-2026-12-14,1300966,Branimir Mlacic,ha lasciato Udinese,,,,,0.0092,Torino,11
-2026-12-14,1301775,Jan Virgili,RCD Mallorca,,,,,0.0017,Lazio,1
-2026-12-14,1307004,Nathan Mbala,FC Metz,,,,,0.0032,Udinese,4
-2026-12-14,1315458,Fallou Cham,Hellas Verona,,,,,0.0047,Frosinone,5
+2026-12-14,1297673,Believe Munongo,FC Metz,,,,,0.0044,Udinese,3
+2026-12-14,1300966,Branimir Mlacic,ha lasciato Udinese,,,,,0.0094,Torino,11
+2026-12-14,1301775,Jan Virgili,RCD Mallorca,,,,,0.0018,Lazio,1
+2026-12-14,1307004,Nathan Mbala,FC Metz,,,,,0.0034,Udinese,4
+2026-12-14,1315458,Fallou Cham,Hellas Verona,,,,,0.0046,Frosinone,5
 2026-12-14,1321938,Rufai Mohammed,Venezia,,,,,,,0
 2026-12-14,1347762,Jadiel Pereira da Gama,PEC Zwolle,,,,,0.0018,Frosinone,1
 2026-12-14,1350481,Roberto Scaglione,Genoa,,,,0.0,,,0
 2026-12-14,1371019,Alessandro Mazzocchi,Parma,,,,,,,0
-2026-12-14,1371793,Paul Mendy,Cagliari,,,14.0,3.0,0.0103,Napoli,19
+2026-12-14,1371793,Paul Mendy,Cagliari,,,14.0,3.0,0.0108,Napoli,19
 2026-12-14,1433289,Riccardo Cassano,Como,,,,,,,0
