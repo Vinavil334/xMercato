@@ -79,6 +79,9 @@ jobs:
             > "$RUNNER_TEMP/suggerisci.txt"
           grep '^::notice::' "$RUNNER_TEMP/suggerisci.txt" || true
           grep -v '^::notice::' "$RUNNER_TEMP/suggerisci.txt" | tail -n 45 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Archivio settimanale degli osservati
+        if: steps.gate.outputs.go
+        run: uv run xmercato mercato settimana
       - name: Salva in main
         if: github.ref == 'refs/heads/main' && steps.gate.outputs.go
         run: |

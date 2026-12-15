@@ -195,3 +195,17 @@ def test_sottovalutati_page_lists_players():
     assert not at.exception
     if list(MARKET.glob("carriere_*.csv")):
         assert len(at.dataframe) == 1
+
+
+def test_osservati_page_keeps_the_list_in_the_link():
+    page = str(Path(APP).with_name("osservati.py"))
+    history = MARKET / "osservati_settimane.csv"
+    at = AppTest.from_file(page, default_timeout=60)
+    if history.exists():
+        ids = pd.read_csv(history).drop_duplicates("tm_id")["tm_id"].head(2).astype(int)
+        at.query_params["ids"] = ",".join(str(i) for i in ids)
+    at.run()
+    assert not at.exception
+    if history.exists():
+        assert at.multiselect[0].value == list(ids)
+        assert "Novità della settimana" in at.dataframe[0].value.columns

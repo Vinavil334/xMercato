@@ -714,6 +714,12 @@ def main() -> None:
             url_path="sottovalutati",
         ),
         st.Page(
+            str(Path(__file__).with_name("osservati.py")),
+            title="Osservati",
+            icon=":material/visibility:",
+            url_path="osservati",
+        ),
+        st.Page(
             str(Path(__file__).with_name("confronto.py")),
             title="Confronto",
             icon=":material/compare_arrows:",
