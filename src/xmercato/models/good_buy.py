@@ -96,6 +96,16 @@ def signings(
         frame["valore"] = _value_on(valuations, ids, day + pd.Timedelta(days=60))
         frame["valore_dopo"] = _value_on(valuations, ids, pd.Timestamp(f"{year + 2}-07-01"))
         frame["eta"] = ((day - ids.map(born)).dt.days / 365.25).to_numpy()
+        # Trend before the move: value a year earlier, and minutes two seasons before.
+        earlier = _value_on(valuations, ids, day - pd.Timedelta(days=305))
+        frame["tendenza_valore"] = np.log(
+            np.clip(frame["valore"].to_numpy(), 25_000, None) / np.clip(earlier, 25_000, None)
+        )
+        two = player_seasons[player_seasons["season"] == year - 2]
+        tot2 = two.groupby("player_id")[["minuti", "partite_club"]].sum()
+        frame["quota_due_prima"] = (
+            ids.map(tot2["minuti"] / (90 * tot2["partite_club"])).fillna(0).clip(0, 1).to_numpy()
+        )
         if national_games is not None:
             caps = national.before(national_games, ids, day)
             frame["nazionale"] = caps["nazionale"].to_numpy()
@@ -192,6 +202,9 @@ def design(df: pd.DataFrame) -> np.ndarray:
         fee = df["costo"].fillna(0)
         cols.append((fee > 0).astype(float))
         cols.append(np.log((fee + 25_000) / df["valore"].clip(lower=25_000)) * (fee > 0))
+    if "tendenza_valore" in df:
+        cols.append(df["tendenza_valore"].fillna(0).clip(-2, 2))
+        cols.append(df["quota_due_prima"])
     if "nazionale" in df:
         cols.append(np.log1p(df["nazionale"]))
         cols.append(np.log1p(df["nazionale_4anni"]))
@@ -271,7 +284,8 @@ BANDS = [(0.0, "bassa"), (0.35, "media"), (0.5, "alta")]
 def final_model(cases: pd.DataFrame, age_change: pd.Series) -> np.ndarray:
     """Coefficients from every permanent signing with a known outcome (the chosen variant)."""
     signed = cases[~cases["prestito"]].drop(
-        columns=["nazionale", "nazionale_4anni"], errors="ignore"
+        columns=["nazionale", "nazionale_4anni", "tendenza_valore", "quota_due_prima"],
+        errors="ignore",
     )
     y = label(signed, signed, age_change).to_numpy()
     return fit(design(signed), y)

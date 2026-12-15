@@ -332,13 +332,17 @@ def _buon_acquisto(args: argparse.Namespace) -> None:
     loans = cases["prestito"]
     print(f"di cui {int(loans.sum())} in prestito ({loans.mean():.0%})")
     # As for the value: the national-team history is a variant, not the default.
-    plain = cases.drop(columns=["nazionale", "nazionale_4anni"])
+    history_cols = ["tendenza_valore", "quota_due_prima"]
+    rich = cases.drop(columns=["nazionale", "nazionale_4anni"])
+    plain = rich.drop(columns=history_cols)
     base_cols = plain.drop(columns=["costo"])
     variants = {
         "come prima (tutti, senza costo)": (base_cols, train),
         "con nazionale": (cases.drop(columns=["costo"]), train),
         "solo definitivi": (base_cols[~loans], train),
         "solo definitivi + costo": (plain[~loans], train),
+        "solo definitivi + costo + tendenza": (rich[~loans], train),
+        "solo definitivi + costo + tendenza + nazionale": (cases[~loans], train),
         "solo definitivi + costo, ultime 4 estati": (
             plain[~loans],
             range(max(train.start, train.stop - 4), train.stop),
@@ -357,6 +361,11 @@ def _buon_acquisto(args: argparse.Namespace) -> None:
     # Each variant is checked on its own signings: compare it with its own role frequencies.
     summary["guadagno"] = summary["Brier per ruolo"] - summary["Brier"]
     best = summary["guadagno"].astype(float).idxmax()
+    for name, row in summary.iterrows():
+        print(
+            f"::notice::Buon acquisto, {name}: Brier {row['Brier']:.4f} "
+            f"(per ruolo {row['Brier per ruolo']:.4f}), AUC {row['AUC']:.3f}"
+        )
     table, calib, rates = details[best]
     with pd.option_context("display.width", 200):
         print(f"\nVerificato su {test.start}-{test.stop - 1} (addestrato sulle estati precedenti):")
