@@ -8,6 +8,7 @@ on both light and dark backgrounds.
 from __future__ import annotations
 
 from html import escape
+from pathlib import Path
 
 import streamlit as st
 
@@ -97,8 +98,43 @@ _CSS = """
 ACCENTS = {"neutro": "#3b82c4", "bene": "#0e8a5a", "male": "#c2413b", "attenzione": "#d08a17"}
 
 
+ROOT = Path(__file__).resolve().parents[2]
+DATA_FOLDERS = ("mercato", "previsioni", "rose", "difesa")
+_seen_version: list[float] = []
+
+
+def data_version(root: Path | None = None) -> float:
+    """Latest modification time of the data files the app reads."""
+    root = root or ROOT
+    times = [
+        p.stat().st_mtime
+        for folder in DATA_FOLDERS
+        if (root / folder).is_dir()
+        for p in (root / folder).iterdir()
+        if p.is_file()
+    ]
+    return max(times, default=0.0)
+
+
+def refresh_on_new_data() -> bool:
+    """Clear Streamlit's data cache when the data files changed since the last page run.
+
+    The deployed app picks up new commits without restarting, so a cache keyed on the
+    window name alone would keep serving last week's numbers. Returns True if cleared.
+    """
+    version = data_version()
+    if _seen_version and _seen_version[0] == version:
+        return False
+    cleared = bool(_seen_version)
+    if cleared:
+        st.cache_data.clear()
+    _seen_version[:] = [version]
+    return cleared
+
+
 def inject() -> None:
-    """Add the page CSS; call once per page run."""
+    """Add the page CSS and drop stale cached data; call once per page run."""
+    refresh_on_new_data()
     st.html(_CSS)
 
 
