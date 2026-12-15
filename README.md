@@ -11,9 +11,8 @@ xMercato vuole rispondere a tre domande collegate:
 I tre pezzi si alimentano a vicenda: le proiezioni dei giocatori cambiano la forza di una rosa, e la forza
 della rosa guida la classifica simulata. Così ogni acquisto suggerito si può valutare in punti attesi.
 
-> **Stato: prima versione.** Funzionano il simulatore della classifica e la pagina del mercato di gennaio
-> (fabbisogni e candidati, senza ancora la probabilità di *buon* acquisto). Le proiezioni dei giocatori
-> sono il prossimo passo. Vedi la [roadmap](docs/ROADMAP.md).
+> **Stato:** online su [xmercato.streamlit.app](https://xmercato.streamlit.app), aggiornato da solo
+> dopo ogni giornata. Vedi la [roadmap](docs/ROADMAP.md) e lo [studio dei modelli](docs/STUDIO.md).
 
 ## L'app
 
@@ -24,7 +23,15 @@ uv sync --extra dev
 uv run streamlit run app/streamlit_app.py
 ```
 
-Ha due pagine, **Classifica** e **Mercato** (sotto). Nella classifica si può:
+Si apre su una pagina iniziale; il menu in alto raccoglie le pagine in quattro sezioni:
+
+- **Campionato**: Classifica simulata, Previsioni della prossima giornata e loro verifica.
+- **Mercato**: Fabbisogni e candidati, Report squadra (anche come immagine), Simulatore, Sottovalutati.
+- **Giocatori**: scheda di un giocatore, Confronto sul radar, Osservati (lista nel link, novità della
+  settimana).
+- **Giochi**: Fai il DS (budget, mosse, una stagione intera), Indovina il giocatore, Squadra a budget.
+
+Nella classifica si può:
 
 - scegliere fino a che data usare i risultati, per rivedere il campionato com'era in quel momento;
 - rendere una squadra più o meno forte (gol fatti e gol subiti) e vedere come cambiano punti attesi e

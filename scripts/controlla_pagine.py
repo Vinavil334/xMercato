@@ -18,6 +18,7 @@ from playwright.sync_api import sync_playwright
 
 PAGES = [
     "",
+    "classifica",
     "mercato",
     "report?squadra=Juventus",
     "simulatore",
@@ -26,6 +27,9 @@ PAGES = [
     "osservati",
     "confronto",
     "previsioni",
+    "fai-il-ds",
+    "indovina",
+    "squadra-a-budget",
 ]
 SCREENS = {"desktop": {"width": 1400, "height": 1000}, "telefono": {"width": 390, "height": 844}}
 SETTLE_MS = 4000
@@ -39,7 +43,7 @@ def main(base: str, out: Path) -> int:
         for screen, size in SCREENS.items():
             page = browser.new_page(viewport=size)
             for path in PAGES:
-                name = (path.split("?")[0] or "classifica") + f"_{screen}"
+                name = (path.split("?")[0] or "inizio") + f"_{screen}"
                 start = time.time()
                 try:
                     page.goto(f"{base}/{path}", timeout=120_000)

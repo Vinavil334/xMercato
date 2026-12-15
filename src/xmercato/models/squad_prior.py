@@ -65,5 +65,16 @@ def current_values(squad: pd.DataFrame, usage: pd.DataFrame, canonical: set[str]
     from xmercato.models import lineups  # here: lineups needs the market code
 
     eleven = lineups.eleven_value(squad.dropna(subset=["slot"]), usage)
-    mapping = team_names.map_names(set(eleven.index), canonical)
+    mapping = map_some(set(eleven.index), canonical)
     return eleven.rename(index=mapping)[lambda v: v.index.isin(canonical)]
+
+
+def map_some(names: set[str], canonical: set[str]) -> dict[str, str]:
+    """``teams.map_names`` one name at a time, leaving out the names it cannot place."""
+    out = {}
+    for name in names:
+        try:
+            out.update(team_names.map_names({name}, canonical))
+        except ValueError:
+            continue
+    return out
