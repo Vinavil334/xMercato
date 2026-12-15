@@ -209,3 +209,14 @@ def test_osservati_page_keeps_the_list_in_the_link():
     if history.exists():
         assert at.multiselect[0].value == list(ids)
         assert "Novità della settimana" in at.dataframe[0].value.columns
+
+
+def test_report_page_has_needs_and_image():
+    page = str(Path(APP).with_name("report.py"))
+    at = AppTest.from_file(page, default_timeout=60)
+    at.query_params["squadra"] = "Juventus"
+    at.run()
+    assert not at.exception
+    if list(MARKET.glob("candidati_*.csv")):
+        assert at.selectbox[0].value == "Juventus"
+        assert len(at.subheader) >= 1
