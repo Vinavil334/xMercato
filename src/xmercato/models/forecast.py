@@ -13,7 +13,7 @@ from dataclasses import dataclass, replace
 
 import pandas as pd
 
-from xmercato.models import poisson
+from xmercato.models import poisson, squad_prior
 
 
 @dataclass(frozen=True)
@@ -27,6 +27,7 @@ class ModelConfig:
     xg_share: float = 0.0  # 0: fit on goals, 1: on xG, in between: a mix
     promoted_prior: tuple[float, float] | None = None  # (attack, defence) of new teams
     rho: float = 0.0  # Dixon-Coles low-score correction, estimated once on past seasons
+    value_prior: float = 0.0  # 0: shrink to the average; >0: to the eleven's value (squad_prior)
 
     def with_(self, **changes) -> ModelConfig:
         return replace(self, **changes)
@@ -41,6 +42,8 @@ GOALS = ModelConfig(
     shrinkage=4.0,
     promoted_prior=(-0.45, -0.45),
     rho=-0.058,  # Dixon-Coles, estimated on 2015-2019 (docs/STUDIO.md)
+    # Start from the eleven's value when one is given (chosen on 2015-2019, docs/STUDIO.md).
+    value_prior=0.4,
 )
 XG_MIX = GOALS.with_(name="storico, gol + xG", xg_share=0.5)
 CONFIGS = {"base": BASELINE, "gol": GOALS, "xg": XG_MIX}
@@ -78,8 +81,12 @@ def fit_as_of(
     as_of: pd.Timestamp,
     config: ModelConfig,
     teams: Iterable[str],
+    values: pd.Series | None = None,
 ) -> poisson.TeamStrengths:
     """Strengths of ``teams`` from matches played before ``as_of``.
+
+    ``values`` (value of each team's usual eleven, see :mod:`xmercato.models.squad_prior`)
+    sets where the teams start when ``config.value_prior`` is above zero.
 
     Uses ``season`` and the ``config.history_seasons`` before it. Teams of earlier
     seasons enter the fit (their matches tell us about the others) but are left out
@@ -102,6 +109,8 @@ def fit_as_of(
     if config.promoted_prior is not None:
         new = promoted_teams(history, season) | (set(teams) - set(window["home"]))
         prior = dict.fromkeys(new & set(teams), config.promoted_prior) if window.size else None
+    if config.value_prior and values is not None:
+        prior = {**(prior or {}), **squad_prior.prior(values, teams, config.value_prior)}
     fitted = poisson.fit(
         window,
         teams=everyone,

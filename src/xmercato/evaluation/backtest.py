@@ -15,7 +15,7 @@ from collections.abc import Iterable
 import numpy as np
 import pandas as pd
 
-from xmercato.models import poisson
+from xmercato.models import poisson, squad_prior
 from xmercato.models.forecast import BASELINE, GOALS, XG_MIX, ModelConfig, fit_as_of
 from xmercato.sim import season as season_sim
 
@@ -33,15 +33,25 @@ def _rates(strengths: poisson.TeamStrengths, matches: pd.DataFrame) -> tuple[np.
 # ------------------------------------------------------------------------ predictions
 
 
-def predict_season(history: pd.DataFrame, season: int, config: ModelConfig) -> pd.DataFrame:
-    """1X2 probabilities for every match of ``season``, each from a fit on earlier matches."""
+def predict_season(
+    history: pd.DataFrame,
+    season: int,
+    config: ModelConfig,
+    values: pd.DataFrame | None = None,
+) -> pd.DataFrame:
+    """1X2 probabilities for every match of ``season``, each from a fit on earlier matches.
+
+    ``values``: the elevens' values (``squad_prior.team_values``), for a ``value_prior``.
+    """
     matches = history[history["season"] == season].copy()
     teams = set(matches["home"]) | set(matches["away"])
     # Weeks run Tuesday to Monday, so a weekend round and its Monday games stay together.
     matches["week"] = matches["date"].dt.to_period("W-MON")
     out = []
     for _, week in matches.groupby("week", sort=True):
-        strengths = fit_as_of(history, season, week["date"].min(), config, teams)
+        day = week["date"].min()
+        known = squad_prior.values_as_of(values, day) if values is not None else None
+        strengths = fit_as_of(history, season, day, config, teams, known)
         lam_h, lam_a = _rates(strengths, week)
         probs = poisson.outcome_probabilities(lam_h, lam_a, rho=strengths.rho)
         out.append(
