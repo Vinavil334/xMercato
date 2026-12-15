@@ -42,14 +42,18 @@ def predict(
     fixtures: pd.DataFrame,
     now: pd.Timestamp,
     config: forecast.ModelConfig = forecast.GOALS,
+    values: pd.Series | None = None,
 ) -> pd.DataFrame:
-    """Probabilities for ``fixtures`` from the matches played before ``now``."""
+    """Probabilities for ``fixtures`` from the matches played before ``now``.
+
+    ``values``: value of each team's likely eleven, the model's starting point.
+    """
     current = history[history["season"] == season]
     canonical = set(current["home"]) | set(current["away"])
     mapping = team_names.map_names(set(fixtures["home"]) | set(fixtures["away"]), canonical)
     home, away = fixtures["home"].map(mapping), fixtures["away"].map(mapping)
     as_of = pd.Timestamp(now.tz_convert(None).normalize()) + pd.Timedelta(days=1)
-    strengths = forecast.fit_as_of(history, season, as_of, config, canonical)
+    strengths = forecast.fit_as_of(history, season, as_of, config, canonical, values)
     lam = np.array([strengths.expected_goals(h, a) for h, a in zip(home, away, strict=True)])
     probs = poisson.outcome_probabilities(lam[:, 0], lam[:, 1], rho=strengths.rho)
     return pd.DataFrame(

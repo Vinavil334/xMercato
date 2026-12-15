@@ -42,6 +42,8 @@ GOALS = ModelConfig(
     shrinkage=4.0,
     promoted_prior=(-0.45, -0.45),
     rho=-0.058,  # Dixon-Coles, estimated on 2015-2019 (docs/STUDIO.md)
+    # Start from the eleven's value when one is given (chosen on 2015-2019, docs/STUDIO.md).
+    value_prior=0.4,
 )
 XG_MIX = GOALS.with_(name="storico, gol + xG", xg_share=0.5)
 CONFIGS = {"base": BASELINE, "gol": GOALS, "xg": XG_MIX}

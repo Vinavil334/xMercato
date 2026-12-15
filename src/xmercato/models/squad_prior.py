@@ -54,3 +54,16 @@ def prior(values: pd.Series, teams, beta: float) -> dict[str, tuple[float, float
         return {}
     z = np.log(here / here.median())
     return {team: (beta * float(v), beta * float(v)) for team, v in z.items()}
+
+
+def current_values(squad: pd.DataFrame, usage: pd.DataFrame, canonical: set[str]) -> pd.Series:
+    """Value of each club's likely eleven today, from the squad lists, named as ``canonical``.
+
+    ``squad`` and ``usage`` are ``rosa_<tag>.csv`` and ``utilizzo_<tag>.csv`` of the market
+    page. Clubs whose name cannot be matched are left out.
+    """
+    from xmercato.models import lineups  # here: lineups needs the market code
+
+    eleven = lineups.eleven_value(squad.dropna(subset=["slot"]), usage)
+    mapping = team_names.map_names(set(eleven.index), canonical)
+    return eleven.rename(index=mapping)[lambda v: v.index.isin(canonical)]

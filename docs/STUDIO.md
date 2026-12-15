@@ -312,6 +312,26 @@ volta. Nel simulatore la correzione entra nell'estrazione dei risultati: i gol d
 distribuzione, quelli in trasferta dalla distribuzione dato il punteggio di casa, ognuno con il suo
 flusso di numeri casuali, così il confronto tra scenari resta pulito.
 
+#### Partenza dal valore dell'undici (15/12/2026)
+
+Il "passo successivo" indicato sopra: invece di partire dalla media del campionato, ogni squadra
+parte da un punto fissato dal valore di mercato del suo undici abituale (mediana delle ultime dieci
+formazioni), `beta × log(valore / mediana)` sia in attacco sia in difesa (`models/squad_prior.py`).
+`beta` scelto sul 2015-2019 tra 0,1 e 0,6: **0,4**. Verifica sul 2020-2025 (`uv run xmercato
+backtest --rosa data/mercato`, workflow *Verifica previsioni*):
+
+| Prove 2020–2025 | Log loss | Prime 10 giornate | Esito più probabile azzeccato |
+|---|---|---|---|
+| Quote dei bookmaker | **0,9624** | **0,9499** | **54,5%** |
+| Con il valore dell'undici, `beta` 0,4 (**usato per la prossima giornata**) | 0,9810 | 0,9763 | 53,6% |
+| Senza | 0,9832 | 0,9781 | 53,3% |
+
+Un guadagno piccolo, circa un decimo della distanza dai bookmaker, come Dixon-Coles. Il 59% di
+esiti azzeccati della pagina Previsioni è su poche giornate di questa stagione: sul lungo periodo
+modello e bookmaker stanno tra il 53 e il 55%. Per le previsioni di ogni giorno, dato che le
+formazioni di questa stagione non sono nei dati, l'undici è quello più probabile dalle rose
+della pagina Mercato (valori Transfermarkt), ricostruito con lo stesso calcolo del simulatore.
+
 #### Infortuni nella classifica
 
 Il modello stima la forza delle squadre dai risultati: un'assenza pesa solo quando si vede nei

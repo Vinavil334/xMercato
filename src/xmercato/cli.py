@@ -402,7 +402,7 @@ def _previsioni(args: argparse.Namespace) -> None:
     if todo.empty:
         print("Nessuna partita da giocare: niente previsioni nuove.")
     else:
-        new = predictions.predict(past, season, todo, now)
+        new = predictions.predict(past, season, todo, now, values=_eleven_values(past, season))
         new.to_csv(folder / "prossima_giornata.csv", index=False)
         archive = predictions.update_archive(archive, new, now)
         with pd.option_context("display.width", 160):
@@ -423,6 +423,24 @@ def _previsioni(args: argparse.Namespace) -> None:
             f"{kind}: {len(rows)} partite, esito più probabile azzeccato {hit:.0%}, "
             f"log loss {rows['log_loss'].mean():.4f} (bookmaker {rows['log_loss_book'].mean():.4f})"
         )
+
+
+def _eleven_values(past: pd.DataFrame, season: int) -> pd.Series | None:
+    """Value of each team's likely eleven from the latest market files, if there are any."""
+    folder = Path("mercato")
+    try:
+        tag = watchlist.latest_tag(folder)
+        squad = pd.read_csv(folder / f"rosa_{tag}.csv")
+        usage = pd.read_csv(folder / f"utilizzo_{tag}.csv")
+        current = past[past["season"] == season]
+        values = squad_prior.current_values(
+            squad, usage, set(current["home"]) | set(current["away"])
+        )
+    except (FileNotFoundError, ValueError) as error:
+        print(f"Senza il valore delle rose ({error}).")
+        return None
+    print(f"Valore degli undici dalle rose di {tag}: {len(values)} squadre.")
+    return values
 
 
 def _with_backfill(archive: pd.DataFrame | None, past: pd.DataFrame, season: int) -> pd.DataFrame:
@@ -507,7 +525,8 @@ def _backtest_rosa(args: argparse.Namespace) -> None:
     values = squad_prior.team_values(elevens, names, past)
     print(f"Undici con valore: {len(values)}, dal {values['date'].min():%Y-%m-%d}")
     betas = [float(b) for b in args.beta.split(",")]
-    configs = [forecast.GOALS] + [
+    plain = forecast.GOALS.with_(value_prior=0.0)
+    configs = [plain] + [
         forecast.GOALS.with_(name=f"gol + rosa {b:g}", value_prior=b) for b in betas
     ]
 
@@ -528,7 +547,7 @@ def _backtest_rosa(args: argparse.Namespace) -> None:
         print(choose.sort_values("log_loss").to_string(), end="\n\n")
         print(f"Migliore: {best}. Verifica su {args.da}-{args.a}:")
         print(test.sort_values("log_loss").to_string(), end="\n\n")
-    for model in dict.fromkeys([forecast.GOALS.name, best, "bookmaker"]):
+    for model in dict.fromkeys([plain.name, best, "bookmaker"]):
         row = test.loc[model]
         print(
             f"::notice::Previsioni {args.da}-{args.a}, {model}: log loss {row['log_loss']:.4f} "
