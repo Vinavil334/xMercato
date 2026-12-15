@@ -1,0 +1,52 @@
+name: Controllo pagine
+
+# Opens every page of the app in a real browser (desktop and phone) and fails if any shows
+# an error. Runs on pull requests that touch the app and every Monday on the latest data.
+# Screenshots and load times are kept as an artifact of the run.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11 6 * * 1"
+  pull_request:
+    paths:
+      - "app/**"
+      - "src/xmercato/**"
+      - "scripts/controlla_pagine.py"
+      - ".github/workflows/pagine.yml"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  pagine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --locked
+      - name: Browser
+        run: uv run --with playwright python -m playwright install --with-deps chromium
+      - name: Avvia l'app
+        run: |
+          uv run streamlit run app/streamlit_app.py --server.port 8501 --server.headless true \
+            > "$RUNNER_TEMP/streamlit.log" 2>&1 &
+          for i in $(seq 1 60); do curl -fs http://localhost:8501/_stcore/health && break; sleep 2; done
+      - name: Controlla le pagine
+        run: |
+          uv run --with playwright python scripts/controlla_pagine.py http://localhost:8501 pagine
+          cat pagine/esito.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Log dell'app
+        if: failure()
+        run: tail -n 100 "$RUNNER_TEMP/streamlit.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pagine
+          path: pagine/
+          retention-days: 14
