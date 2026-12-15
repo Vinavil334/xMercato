@@ -16,6 +16,7 @@ on:
     branches: [main]
     paths:
       - "rose/**"
+      - "difesa/**"
       - "src/xmercato/recommend/**"
       - "src/xmercato/models/projections.py"
       - ".github/workflows/aggiorna-mercato.yml"

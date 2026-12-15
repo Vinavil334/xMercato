@@ -38,9 +38,16 @@ from xmercato.features import (
     player_seasons,
     understat_seasons,
 )
-from xmercato.ingest import football_data, football_data_org, history, transfermarkt, understat
+from xmercato.ingest import (
+    api_football,
+    football_data,
+    football_data_org,
+    history,
+    transfermarkt,
+    understat,
+)
 from xmercato.models import aging, forecast, good_buy, league_factors, minutes, projections, value
-from xmercato.recommend import availability, careers, market, points, watchlist
+from xmercato.recommend import availability, careers, defense, market, points, watchlist
 from xmercato.recommend import candidates as candidates_mod
 from xmercato.recommend import data as market_data
 from xmercato.sim import race, season
@@ -601,6 +608,15 @@ def _mercato_suggerisci(args: argparse.Namespace) -> None:
         f"{check['errore_senza']:.3f} senza"
     )
     print(factors[factors["spostamenti"] >= 10].to_string(index=False), end="\n\n")
+    stats = Path(args.difesa) if args.difesa else None
+    if stats is not None and stats.exists():
+        table, check = defense.for_app(pd.read_csv(stats), data.players)
+        table.to_csv(out / f"difesa_{tag}.csv", index=False)
+        info["difesa"] = True
+        print(
+            f"::notice::Difesa: {check['abbinati']} giocatori su {check['giocatori']} di "
+            "API-Football abbinati a Transfermarkt"
+        )
     (out / f"info_{tag}.json").write_text(json.dumps(info, indent=2) + "\n")
     top = needs[needs["rango"] <= 2][["club", "slot", "punteggio", "motivo"]]
     with pd.option_context("display.width", 200, "display.max_colwidth", 120):
@@ -660,6 +676,28 @@ def _with_points(
         )
     )
     return out
+
+
+def _mercato_difesa(args: argparse.Namespace) -> None:
+    key = api_football.key_from_env()
+    if not key:
+        sys.exit(
+            f"Manca la variabile {api_football.KEY_VARIABLE}: chiave gratuita su "
+            "https://dashboard.api-football.com/register"
+        )
+    budget = args.richieste or api_football.DAILY_LIMIT
+    state = api_football.download(args.stagione, Path(args.out), key, budget=budget)
+    leagues = [
+        f"{api_football.LEAGUES[int(k)]} {v['pagina']}/{v['pagine']}"
+        for k, v in state.items()
+        if not k.startswith("_")
+    ]
+    print(
+        f"::notice::Difesa {args.stagione}: {state['_richieste']} richieste; "
+        + ("download completo" if state["_completo"] else "in corso")
+        + "; "
+        + ", ".join(leagues)
+    )
 
 
 def _mercato_settimana(args: argparse.Namespace) -> None:
@@ -944,6 +982,11 @@ def main(argv: list[str] | None = None) -> None:
         help="Hand-kept list of injured players (rose/indisponibili_*.csv)",
     )
     sug.add_argument(
+        "--difesa",
+        default="difesa/stagione_2025_26.csv",
+        help="Defensive stats (`xmercato mercato difesa`), if complete",
+    )
+    sug.add_argument(
         "--marcatori", help="Scorers (`xmercato mercato marcatori`): adds forwards' form"
     )
     sug.set_defaults(func=_mercato_suggerisci)
@@ -954,6 +997,14 @@ def main(argv: list[str] | None = None) -> None:
     nuovi.add_argument("--storico", default="data/storico/serie_a.csv")
     nuovi.add_argument("--cartella", default="mercato")
     nuovi.set_defaults(func=_mercato_nuovi_risultati)
+
+    dif = mercato_sub.add_parser(
+        "difesa", help="Carry on the download of defensive stats from API-Football (free plan)"
+    )
+    dif.add_argument("--stagione", type=int, default=2025, help="Start year of the season")
+    dif.add_argument("--out", default="difesa/stagione_2025_26.csv")
+    dif.add_argument("--richieste", type=int, default=None, help="Requests to spend at most")
+    dif.set_defaults(func=_mercato_difesa)
 
     week = mercato_sub.add_parser(
         "settimana", help="Add this week's snapshot of every player to the watchlist history"

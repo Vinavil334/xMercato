@@ -1,0 +1,62 @@
+name: Difesa
+
+# Every night: carries on the download of last season's player stats (tackles,
+# interceptions, duels, key passes) from API-Football, at most 95 requests a day (free
+# plan). Saves difesa/ on main and starts "Aggiorna mercato", which joins the numbers to
+# the Transfermarkt players for the radar. Needs the API_FOOTBALL_KEY secret; once the
+# download is complete the run does nothing.
+
+on:
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: difesa
+  cancel-in-progress: false
+
+jobs:
+  difesa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --locked
+      - name: Scarica
+        id: scarica
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          if [ -z "$API_FOOTBALL_KEY" ]; then
+            echo "::notice::Nessun secret API_FOOTBALL_KEY: niente misure difensive."
+            exit 0
+          fi
+          if [ -f difesa/stagione_2025_26.progresso.json ] && \
+             uv run python -c "import json,sys; s=json.load(open('difesa/stagione_2025_26.progresso.json')); sys.exit(0 if len(s)>=9 and all(v['pagina']>=v['pagine'] for v in s.values()) else 1)"; then
+            echo "::notice::Download già completo."
+            exit 0
+          fi
+          uv run xmercato mercato difesa
+          echo "go=1" >> "$GITHUB_OUTPUT"
+      - name: Salva in main
+        if: github.ref == 'refs/heads/main' && steps.scarica.outputs.go
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain -- difesa/)" ]; then
+            echo "Nessuna novità."; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add difesa/
+          git commit -m "Difesa: download API-Football del $(date -u +%d/%m/%Y)"
+          git pull --rebase origin main && git push
+          gh workflow run aggiorna-mercato.yml --ref main

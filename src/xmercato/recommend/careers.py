@@ -116,7 +116,12 @@ def similar(players: pd.DataFrame, tm_id: int, n: int = 8) -> pd.DataFrame:
     return pool.dropna(subset=["distanza"]).nsmallest(n, "distanza").reset_index()
 
 
-# What the radar shows for each role. Only what the data has: no tackles or saves.
+# What the radar shows for each role. Defensive axes come from API-Football when the
+# download is there (``mercato/difesa_<tag>.csv``); no saves for goalkeepers.
+DEFENSIVE = {
+    "recuperi90": "Contrasti+intercetti/90",
+    "duelli_vinti_pct": "Duelli vinti %",
+}
 OUTFIELD = {
     "quota_minuti": "Minuti",
     "quota_titolare": "Da titolare",
@@ -131,8 +136,10 @@ RADAR_AXES = {
     "DC": {"quota_minuti": "Minuti", "quota_titolare": "Da titolare", "gol90": "Gol/90",
            "assist90": "Assist/90", "valore": "Valore", "giovane": "Giovane"},
 }  # fmt: skip
-for _slot in ("TD", "TS", "CC"):
-    RADAR_AXES[_slot] = RADAR_AXES["DC"]
+RADAR_AXES["DC"] = {**RADAR_AXES["DC"], **DEFENSIVE}
+for _slot in ("TD", "TS"):
+    RADAR_AXES[_slot] = {**RADAR_AXES["DC"], "passaggi_chiave90": "Passaggi chiave/90"}
+RADAR_AXES["CC"] = {**RADAR_AXES["TD"]}
 for _slot in ("TRQ", "ALI", "ATT"):
     RADAR_AXES[_slot] = OUTFIELD
 
@@ -143,7 +150,8 @@ def percentiles(players: pd.DataFrame, ids: list[int], slot: str) -> pd.DataFram
     Long table: ``tm_id``, ``asse`` (label), ``percentile``, ``valore_asse`` (raw value).
     "Giovane" is the age percentile turned around. Missing values stay missing.
     """
-    axes = RADAR_AXES.get(slot, OUTFIELD)
+    wanted = RADAR_AXES.get(slot, OUTFIELD)
+    axes = {k: v for k, v in wanted.items() if k in players or k == "giovane"}
     pool = players[players["slot"] == slot].drop_duplicates("tm_id").set_index("tm_id")
     pool = pool.assign(giovane=-pool["eta"])
     everyone = players.drop_duplicates("tm_id").set_index("tm_id")
@@ -232,4 +240,9 @@ def app_players(folder: Path, tag: str) -> tuple[pd.DataFrame, pd.DataFrame]:
         )
     else:
         players["ga90_previsti"] = np.nan
+    extra = folder / f"difesa_{tag}.csv"
+    if extra.exists():
+        stats = pd.read_csv(extra).drop_duplicates("tm_id").set_index("tm_id")
+        for col in stats.columns:
+            players[col] = players["tm_id"].map(stats[col])
     return players, record
