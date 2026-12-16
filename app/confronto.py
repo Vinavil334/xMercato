@@ -127,8 +127,18 @@ if tag is None:
 players, _ = load(tag)
 players = players.sort_values(["giocatore", "club"], ignore_index=True)
 present = [s for s in SLOTS if s in set(players["slot"])]
+asked = [int(t) for t in st.query_params.get("ids", "").split(",") if t.strip().isdigit()]
+asked = [t for t in asked if t in set(players["tm_id"].astype(int))][:3]
+first_slot = players.set_index("tm_id").loc[asked[0], "slot"] if asked else "ATT"
+if isinstance(first_slot, pd.Series):
+    first_slot = first_slot.iloc[0]
 left, right = st.columns([1, 2])
-slot = left.selectbox("Ruolo", present, format_func=LABELS.get, index=present.index("ATT"))
+slot = left.selectbox(
+    "Ruolo",
+    present,
+    format_func=LABELS.get,
+    index=present.index(first_slot if first_slot in present else "ATT"),
+)
 pool = players[players["slot"] == slot]
 names = dict(
     zip(
@@ -141,6 +151,7 @@ picked = right.multiselect(
     "Giocatori (fino a tre)",
     [int(t) for t in names],
     format_func=names.get,
+    default=[t for t in asked if t in names],
     max_selections=3,
     placeholder="Scrivi un nome",
 )
