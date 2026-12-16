@@ -840,6 +840,7 @@ SECTIONS = {
         [
             ("classifica.py", "Classifica", ":material/leaderboard:", "classifica"),
             ("previsioni.py", "Previsioni", ":material/fact_check:", "previsioni"),
+            ("affidabilita.py", "Quanto ci azzecca", ":material/verified:", "quanto-ci-azzecca"),
         ],
     ),
     "Mercato": (
