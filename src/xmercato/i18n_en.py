@@ -419,6 +419,38 @@ EN: dict[str, str] = {
     "interceptions, duels and key passes. Value is not part of the comparison: it is only "
     "a filter. Numbers don't see everything (playing style, tactical role, character): "
     "this is a list to start watching matches from.",
+    # Scorers
+    "Marcatori": "Scorers",
+    "Chi segna nella prossima giornata": "Who scores in the next round",
+    "xMercato · Marcatori": "xMercato · Scorers",
+    "La prossima giornata non è ancora in calendario: torna tra qualche giorno.": "The next round is not in the calendar yet: come back in a few days.",
+    "La probabilità che ogni giocatore segni o faccia un assist, dai gol attesi della sua "
+    "squadra in quella partita e dal suo rendimento, tenendo conto di chi è infortunato.": "The chance that each player scores or assists, from his team's expected goals in "
+    "that match and his own output, accounting for injuries.",
+    "Giornata {n}": "Round {n}",
+    "{n} partite": "{n} matches",
+    "Il più probabile": "Most likely",
+    "{n}° più probabile": "No. {n} most likely",
+    "Tutte le partite": "All matches",
+    "{team} contro {x}": "{team} against {x}",
+    "Avversario": "Opponent",
+    "Segna": "Scores",
+    "Gol o assist": "Goal or assist",
+    "Titolare": "Starts",
+    "Probabilità di segnare almeno un gol": "Chance of scoring at least one goal",
+    "Probabilità di segnare o fare almeno un assist": "Chance of scoring or making at least one assist",
+    "Probabilità di fare almeno un assist": "Chance of making at least one assist",
+    "Probabilità di partire titolare: zero se infortunato o squalificato": "Chance of starting: zero if injured or suspended",
+    "{x} gol attesi": "{x} expected goals",
+    "Gol e assist ogni 90 minuti vengono dalla proiezione del giocatore (le sue stagioni in "
+    "Serie A, corrette per l'età) unita ai gol e assist di questa stagione, e si alzano o si "
+    "abbassano con i gol che la sua squadra dovrebbe segnare in quella partita rispetto al "
+    "solito. Chi entra dalla panchina segna anche lui ogni tanto: per le riserve i numeri sono "
+    "un po' bassi. I portieri non ci sono.": "Goals and assists per 90 minutes come from the player's projection (his Serie A "
+    "seasons, adjusted for age) combined with this season's goals and assists, and go up "
+    "or down with the goals his team should score in that match compared with usual. "
+    "Substitutes score now and then too: for bench players the numbers are a little low. "
+    "Goalkeepers are not included.",
 }
 
 

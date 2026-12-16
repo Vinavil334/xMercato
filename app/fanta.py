@@ -2,59 +2,23 @@
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
 from xmercato import app_style
-from xmercato.games import fanta
-from xmercato.models import squad_prior
-from xmercato.recommend import availability, careers
+from xmercato.games import fanta, fanta_inputs
+from xmercato.recommend import careers
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "mercato"
-NEXT = ROOT / "previsioni" / "prossima_giornata.csv"
 ROLE_NAMES = {"P": "Portieri", "D": "Difensori", "C": "Centrocampisti", "A": "Attaccanti"}
 
 
-@st.cache_data
-def load(tag: str) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
-    players, _ = careers.app_players(FOLDER, tag)
-    squad = pd.read_csv(FOLDER / f"rosa_{tag}.csv")
-    form_path = FOLDER / f"forma_attaccanti_{tag}.csv"
-    form = pd.read_csv(form_path) if form_path.exists() else None
-    teams_path = FOLDER / f"forma_squadre_{tag}.csv"
-    teams = pd.read_csv(teams_path).set_index("club") if teams_path.exists() else None
-    games = teams["partite"] if teams is not None else None
-    table = fanta.players_table(players, squad, form, games)
-    info_path = FOLDER / f"info_{tag}.json"
-    info = json.loads(info_path.read_text()) if info_path.exists() else {}
-    return table, teams, info
-
-
 @st.cache_data(ttl=3600)
-def next_round(clubs: tuple[str, ...]) -> pd.DataFrame:
-    if not NEXT.exists():
-        return pd.DataFrame()
-    games = pd.read_csv(NEXT)
-    kickoff = pd.to_datetime(games["utc"], utc=True)
-    games = games[kickoff > pd.Timestamp.now(tz="UTC") - pd.Timedelta(hours=3)]
-    names = squad_prior.map_some(set(games["home"]) | set(games["away"]), set(clubs))
-    games = games.assign(home=games["home"].map(names), away=games["away"].map(names))
-    return games.dropna(subset=["home", "away"]).reset_index(drop=True)
-
-
-def out_today(info: dict, games: pd.DataFrame) -> set[tuple[str, str]]:
-    path = info.get("indisponibili")
-    if not path or not (ROOT / path).exists() or games.empty:
-        return set()
-    absences = availability.read(ROOT / path)
-    day = pd.to_datetime(games["utc"], utc=True).min().tz_convert(None).normalize()
-    until = absences["rientro_stimato"].fillna(absences["aggiornato"] + pd.Timedelta(days=28))
-    still = absences[until > day]
-    return set(zip(still["club"], still["giocatore"], strict=True))
+def load_week(tag: str) -> fanta_inputs.Week:
+    return fanta_inputs.week(ROOT, tag)
 
 
 def player_frame(rows: pd.DataFrame, season: bool = False) -> pd.DataFrame:
@@ -106,10 +70,8 @@ tag = careers.latest_tag(FOLDER)
 if tag is None:
     st.error("Mancano i dati del mercato: arrivano col prossimo aggiornamento.")
     st.stop()
-table, teams, info = load(tag)
-games = next_round(tuple(sorted(set(table["club"]))))
-usual = teams["gol_fatti"] / teams["partite"] if teams is not None else pd.Series(dtype=float)
-points = fanta.match_points(table, games, usual, out_today(info, games)) if len(games) else None
+week = load_week(tag)
+table, teams, games, points = week.table, week.teams, week.games, week.points
 
 lineup, best, auction = st.tabs(["La tua formazione", "I migliori della giornata", "Asta"])
 

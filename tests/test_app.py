@@ -454,3 +454,16 @@ def test_pages_switch_to_english_from_the_link(monkeypatch):
     page = " ".join(h.proto.body for h in at.get("html"))
     assert "Predictions put to the test" in page
     assert "Le previsioni alla prova" not in page
+
+
+def test_marcatori_page_lists_likely_scorers():
+    if not (Path(APP).parents[1] / "previsioni" / "prossima_giornata.csv").exists():
+        pytest.skip("no next matchday")
+    st.cache_data.clear()
+    at = AppTest.from_file(str(Path(APP).with_name("marcatori.py")), default_timeout=60).run()
+    assert not at.exception
+    if at.dataframe:
+        assert "Segna" in at.dataframe[0].value.columns
+        at.selectbox[0].select_index(1).run()
+        assert not at.exception
+        assert len(at.dataframe) == 2

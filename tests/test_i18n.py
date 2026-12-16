@@ -10,7 +10,7 @@ from xmercato.i18n_en import EN
 APP = Path(__file__).resolve().parents[1] / "app"
 TRANSLATED = [
     "streamlit_app.py", "classifica.py", "previsioni.py", "affidabilita.py", "giocatore.py",
-    "sostituto.py", "confronto.py",
+    "sostituto.py", "confronto.py", "marcatori.py",
 ]  # fmt: skip
 PLACEHOLDER = re.compile(r"{\w*}")
 
