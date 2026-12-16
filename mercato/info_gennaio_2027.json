@@ -5,6 +5,7 @@
   "risultati_al": "2026-12-14",
   "indisponibili_al": "2026-12-11",
   "indisponibili": "rose/indisponibili_2026_27.csv",
+  "operazioni": true,
   "proiezioni": true,
   "carriere": true
 }

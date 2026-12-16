@@ -174,13 +174,6 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 110923,2023,Juventus FC,Serie A,3,3,225,38,0,0,4.0,3.0
 110923,2024,Juventus FC,Serie A,5,5,450,38,0,0,3.0,2.5
 110923,2025,Juventus FC,Serie A,9,9,765,38,0,0,2.5,2.0
-111873,2019,Arsenal FC,Premier League,9,8,770,38,0,0,2.0,2.8
-111873,2020,Aston Villa,Premier League,38,38,3420,38,0,0,8.0,30.0
-111873,2021,Aston Villa,Premier League,36,36,3240,38,0,0,35.0,28.0
-111873,2022,Aston Villa,Premier League,36,36,3140,38,0,0,28.0,28.0
-111873,2023,Aston Villa,Premier League,34,34,3015,38,0,0,28.0,28.0
-111873,2024,Aston Villa,Premier League,37,37,3195,38,0,0,28.0,20.0
-111873,2025,Aston Villa,Premier League,32,32,2835,38,0,1,20.0,12.0
 118689,2019,Associazione Sportiva Roma,Serie A,24,18,1548,38,1,3,15.0,14.5
 118689,2020,Associazione Sportiva Roma,Serie A,27,25,2128,38,2,5,14.5,26.0
 118689,2021,Associazione Sportiva Roma,Serie A,3,2,129,38,0,0,26.0,20.0
@@ -241,13 +234,6 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 129674,2022,US Sassuolo,Serie A,31,29,2672,38,0,1,5.0,4.5
 129674,2023,US Sassuolo,Serie A,25,24,2085,38,0,6,4.5,3.5
 129674,2025,Levante UD,Liga,37,37,3173,38,1,4,2.4,2.0
-131075,2019,Società Sportiva Lazio S.p.A.,Serie A,36,36,3166,38,2,2,12.0,12.0
-131075,2020,Società Sportiva Lazio S.p.A.,Serie A,32,32,2815,38,0,1,12.0,10.0
-131075,2021,Società Sportiva Lazio S.p.A.,Serie A,30,29,2537,38,4,1,10.0,4.0
-131075,2022,Inter Milan,Serie A,31,25,2420,38,0,1,4.0,4.0
-131075,2023,Inter Milan,Serie A,29,26,2386,38,3,1,4.0,3.5
-131075,2024,Inter Milan,Serie A,23,20,1709,38,0,1,3.5,3.0
-131075,2025,Inter Milan,Serie A,18,15,1379,38,0,0,3.0,2.0
 133179,2019,Atalanta BC,Serie A,35,29,2717,38,2,5,24.0,19.0
 133179,2020,Atalanta BC,Serie A,35,33,3022,38,1,1,19.0,23.0
 133179,2021,Atalanta BC,Serie A,30,28,2548,38,3,0,23.0,17.0
@@ -421,15 +407,6 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 182913,2024,Olympique Marseille,Ligue 1,29,27,2483,34,9,5,35.0,25.0
 182913,2025,Olympique Marseille,Ligue 1,1,1,90,34,0,0,25.0,18.0
 182913,2025,AC Milan,Serie A,29,28,2550,38,6,5,25.0,18.0
-182932,2019,SV Werder Bremen,Bundesliga,33,33,2941,34,7,6,22.0,12.0
-182932,2020,SV Werder Bremen,Bundesliga,3,3,225,34,0,0,12.0,17.0
-182932,2020,Ajax Amsterdam,Olanda,29,27,2209,34,12,3,12.0,17.0
-182932,2021,Ajax Amsterdam,Olanda,31,18,1797,34,9,0,17.0,14.0
-182932,2022,Ajax Amsterdam,Olanda,33,21,2046,34,8,3,14.0,10.0
-182932,2023,Ajax Amsterdam,Olanda,2,0,59,34,1,0,10.0,4.0
-182932,2023,Inter Milan,Serie A,13,1,196,38,0,0,10.0,4.0
-182932,2024,Ajax Amsterdam,Olanda,31,24,2182,34,8,2,4.0,3.5
-182932,2025,Ajax Amsterdam,Olanda,29,21,1787,34,6,2,3.5,2.0
 184892,2019,Olympique Marseille,Ligue 1,2,0,20,28,0,0,45.0,32.0
 184892,2020,Olympique Marseille,Ligue 1,36,33,2750,38,8,8,32.0,17.0
 184892,2022,Udinese Calcio,Serie A,16,5,542,38,0,0,12.0,3.5
@@ -459,11 +436,6 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 186590,2023,Manchester City,Premier League,16,12,1064,38,1,0,40.0,38.0
 186590,2024,Manchester City,Premier League,11,6,545,38,2,0,38.0,25.0
 186590,2025,Manchester City,Premier League,9,5,439,38,0,0,25.0,12.0
-191056,2022,RC Lens,Ligue 1,37,37,3330,38,0,0,2.5,13.0
-191056,2023,RC Lens,Ligue 1,33,33,2970,34,0,0,13.0,15.0
-191056,2024,RC Lens,Ligue 1,15,15,1350,34,0,0,15.0,12.0
-191056,2024,Stade Rennais FC,Ligue 1,17,17,1530,34,0,0,15.0,12.0
-191056,2025,Stade Rennais FC,Ligue 1,32,32,2880,34,0,0,12.0,7.0
 191891,2019,SSC Napoli,Serie A,26,19,1749,38,11,0,40.0,32.0
 191891,2020,Olympique Marseille,Ligue 1,15,14,1225,38,9,1,32.0,22.0
 191891,2021,Olympique Marseille,Ligue 1,23,15,1419,38,7,2,22.0,16.0
@@ -996,11 +968,6 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 265088,2023,Juventus FC,Serie A,36,34,3011,38,1,4,30.0,28.0
 265088,2024,Juventus FC,Serie A,36,34,2833,38,2,2,28.0,30.0
 265088,2025,Juventus FC,Serie A,36,36,3005,38,1,2,30.0,25.0
-267160,2022,RC Lens,Ligue 1,8,0,94,38,0,0,9.0,5.0
-267160,2023,Antalyaspor,Turchia,33,33,2927,38,16,2,5.0,6.0
-267160,2024,FC Midtjylland,Superliga,15,11,998,22,7,0,6.0,6.0
-267160,2025,FC Midtjylland,Superliga,3,2,209,22,1,0,6.0,3.5
-267160,2025,Udinese Calcio,Serie A,25,6,911,38,3,0,6.0,3.5
 268429,2022,Udinese Calcio,Serie A,37,28,2349,38,5,6,2.5,10.0
 268429,2023,Udinese Calcio,Serie A,29,21,1990,38,1,3,10.0,8.0
 268429,2024,Udinese Calcio,Serie A,36,31,2328,38,2,4,8.0,8.5
@@ -2318,6 +2285,12 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 390304,2023,Bologna Football Club 1909,Serie A,6,6,536,38,0,0,0.45,1.0
 390304,2024,Bologna Football Club 1909,Serie A,12,11,1055,38,0,0,1.0,1.5
 390304,2025,Bologna Football Club 1909,Serie A,17,16,1469,38,0,0,1.5,1.8
+390638,2021,ACF Fiorentina,Serie A,14,8,751,38,2,2,8.0,14.0
+390638,2022,ACF Fiorentina,Serie A,28,15,1427,38,8,2,14.0,20.0
+390638,2023,SL Benfica,Portogallo,28,13,1329,34,6,2,20.0,14.0
+390638,2024,S. A. F. Botafogo,Campeonato Brasileiro Serie A,0,16,0,38,0,0,14.0,10.0
+390638,2024,SL Benfica,Portogallo,21,2,362,34,2,0,14.0,10.0
+390638,2025,S. A. F. Botafogo,Campeonato Brasileiro Serie A,0,15,0,17,0,0,10.0,9.0
 391065,2019,US Sassuolo,Serie A,31,20,1571,38,4,1,14.0,13.5
 391065,2020,US Sassuolo,Serie A,35,20,1790,38,5,3,13.5,20.0
 391065,2021,US Sassuolo,Serie A,31,21,1781,38,7,4,20.0,22.0
@@ -2653,12 +2626,6 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 424042,2023,Atlético de Madrid,Liga,30,19,1858,38,2,3,35.0,28.0
 424042,2024,Atlético de Madrid,Liga,30,17,1581,38,0,3,28.0,20.0
 424042,2025,Atlético de Madrid,Liga,26,13,1321,38,2,2,20.0,15.0
-425334,2020,Aston Villa,Premier League,28,28,2378,38,0,2,4.8,22.0
-425334,2021,Aston Villa,Premier League,38,38,3380,38,4,3,22.0,25.0
-425334,2022,Aston Villa,Premier League,26,20,1821,38,0,1,25.0,25.0
-425334,2023,Aston Villa,Premier League,29,23,2143,38,2,2,25.0,28.0
-425334,2024,Aston Villa,Premier League,27,24,2077,38,1,1,28.0,25.0
-425334,2025,Aston Villa,Premier League,35,34,3022,38,3,3,25.0,22.0
 425918,2021,Spezia Calcio,Serie A,22,21,1963,38,0,0,0.4,3.0
 425918,2022,Arsenal FC,Premier League,7,5,427,38,1,0,3.0,25.0
 425918,2022,Spezia Calcio,Serie A,17,17,1447,38,0,0,3.0,25.0
@@ -2780,6 +2747,12 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 435772,2023,Atalanta BC,Serie A,35,25,2042,38,10,8,22.0,34.0
 435772,2024,Atalanta BC,Serie A,36,25,2080,38,7,8,34.0,35.0
 435772,2025,Atalanta BC,Serie A,31,26,2190,38,3,5,35.0,30.0
+439072,2021,Associazione Sportiva Roma,Serie A,26,18,1564,38,0,1,5.0,7.5
+439072,2022,Associazione Sportiva Roma,Serie A,3,1,54,38,0,0,7.5,8.0
+439072,2022,AFC Bournemouth,Premier League,12,5,455,38,2,0,7.5,8.0
+439072,2023,US Sassuolo,Serie A,15,13,1020,38,0,3,8.0,8.0
+439072,2024,Clube de Regatas do Flamengo,Campeonato Brasileiro Serie A,0,2,0,38,0,0,10.0,7.0
+439072,2025,Club Atlético River Plate,Torneo Apertura,0,5,0,16,0,0,7.0,3.5
 439292,2021,Bologna Football Club 1909,Serie A,4,0,35,38,0,0,0.5,1.3
 439292,2021,SC Heerenveen,Olanda,13,13,1006,34,6,1,0.5,1.3
 439292,2022,SC Heerenveen,Olanda,33,30,2615,34,16,1,1.3,6.0
@@ -2952,10 +2925,6 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 461019,2022,AC Monza,Serie A,31,14,1391,38,0,2,2.5,2.3
 461019,2023,AC Monza,Serie A,35,22,2016,38,0,2,2.3,3.5
 461019,2024,AC Monza,Serie A,21,18,1476,38,3,0,3.5,2.8
-461496,2022,US Lecce,Serie A,35,34,2964,38,0,4,6.5,15.0
-461496,2023,Sporting CP,Portogallo,30,28,2200,34,3,2,15.0,40.0
-461496,2024,Sporting CP,Portogallo,28,26,2222,34,2,2,40.0,50.0
-461496,2025,Sporting CP,Portogallo,27,26,2325,34,3,4,50.0,45.0
 461943,2020,Sporting CP,Portogallo,21,6,682,34,0,1,0.48,5.0
 461943,2021,Sporting CP,Portogallo,26,5,764,34,2,1,5.0,7.0
 461943,2023,Sporting CP,Portogallo,28,10,1018,34,3,2,5.0,8.0
@@ -3175,6 +3144,13 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 486046,2025,RB Leipzig,Bundesliga,12,11,1051,34,0,0,8.0,15.0
 486604,2024,Liverpool FC,Premier League,1,0,11,38,0,0,5.0,4.0
 486604,2025,Ajax Amsterdam,Olanda,19,19,1710,34,0,0,4.0,5.0
+486624,2019,Atalanta BC,Serie A,7,1,185,38,0,2,5.0,11.0
+486624,2019,Bologna Football Club 1909,Serie A,18,14,1353,38,9,3,5.0,11.0
+486624,2020,Bologna Football Club 1909,Serie A,38,34,2934,38,8,10,11.0,20.0
+486624,2021,Bologna Football Club 1909,Serie A,34,25,2147,38,6,7,20.0,18.0
+486624,2022,Bologna Football Club 1909,Serie A,32,26,1969,38,3,8,18.0,11.0
+486624,2024,Al-Taawoun Football Club,Saudi Pro League,0,29,0,34,0,0,8.0,6.5
+486624,2025,Al-Taawoun Football Club,Saudi Pro League,0,5,0,34,0,0,6.5,6.0
 487465,2019,Wolverhampton Wanderers,Premier League,29,9,927,38,3,3,2.5,11.5
 487465,2020,Wolverhampton Wanderers,Premier League,31,30,2560,38,5,6,15.0,35.0
 487465,2021,Wolverhampton Wanderers,Premier League,13,5,464,38,1,1,35.0,32.0
@@ -3243,10 +3219,6 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 491693,2024,Udinese Calcio,Serie A,2,2,180,38,0,0,13.0,13.0
 491693,2024,FC Porto,Portogallo,25,24,2073,34,1,2,13.0,13.0
 491693,2025,FC Porto,Portogallo,6,4,373,34,1,0,13.0,12.0
-491705,2019,Sint-Truidense VV,Belgio,12,7,697,29,1,6,3.0,2.3
-491705,2020,Sint-Truidense VV,Belgio,31,17,1522,34,2,3,2.3,1.2
-491705,2024,Club Atlético River Plate,Torneo Apertura,0,5,0,12,0,0,5.0,6.0
-491705,2025,Club Atlético River Plate,Torneo Apertura,0,10,0,16,0,0,6.0,5.0
 492319,2020,Juventus FC,Serie A,0,0,0,38,0,0,0.6,0.6
 492319,2021,Juventus FC,Serie A,0,0,0,38,0,0,0.6,1.0
 492319,2022,Sporting CP,Portogallo,3,3,270,34,0,0,1.0,2.5
@@ -3315,11 +3287,6 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 503075,2023,Atalanta BC,Serie A,16,9,930,38,0,1,6.0,20.0
 503075,2024,Atalanta BC,Serie A,30,27,2325,38,0,0,20.0,30.0
 503075,2025,Atalanta BC,Serie A,28,20,1965,38,1,0,30.0,22.0
-503482,2021,Fenerbahce,Turchia,31,31,2674,38,1,0,2.0,14.0
-503482,2022,SSC Napoli,Serie A,35,35,3054,38,2,2,14.0,60.0
-503482,2023,Bayern Munich,Bundesliga,25,22,1972,34,1,2,60.0,45.0
-503482,2024,Bayern Munich,Bundesliga,27,27,2289,34,2,0,45.0,40.0
-503482,2025,Bayern Munich,Bundesliga,25,19,1605,34,1,1,40.0,20.0
 503638,2019,PSV Eindhoven,Olanda,22,20,1783,26,3,6,7.0,20.0
 503638,2020,PSV Eindhoven,Olanda,22,13,1074,34,3,2,20.0,12.0
 503638,2021,UC Sampdoria,Serie A,0,0,0,38,0,0,12.0,5.0
@@ -4041,15 +4008,6 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 600041,2024,Cagliari Calcio,Serie A,20,9,922,38,0,3,0.5,2.8
 600041,2025,Cagliari Calcio,Serie A,12,4,408,38,2,1,2.8,2.5
 600936,2025,US Sassuolo,Serie A,14,1,200,38,0,0,2.0,1.8
-601883,2019,Sporting CP,Portogallo,10,9,722,34,0,0,,
-601883,2020,Sporting CP,Portogallo,31,12,1259,34,3,2,,5.0
-601883,2021,Sporting CP,Portogallo,33,31,2569,34,3,2,5.0,35.0
-601883,2022,Sporting CP,Portogallo,2,2,180,34,1,1,35.0,45.0
-601883,2022,Wolverhampton Wanderers,Premier League,34,30,2478,38,1,1,35.0,45.0
-601883,2023,Wolverhampton Wanderers,Premier League,2,2,180,38,0,0,45.0,50.0
-601883,2023,Manchester City,Premier League,17,7,654,38,0,2,45.0,50.0
-601883,2024,Manchester City,Premier League,26,19,1672,38,1,6,50.0,35.0
-601883,2025,Manchester City,Premier League,34,32,2865,38,1,7,35.0,50.0
 602124,2020,ACF Fiorentina,Serie A,0,0,0,38,0,0,,0.12
 602124,2021,ACF Fiorentina,Serie A,0,0,0,38,0,0,0.12,0.35
 602124,2022,ACF Fiorentina,Serie A,7,2,150,38,0,0,0.35,0.8
@@ -4396,6 +4354,15 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 659520,2023,Olympique Marseille,Ligue 1,5,1,110,34,0,0,0.15,0.5
 659520,2024,Olympique Marseille,Ligue 1,15,5,379,34,1,0,0.5,5.0
 659520,2025,Olympique Marseille,Ligue 1,20,5,588,34,0,4,5.0,8.0
+659542,2020,Montpellier HSC,Ligue 1,18,3,544,38,3,1,,5.0
+659542,2021,Montpellier HSC,Ligue 1,33,21,1766,38,10,2,5.0,12.0
+659542,2022,Montpellier HSC,Ligue 1,33,29,2531,38,19,6,12.0,35.0
+659542,2023,Montpellier HSC,Ligue 1,1,0,13,34,0,0,35.0,35.0
+659542,2023,RC Lens,Ligue 1,27,20,1703,34,9,3,35.0,35.0
+659542,2024,Eintracht Frankfurt,Bundesliga,8,1,191,34,0,0,35.0,22.0
+659542,2024,Olympique Marseille,Ligue 1,13,7,575,34,3,1,35.0,22.0
+659542,2025,Eintracht Frankfurt,Bundesliga,10,3,320,34,0,1,22.0,18.0
+659542,2025,OGC Nice,Ligue 1,14,11,929,34,5,1,22.0,18.0
 659648,2021,US Sassuolo,Serie A,0,0,0,38,0,0,,0.12
 659648,2022,US Sassuolo,Serie A,0,0,0,38,0,0,0.12,0.15
 659648,2025,US Sassuolo,Serie A,1,0,7,38,0,0,0.6,0.6
@@ -4459,6 +4426,14 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 670096,2021,Venezia FC,Serie A,20,6,671,38,0,0,1.0,2.5
 670096,2024,Olympique Lyon,Ligue 1,25,13,1229,34,1,0,7.0,6.0
 670096,2025,Olympique Lyon,Ligue 1,29,22,1954,34,1,0,6.0,10.0
+670717,2020,Sporting CP,Portogallo,1,0,6,34,0,0,,
+670717,2021,Sporting CP,Portogallo,0,1,0,34,0,0,,1.0
+670717,2022,Sporting CP,Portogallo,4,3,203,34,0,0,1.0,2.0
+670717,2023,Sporting CP,Portogallo,4,0,29,34,0,0,2.0,3.5
+670717,2023,GD Chaves,Portogallo,14,13,1167,34,0,0,2.0,3.5
+670717,2024,Sporting CP,Portogallo,2,0,16,34,0,0,3.5,20.0
+670717,2024,UD Las Palmas,Liga,27,25,1952,38,1,0,3.5,20.0
+670717,2025,Chelsea FC,Premier League,3,0,26,38,0,0,20.0,15.0
 670845,2023,Manchester United,Premier League,4,1,68,38,0,1,,2.0
 670845,2024,AC Monza,Serie A,9,1,217,38,0,0,2.0,2.0
 670858,2021,Chelsea FC,Premier League,0,0,0,38,0,0,,
@@ -4501,6 +4476,11 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 682032,2023,Udinese Calcio,Serie A,1,0,9,38,0,0,1.8,1.6
 682032,2024,Yverdon Sport FC,Super League,0,24,0,34,0,0,1.6,1.8
 682032,2025,Zulte Waregem,Belgio,24,10,1233,30,5,1,1.8,2.5
+683620,2021,Feyenoord Rotterdam,Olanda,0,0,0,34,0,0,,1.0
+683620,2022,Feyenoord Rotterdam,Olanda,3,0,17,34,0,0,1.0,1.0
+683620,2023,Feyenoord Rotterdam,Olanda,8,3,229,34,1,1,1.0,6.0
+683620,2024,Feyenoord Rotterdam,Olanda,29,25,1995,34,3,6,6.0,18.0
+683620,2025,Brentford FC,Premier League,1,1,45,38,0,0,18.0,15.0
 686965,2022,Hellas Verona,Serie A,11,3,439,38,0,0,0.8,2.5
 686965,2023,Hellas Verona,Serie A,22,17,1498,38,0,0,2.5,3.5
 686965,2024,Juventus FC,Serie A,7,6,460,38,0,1,3.5,9.0
@@ -4789,10 +4769,6 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 749552,2024,Como 1907,Serie A,28,20,1649,38,1,4,2.5,4.5
 749552,2025,US Sassuolo,Serie A,28,8,976,38,2,2,4.5,4.5
 750878,2025,Paris FC,Ligue 1,12,12,1080,34,0,0,5.0,5.0
-750904,2022,OGC Nice,Ligue 1,0,0,0,38,0,0,,0.1
-750904,2023,OGC Nice,Ligue 1,13,3,399,34,1,2,0.1,3.0
-750904,2024,OGC Nice,Ligue 1,22,7,766,34,1,0,3.0,2.5
-750904,2025,OGC Nice,Ligue 1,27,14,1365,34,3,2,2.5,7.0
 766412,2021,FC Lorient,Ligue 1,4,0,57,38,0,0,,0.4
 766412,2022,FC Lorient,Ligue 1,27,15,1448,38,2,2,0.4,3.0
 766412,2023,FC Lorient,Ligue 1,26,15,1512,34,0,2,3.0,2.0
@@ -4866,14 +4842,14 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 805714,2025,Villarreal CF,Liga,32,27,2478,38,0,0,25.0,25.0
 805886,2024,US Lecce,Serie A,19,16,1388,38,0,0,0.9,2.0
 805886,2025,US Lecce,Serie A,7,1,191,38,0,0,2.0,1.5
+808348,2022,Zulte Waregem,Belgio,10,4,384,34,1,0,0.35,0.6
+808348,2024,Rapid Vienna,Bundesliga,0,15,0,28,0,0,1.2,6.0
+808348,2025,Rapid Vienna,Bundesliga,0,3,0,32,0,0,6.0,40.0
+808348,2025,RC Lens,Ligue 1,29,27,2327,34,3,4,6.0,40.0
 810092,2022,Paris Saint-Germain,Ligue 1,26,8,917,38,2,0,,20.0
 810092,2023,Paris Saint-Germain,Ligue 1,26,21,1962,34,2,3,20.0,60.0
 810092,2024,Paris Saint-Germain,Ligue 1,29,23,2052,34,1,2,60.0,55.0
 810092,2025,Paris Saint-Germain,Ligue 1,32,27,2454,34,3,4,55.0,80.0
-810411,2021,FC Lorient,Ligue 1,0,0,0,38,0,0,,0.2
-810411,2022,FC Lorient,Ligue 1,0,0,0,38,0,0,0.2,1.5
-810411,2023,FC Lorient,Ligue 1,3,3,167,34,0,0,1.5,1.0
-810411,2025,FC Lorient,Ligue 1,28,22,1772,34,10,5,3.5,15.0
 810909,2023,AS Monaco,Ligue 1,1,0,6,34,0,0,,0.1
 810909,2024,AS Monaco,Ligue 1,8,0,110,34,0,0,0.1,0.5
 810909,2025,AS Monaco,Ligue 1,2,0,58,34,0,0,0.5,3.5
@@ -5090,8 +5066,6 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 897505,2024,OFK Beograd,Super Liga Srbije,0,7,0,30,0,0,0.5,2.0
 897505,2024,Red Star Belgrade,Super Liga Srbije,0,0,0,30,0,0,0.5,2.0
 897505,2025,VfB Stuttgart,Bundesliga,3,0,37,34,0,0,2.0,3.5
-897510,2024,FK Cukaricki,Super Liga Srbije,0,17,0,30,0,0,1.7,6.0
-897510,2025,RSC Anderlecht,Belgio,22,13,1130,30,5,2,6.0,10.0
 898812,2024,Inter Milan,Serie A,0,0,0,38,0,0,0.2,0.8
 898812,2025,Inter Milan,Serie A,0,0,0,38,0,0,0.8,0.9
 900909,2021,Bayern Munich,Bundesliga,4,0,35,34,0,0,,2.0
@@ -5114,8 +5088,6 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 904802,2023,Ajax Amsterdam,Olanda,33,33,2962,34,1,2,5.0,30.0
 904802,2024,Ajax Amsterdam,Olanda,31,30,2592,34,2,6,30.0,35.0
 904802,2025,Chelsea FC,Premier League,22,12,1143,38,0,0,35.0,40.0
-905011,2022,Hertha BSC,Bundesliga,2,0,70,34,1,0,,0.6
-905011,2025,Bayer 04 Leverkusen,Bundesliga,28,20,1854,34,3,5,12.0,45.0
 906160,2023,FC Empoli,Serie A,0,0,0,38,0,0,0.12,0.3
 906160,2024,FC Empoli,Serie A,33,29,2547,38,0,1,0.3,8.0
 906160,2025,Udinese Calcio,Serie A,8,4,422,38,0,0,8.0,3.5
@@ -5168,8 +5140,6 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 926952,2024,Manchester United,Premier League,12,10,843,38,0,0,12.0,25.0
 926952,2024,US Lecce,Serie A,21,21,1842,38,3,1,12.0,25.0
 926952,2025,Manchester United,Premier League,26,15,1445,38,4,4,25.0,35.0
-927970,2024,FC Nordsjaelland,Superliga,5,5,423,22,0,0,,1.0
-927970,2025,FC Nordsjaelland,Superliga,17,16,1381,22,1,2,1.0,4.5
 928592,2024,Sparta Rotterdam,Olanda,26,24,2175,34,0,0,,2.5
 928592,2025,Sparta Rotterdam,Olanda,33,33,2970,34,0,1,2.5,5.0
 929494,2023,US Salernitana 1919,Serie A,25,11,1058,38,1,1,0.5,1.8
@@ -5247,6 +5217,9 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 948294,2023,Real Madrid,Liga,4,0,19,38,0,0,2.0,10.0
 948294,2024,Como 1907,Serie A,35,30,2695,38,6,9,10.0,35.0
 948294,2025,Como 1907,Serie A,35,33,2886,38,12,7,35.0,80.0
+950091,2022,Panthessalonikios Athlitikos Omilos Konstantinoupoliton,Super League 1,2,0,24,26,1,0,,0.6
+950091,2023,Panthessalonikios Athlitikos Omilos Konstantinoupoliton,Super League 1,15,3,279,26,3,1,0.6,1.8
+950091,2025,Brighton & Hove Albion,Premier League,9,1,132,38,1,1,22.0,18.0
 950393,2024,Grêmio Foot-Ball Porto Alegrense,Campeonato Brasileiro Serie A,0,0,0,38,0,0,,0.3
 950393,2025,Grêmio Foot-Ball Porto Alegrense,Campeonato Brasileiro Serie A,0,13,0,18,0,0,0.3,6.0
 950593,2024,Udinese Calcio,Serie A,2,0,14,38,0,0,6.5,3.2
@@ -5337,8 +5310,6 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 986288,2024,Angers SCO,Ligue 1,7,3,322,34,0,0,0.1,0.8
 986288,2025,Fenerbahce,Turchia,12,7,645,34,2,0,0.8,18.0
 986288,2025,Angers SCO,Ligue 1,19,14,1164,34,4,0,0.8,18.0
-987370,2024,Feyenoord Rotterdam,Olanda,0,0,0,34,0,0,,
-987370,2025,Feyenoord Rotterdam,Olanda,15,8,745,34,0,0,,5.0
 988964,2024,AC Milan,Serie A,1,1,62,38,0,0,,
 988987,2024,Inter Milan,Serie A,0,0,0,38,0,0,,1.5
 988987,2025,Inter Milan,Serie A,1,0,16,38,0,0,1.5,1.5
@@ -5364,6 +5335,8 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 993645,2024,AC Monza,Serie A,8,5,445,38,0,0,0.5,4.0
 993645,2025,Club Estudiantes de La Plata,Torneo Apertura,0,10,0,16,0,0,4.0,6.0
 993645,2025,Inter Milan,Serie A,0,0,0,38,0,0,4.0,6.0
+996897,2024,Brighton & Hove Albion,Premier League,16,4,511,38,1,1,8.0,14.0
+996897,2025,Brighton & Hove Albion,Premier League,32,26,2139,38,5,1,14.0,25.0
 997478,2025,Cagliari Calcio,Serie A,1,0,6,38,0,0,,1.0
 997903,2022,FC Volendam,Olanda,1,0,5,34,0,0,,0.02
 997903,2023,Feyenoord Rotterdam,Olanda,0,0,0,34,0,0,0.02,0.8
@@ -5396,6 +5369,8 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 1009633,2023,Udinese Calcio,Serie A,0,0,0,38,0,0,,1.0
 1009633,2024,Udinese Calcio,Serie A,0,0,0,38,0,0,1.0,1.0
 1009633,2025,Udinese Calcio,Serie A,0,0,0,38,0,0,1.0,1.0
+1009658,2024,AFC Bournemouth,Premier League,3,0,9,38,0,0,2.0,8.0
+1009658,2025,AFC Bournemouth,Premier League,3,0,34,38,0,0,8.0,8.0
 1011131,2023,Fulham FC,Premier League,0,0,0,38,0,0,,0.2
 1011131,2024,Fulham FC,Premier League,8,1,127,38,0,0,0.2,1.0
 1011131,2025,Fulham FC,Premier League,32,15,1304,38,1,2,1.0,25.0
@@ -5448,6 +5423,10 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 1048013,2025,Cagliari Calcio,Serie A,0,0,0,38,0,0,,
 1053208,2024,Paris Saint-Germain,Ligue 1,0,0,0,34,0,0,,
 1053208,2025,Paris Saint-Germain,Ligue 1,10,3,354,34,1,1,,8.0
+1055220,2022,Real Madrid,Liga,0,0,0,38,0,0,,
+1055220,2023,Real Madrid,Liga,0,0,0,38,0,0,,
+1055220,2024,Real Madrid,Liga,1,1,90,38,0,0,,0.4
+1055220,2025,Real Madrid,Liga,0,0,0,38,0,0,0.4,3.0
 1056993,2024,Sociedade Esportiva Palmeiras,Campeonato Brasileiro Serie A,0,9,0,38,0,0,30.0,60.0
 1056993,2025,Chelsea FC,Premier League,22,12,846,38,2,2,60.0,80.0
 1057316,2024,Club Atlético River Plate,Torneo Apertura,0,4,0,12,0,0,10.0,30.0
@@ -5537,8 +5516,6 @@ tm_id,stagione,club,campionato,partite,titolare,minuti,partite_club,gol,assist,v
 1118347,2025,Udinese Calcio,Serie A,10,1,183,38,0,0,0.35,3.5
 1119453,2024,FC Nantes,Ligue 1,19,2,337,34,2,0,,1.0
 1119453,2025,FC Nantes,Ligue 1,20,9,819,34,2,1,1.0,7.0
-1119456,2024,FC Nantes,Ligue 1,16,8,813,34,2,1,,4.0
-1119456,2025,FC Nantes,Ligue 1,23,16,1444,34,1,1,4.0,10.0
 1121298,2024,RC Lens,Ligue 1,10,8,686,34,0,0,,6.0
 1121298,2024,Real Valladolid CF,Liga,12,10,863,38,0,0,,6.0
 1121298,2025,OGC Nice,Ligue 1,26,22,1954,34,0,0,6.0,10.0
