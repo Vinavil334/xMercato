@@ -750,8 +750,9 @@ SECTIONS = {
         ],
     ),
     "Giochi": (
-        "Mettiti alla prova con i dati veri della Serie A.",
+        "Fantacalcio e sfide con i dati veri della Serie A.",
         [
+            ("fanta.py", "Fantacalcio", ":material/sports_soccer:", "fantacalcio"),
             ("gioco_ds.py", "Fai il DS", ":material/work:", "fai-il-ds"),
             ("gioco_indovina.py", "Indovina il giocatore", ":material/quiz:", "indovina"),
             ("gioco_xi.py", "Squadra a budget", ":material/payments:", "squadra-a-budget"),
