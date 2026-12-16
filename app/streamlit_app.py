@@ -741,9 +741,10 @@ SECTIONS = {
         ],
     ),
     "Giocatori": (
-        "Schede, confronti e la tua lista di osservati.",
+        "Schede, sostituti, confronti e la tua lista di osservati.",
         [
             ("giocatore.py", "Cerca un giocatore", ":material/person_search:", "giocatori"),
+            ("sostituto.py", "Trova il sostituto", ":material/find_replace:", "sostituto"),
             ("confronto.py", "Confronto", ":material/compare_arrows:", "confronto"),
             ("osservati.py", "Osservati", ":material/visibility:", "osservati"),
         ],

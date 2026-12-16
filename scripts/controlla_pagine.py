@@ -27,6 +27,8 @@ PAGES = [
     "sottovalutati",
     "osservati",
     "confronto",
+    "sostituto",
+    "sostituto?id=406625",
     "previsioni",
     "fai-il-ds",
     "indovina",

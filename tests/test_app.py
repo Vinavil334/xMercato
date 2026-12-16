@@ -356,3 +356,35 @@ def test_mercato_live_page_lists_the_deals():
         if made:
             path.unlink()
             st.cache_data.clear()
+
+
+def test_sostituto_page_lists_cheaper_players_like_him():
+    from xmercato.recommend import careers
+
+    tag = careers.latest_tag(MARKET)
+    if tag is None:
+        pytest.skip("no market files")
+    players, _ = careers.app_players(MARKET, tag)
+    tm_id = int(players.sort_values("valore").iloc[-1]["tm_id"])
+    at = AppTest.from_file(str(Path(APP).with_name("sostituto.py")), default_timeout=60)
+    at.query_params["id"] = str(tm_id)
+    at.run()
+    assert not at.exception
+    shown = at.dataframe[0].value
+    assert len(shown) > 0
+    assert "Somiglianza" in shown.columns
+
+
+def test_confronto_page_takes_players_from_the_link():
+    from xmercato.recommend import careers
+
+    tag = careers.latest_tag(MARKET)
+    if tag is None:
+        pytest.skip("no market files")
+    players, _ = careers.app_players(MARKET, tag)
+    two = players[players["slot"] == "CC"].drop_duplicates("tm_id")["tm_id"].head(2).astype(int)
+    at = AppTest.from_file(str(Path(APP).with_name("confronto.py")), default_timeout=60)
+    at.query_params["ids"] = ",".join(str(t) for t in two)
+    at.run()
+    assert not at.exception
+    assert at.multiselect[0].value == list(two)
