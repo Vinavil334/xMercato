@@ -15,6 +15,16 @@ from pathlib import Path
 import pandas as pd
 
 SERIE_A_URL = "https://www.football-data.co.uk/mmz4281/{season}/I1.csv"
+FIXTURES_URL = "https://www.football-data.co.uk/fixtures.csv"  # upcoming matches, all leagues
+LEAGUE_URL = "https://www.football-data.co.uk/mmz4281/{season}/{code}.csv"
+# Key -> (name, football-data.co.uk code, teams relegated directly).
+LEAGUES = {
+    "serie-a": ("Serie A", "I1", 3),
+    "premier": ("Premier League", "E0", 3),
+    "liga": ("Liga", "SP1", 3),
+    "bundesliga": ("Bundesliga", "D1", 2),
+    "ligue-1": ("Ligue 1", "F1", 2),
+}
 SAMPLE_SEASON = Path(__file__).resolve().parents[1] / "samples" / "serie_a_2025_26.csv"
 
 _COLUMNS = {
@@ -24,6 +34,12 @@ _COLUMNS = {
     "FTHG": "home_goals",
     "FTAG": "away_goals",
 }
+
+
+def league_url(code: str, season_start: int) -> str:
+    """URL of a league's file (``code`` as in ``LEAGUES``) for the season starting then."""
+    yy = season_start % 100
+    return LEAGUE_URL.format(season=f"{yy:02d}{(yy + 1) % 100:02d}", code=code)
 
 
 def serie_a_url(season_start: int) -> str:
@@ -98,3 +114,19 @@ def _clean(df: pd.DataFrame) -> pd.DataFrame:
     df["away"] = df["away"].str.strip()
     df[["home_goals", "away_goals"]] = df[["home_goals", "away_goals"]].astype(int)
     return df
+
+
+def load_fixtures(source: str | Path, code: str) -> pd.DataFrame:
+    """Upcoming matches of one league (``Div`` = ``code``) from football-data.co.uk's
+    fixtures file: ``date``, ``home``, ``away`` (``time`` too, when given)."""
+    raw = _read_csv(source)
+    raw = raw[raw["Div"].astype(str).str.strip() == code]
+    out = pd.DataFrame(
+        {
+            "date": _parse_dates(raw["Date"]) if len(raw) else pd.Series(dtype="datetime64[ns]"),
+            "home": raw["HomeTeam"].astype(str).str.strip(),
+            "away": raw["AwayTeam"].astype(str).str.strip(),
+            "time": raw["Time"].astype(str).str.strip() if "Time" in raw else "",
+        }
+    )
+    return out.sort_values("date", kind="stable").reset_index(drop=True)

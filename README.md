@@ -25,7 +25,7 @@ uv run streamlit run app/streamlit_app.py
 
 Si apre su una pagina iniziale; il menu in alto raccoglie le pagine in quattro sezioni:
 
-- **Campionato**: Classifica simulata, Previsioni della prossima giornata (con i titolari
+- **Campionato**: Classifica simulata (Serie A, Premier League, Liga, Bundesliga, Ligue 1), Previsioni della prossima giornata (con i titolari
   indisponibili) e loro verifica.
 - **Mercato**: Mercato live (operazioni ufficiali valutate), Fabbisogni e candidati, Report squadra (anche come immagine), Simulatore, Sottovalutati.
 - **Giocatori**: scheda di un giocatore, Trova il sostituto, Confronto sul radar, Osservati (lista nel link, novità della

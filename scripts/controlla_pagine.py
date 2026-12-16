@@ -19,6 +19,7 @@ from playwright.sync_api import sync_playwright
 PAGES = [
     "",
     "classifica",
+    "classifica?campionato=premier",
     "mercato-live",
     "mercato",
     "report?squadra=Juventus",
