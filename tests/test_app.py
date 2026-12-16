@@ -436,3 +436,9 @@ def test_other_leagues_are_simulated_too(monkeypatch):
     assert "Titolo" in table.columns and len(table) == 20
     heads = " ".join(h.value for h in at.subheader)
     assert "Prossima giornata" not in heads and "Prossime partite" in heads
+
+
+def test_quanto_ci_azzecca_page_shows_calibration_and_past_tests():
+    at = AppTest.from_file(str(Path(APP).with_name("affidabilita.py")), default_timeout=60).run()
+    assert not at.exception
+    assert sum("Riferimento" in m.value for m in at.markdown) >= 5
