@@ -30,6 +30,7 @@ PAGES = [
     "sostituto",
     "sostituto?id=406625",
     "previsioni",
+    "fantacalcio",
     "fai-il-ds",
     "indovina",
     "squadra-a-budget",

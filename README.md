@@ -25,11 +25,12 @@ uv run streamlit run app/streamlit_app.py
 
 Si apre su una pagina iniziale; il menu in alto raccoglie le pagine in quattro sezioni:
 
-- **Campionato**: Classifica simulata, Previsioni della prossima giornata e loro verifica.
-- **Mercato**: Fabbisogni e candidati, Report squadra (anche come immagine), Simulatore, Sottovalutati.
-- **Giocatori**: scheda di un giocatore, Confronto sul radar, Osservati (lista nel link, novità della
+- **Campionato**: Classifica simulata, Previsioni della prossima giornata (con i titolari
+  indisponibili) e loro verifica.
+- **Mercato**: Mercato live (operazioni ufficiali valutate), Fabbisogni e candidati, Report squadra (anche come immagine), Simulatore, Sottovalutati.
+- **Giocatori**: scheda di un giocatore, Trova il sostituto, Confronto sul radar, Osservati (lista nel link, novità della
   settimana).
-- **Giochi**: Fai il DS (budget, mosse, una stagione intera), Indovina il giocatore, Squadra a budget.
+- **Giochi**: Fantacalcio (formazione della giornata, migliori per ruolo, prezzi d'asta), Fai il DS (budget, mosse, una stagione intera), Indovina il giocatore, Squadra a budget.
 
 Nella classifica si può:
 

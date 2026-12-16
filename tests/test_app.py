@@ -389,3 +389,19 @@ def test_confronto_page_takes_players_from_the_link():
     at.run()
     assert not at.exception
     assert at.multiselect[0].value == list(two)
+
+
+def test_fantacalcio_page_builds_a_lineup():
+    from xmercato.recommend import careers
+
+    tag = careers.latest_tag(MARKET)
+    if tag is None:
+        pytest.skip("no market files")
+    squad = pd.read_csv(MARKET / f"rosa_{tag}.csv").dropna(subset=["tm_id"])
+    ids = squad.groupby("slot").head(3)["tm_id"].astype(int).tolist()
+    at = AppTest.from_file(str(Path(APP).with_name("fanta.py")), default_timeout=60)
+    at.query_params["rosa"] = ",".join(str(i) for i in ids)
+    at.run()
+    assert not at.exception
+    assert len(at.tabs) == 3
+    assert len(at.dataframe) >= 1  # at least the auction list
