@@ -73,7 +73,9 @@ if tag is None:
 week = load_week(tag)
 table, teams, games, points = week.table, week.teams, week.games, week.points
 
-lineup, best, auction = st.tabs(["La tua formazione", "I migliori della giornata", "Asta"])
+lineup, advice, best, auction = st.tabs(
+    ["La tua formazione", "Consigli della settimana", "I migliori della giornata", "Asta"]
+)
 
 with lineup:
     if points is None:
@@ -123,6 +125,72 @@ with lineup:
             missing = [names[p] for p in mine if p not in set(points["tm_id"].astype(int))]
             if missing:
                 st.caption("Senza partita in questa giornata: " + ", ".join(missing))
+
+TIP_TITLES = {
+    "schiera": ("Da schierare", "I fantapunti attesi più alti tra chi è disponibile."),
+    "sorpresa": (
+        "Le sorprese",
+        "Di solito non tra i primi del ruolo, ma questa settimana hanno una partita più "
+        "favorevole del solito.",
+    ),
+    "evita": (
+        "Da evitare",
+        "Di solito tra i primi del ruolo, ma questa settimana rendono meno: partita difficile, "
+        "infortunio o squalifica.",
+    ),
+}
+
+
+def tip_frame(rows: pd.DataFrame) -> pd.DataFrame:
+    why = rows["avversario"].where(~rows["indisponibile"], "indisponibile")
+    return pd.DataFrame(
+        {
+            "Giocatore": rows["giocatore"],
+            "Squadra": rows["club"],
+            "Avversario": why,
+            "Atteso": rows["atteso"],
+            "Rispetto al solito": rows["differenza"],
+        }
+    )
+
+
+with advice:
+    if points is None:
+        st.info("La prossima giornata non è ancora in calendario: torna tra qualche giorno.")
+    else:
+        role = st.segmented_control(
+            "Ruolo", fanta.ROLES, format_func=ROLE_NAMES.get, default="A", key="consigli_ruolo"
+        )
+        tips = fanta.tips(points[points["ruolo_fanta"] == (role or "A")], n=5)
+        for kind in fanta.TIPS:
+            title, note = TIP_TITLES[kind]
+            box = st.container(border=True)
+            box.markdown(f"**{title}**")
+            box.caption(note)
+            rows = tips[tips["consiglio"] == kind]
+            if rows.empty:
+                box.caption("Nessuno questa settimana.")
+                continue
+            box.dataframe(
+                tip_frame(rows),
+                hide_index=True,
+                width="stretch",
+                column_config={
+                    "Atteso": st.column_config.NumberColumn(
+                        format="%.1f", help="Fantapunti attesi in questa giornata"
+                    ),
+                    "Rispetto al solito": st.column_config.NumberColumn(
+                        format="%+.1f",
+                        help="Differenza dai fantapunti di una sua partita normale",
+                    ),
+                },
+            )
+        st.caption(
+            "Una partita normale: i gol che la sua squadra segna (o subisce, per i portieri) in "
+            "media in questa stagione e la sua solita probabilità di giocare. La differenza "
+            "viene dall'avversario, da casa o trasferta e dagli assenti, anche quelli della "
+            "sua squadra."
+        )
 
 with best:
     if points is None:
