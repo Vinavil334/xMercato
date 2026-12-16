@@ -47,7 +47,7 @@ import streamlit as st  # noqa: E402
 
 from xmercato import app_style  # noqa: E402
 from xmercato.ingest import football_data  # noqa: E402
-from xmercato.models import forecast, lineups  # noqa: E402
+from xmercato.models import forecast, lineups, poisson  # noqa: E402
 from xmercato.recommend import availability  # noqa: E402
 from xmercato.recommend.market import NeedParts  # noqa: E402
 from xmercato.sim import season  # noqa: E402
@@ -76,8 +76,72 @@ def current_season_start(today: date) -> int:
 
 
 @st.cache_data(ttl=3600, show_spinner="Scarico i risultati…")
-def load_online(season_start: int) -> pd.DataFrame:
-    return football_data.load_results(football_data.serie_a_url(season_start))
+def load_online(season_start: int, code: str = "I1") -> pd.DataFrame:
+    return football_data.load_results(football_data.league_url(code, season_start))
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def load_fixtures(code: str) -> pd.DataFrame:
+    try:
+        return football_data.load_fixtures(football_data.FIXTURES_URL, code)
+    except Exception:  # network down or file changed: no upcoming matches shown
+        return pd.DataFrame(columns=["date", "home", "away", "time"])
+
+
+@st.cache_data(show_spinner=False)
+def upcoming(
+    results: pd.DataFrame,
+    previous: tuple[tuple[int, pd.DataFrame], ...],
+    season_start: int,
+    model: str,
+    teams: tuple[str, ...],
+    fixtures: pd.DataFrame,
+) -> pd.DataFrame:
+    """1X2 of the fixtures, from the same fitted strengths as the simulation."""
+    past = forecast.stack({**dict(previous), season_start: results})
+    as_of = results["date"].max() + pd.Timedelta(days=1)
+    strengths = forecast.fit_as_of(past, season_start, as_of, forecast.CONFIGS[model], teams)
+    known = set(strengths.teams)
+    games = fixtures[fixtures["home"].isin(known) & fixtures["away"].isin(known)]
+    if games.empty:
+        return games
+    lam = np.array(
+        [strengths.expected_goals(h, a) for h, a in zip(games["home"], games["away"], strict=True)]
+    )
+    p = poisson.outcome_probabilities(lam[:, 0], lam[:, 1], rho=strengths.rho)
+    return games.assign(
+        p_home=p[:, 0], p_draw=p[:, 1], p_away=p[:, 2], gol_casa=lam[:, 0], gol_trasferta=lam[:, 1]
+    )
+
+
+def show_upcoming(games: pd.DataFrame) -> None:
+    """Next matches of a league other than Serie A, computed in the page."""
+    if games.empty:
+        return
+    table = pd.DataFrame(
+        {
+            "Quando": (
+                games["date"].dt.strftime("%d/%m") + " " + games["time"].fillna("")
+            ).str.strip(),
+            "Partita": games["home"] + " – " + games["away"],
+            "1": 100 * games["p_home"],
+            "X": 100 * games["p_draw"],
+            "2": 100 * games["p_away"],
+            "Gol attesi": games["gol_casa"].map("{:.1f}".format)
+            + " – "
+            + games["gol_trasferta"].map("{:.1f}".format),
+        }
+    )
+    share = {
+        c: st.column_config.ProgressColumn(format="%.0f%%", min_value=0, max_value=100)
+        for c in ("1", "X", "2")
+    }
+    st.subheader("Prossime partite")
+    st.dataframe(table, hide_index=True, width="stretch", column_config=share)
+    st.caption(
+        "Probabilità calcolate qui con la stessa forza delle squadre usata per la classifica. "
+        "Orari del Regno Unito, come nel calendario di football-data.co.uk."
+    )
 
 
 @st.cache_data
@@ -85,10 +149,10 @@ def load_sample() -> pd.DataFrame:
     return football_data.load_results(football_data.SAMPLE_SEASON)
 
 
-def load_previous(season_start: int, n: int) -> dict[int, pd.DataFrame]:
+def load_previous(season_start: int, n: int, code: str = "I1") -> dict[int, pd.DataFrame]:
     """The ``n`` seasons before ``season_start``; empty if they cannot be downloaded."""
     try:
-        return {s: load_online(s) for s in range(season_start - n, season_start)}
+        return {s: load_online(s, code) for s in range(season_start - n, season_start)}
     except Exception:  # network down or file moved: the model falls back to one season
         return {}
 
@@ -245,14 +309,15 @@ def league_table(summary: pd.DataFrame) -> pd.DataFrame:
     return table.set_index("#")
 
 
-def show_table(summary: pd.DataFrame) -> None:
+def show_table(summary: pd.DataFrame, title: str = "Scudetto", relegated: int = 3) -> None:
     def share(help_text: str) -> st.column_config.ProgressColumn:
         return st.column_config.ProgressColumn(
             format="%.1f%%", min_value=0, max_value=100, help=help_text
         )
 
+    last = {2: "ultime due", 3: "ultime tre"}.get(relegated, f"ultime {relegated}")
     st.dataframe(
-        league_table(summary),
+        league_table(summary).rename(columns={"Scudetto": title}),
         width="stretch",
         height=35 * (len(summary) + 1) + 3,
         column_config={
@@ -263,14 +328,14 @@ def show_table(summary: pd.DataFrame) -> None:
             "Punti attesi": st.column_config.NumberColumn(
                 width=110, format="%.1f", help="Media dei punti finali nelle stagioni simulate"
             ),
-            "Scudetto": share("Probabilità di finire al primo posto"),
+            title: share("Probabilità di finire al primo posto"),
             "Prime 4": share("Probabilità di finire tra le prime quattro (Champions League)"),
             "Europa (5°)": share(
                 "Probabilità di finire quinta. Senza contare la Coppa Italia e un eventuale posto "
                 "in più dato dall'UEFA, che a maggio possono spostare i posti europei"
             ),
             "Conference (6°)": share("Probabilità di finire sesta (vedi Europa)"),
-            "Retrocessione": share("Probabilità di finire tra le ultime tre"),
+            "Retrocessione": share(f"Probabilità di finire tra le {last}"),
         },
     )
 
@@ -367,13 +432,15 @@ def position_heatmap(table: pd.DataFrame) -> alt.Chart:
 # ----------------------------------------------------------------------------- page
 
 
-def headline(summary: pd.DataFrame, played: int, todo: int, as_of: date) -> None:
+def headline(
+    summary: pd.DataFrame, played: int, todo: int, as_of: date, league: str = "Serie A"
+) -> None:
     """Hero and stat cards at the top of the page."""
     app_style.hero(
         "Simulatore della classifica",
-        "Come può finire la Serie A, giocando migliaia di volte le partite che mancano. "
+        f"Come può finire la {league}, giocando migliaia di volte le partite che mancano. "
         "Cambia la forza di una squadra o fissa un risultato e guarda cosa succede.",
-        kicker="xMercato · Serie A",
+        kicker=f"xMercato · {league}",
         chips=[
             f"Risultati al {as_of:%d/%m/%Y}",
             f"{played} partite giocate",
@@ -388,7 +455,7 @@ def headline(summary: pd.DataFrame, played: int, todo: int, as_of: date) -> None
     app_style.cards(
         [
             (
-                "Favorita per lo scudetto",
+                "Favorita per lo scudetto" if league == "Serie A" else "Favorita per il titolo",
                 f"{first} · {summary.loc[first, 'p_title']:.0%}",
                 f"poi {second} al {summary.loc[second, 'p_title']:.0%}",
                 "bene",
@@ -418,24 +485,51 @@ def headline(summary: pd.DataFrame, played: int, todo: int, as_of: date) -> None
 def classifica() -> None:
     app_style.inject()
     top = st.container()
+    keys = list(football_data.LEAGUES)
+    asked = st.query_params.get("campionato", "serie-a")
+    key = (
+        st.segmented_control(
+            "Campionato",
+            keys,
+            format_func=lambda k: football_data.LEAGUES[k][0],
+            default=asked if asked in keys else "serie-a",
+            key="campionato",
+        )
+        or "serie-a"
+    )
+    if key == "serie-a":
+        st.query_params.pop("campionato", None)
+    else:
+        st.query_params["campionato"] = key
+    league, code, relegated = football_data.LEAGUES[key]
+    italy = key == "serie-a"
 
     live_start = current_season_start(date.today())
     live_label = f"{live_start}/{(live_start + 1) % 100:02d} (in corso)"
 
     with st.sidebar:
         st.header("Dati")
-        choice = st.radio("Stagione", [live_label, SAMPLE_LABEL])
+        choice = st.radio("Stagione", [live_label, SAMPLE_LABEL] if italy else [live_label])
         results, season_start = None, SAMPLE_START
         if choice == live_label:
             try:
-                results = load_online(live_start)
+                results = load_online(live_start, code)
             except Exception as error:  # network down, file not published yet, format changed
+                if not italy:
+                    st.error(
+                        f"Non riesco a scaricare la {league} da football-data.co.uk "
+                        f"({type(error).__name__}). Riprova tra poco."
+                    )
+                    st.stop()
                 st.warning(
                     "Non riesco a scaricare la stagione in corso da football-data.co.uk "
                     f"({type(error).__name__}). Uso la stagione 2025/26 inclusa nell'app."
                 )
             else:
                 season_start = live_start
+        if (results is None or results.empty) and not italy:
+            st.info(f"La {league} non ha ancora partite giocate in questa stagione.")
+            st.stop()
         if results is None or results.empty:
             results, season_start = load_sample(), SAMPLE_START
 
@@ -456,13 +550,13 @@ def classifica() -> None:
             "prime giornate: vedi il backtest in docs/STUDIO.md.",
         )
         model = MODELS[model_label]
-        previous = load_previous(season_start, forecast.CONFIGS[model].history_seasons)
+        previous = load_previous(season_start, forecast.CONFIGS[model].history_seasons, code)
         if forecast.CONFIGS[model].history_seasons and not previous:
             st.warning("Non riesco a scaricare le stagioni precedenti: uso solo quella scelta.")
             model = "base"
 
         # Injuries: only for the season in progress, seen from its latest results.
-        tag = market_tag(season_start)
+        tag = market_tag(season_start) if italy else None
         absences = absences_for(tag) if tag else None
         use_injuries = False
         if absences is not None and as_of == last and not complete:
@@ -484,9 +578,10 @@ def classifica() -> None:
         else ()
     )
     todo = season.remaining_fixtures(played, teams)
-    if len(teams) != 20:
+    expected_teams = 18 if relegated == 2 else 20
+    if len(teams) != expected_teams:
         st.warning(
-            f"Nei risultati compaiono {len(teams)} squadre invece di 20: "
+            f"Nei risultati compaiono {len(teams)} squadre invece di {expected_teams}: "
             "a inizio stagione le squadre che non hanno ancora giocato mancano dalla simulazione."
         )
 
@@ -507,24 +602,41 @@ def classifica() -> None:
         tuple((h, a, hg, ag) for (h, a), (hg, ag) in sorted(fixed.items())),
     )
     table = run(*args, *scenario, n_sims)
-    summary = season.summarise(table)
+    summary = season.summarise(table, relegated=relegated)
     summary["p_europa"], summary["p_conference"] = table["pos_5"], table["pos_6"]
     has_scenario = any(scenario)
     with top:
-        headline(season.summarise(run(*args, (), (), (), n_sims)), len(played), len(todo), as_of)
+        headline(
+            season.summarise(run(*args, (), (), (), n_sims), relegated=relegated),
+            len(played),
+            len(todo),
+            as_of,
+            league,
+        )
 
     if has_scenario:
         st.subheader("Cosa cambia")
-        baseline = season.summarise(run(*args, (), (), (), n_sims))
+        baseline = season.summarise(run(*args, (), (), (), n_sims), relegated=relegated)
         show_changes(summary, baseline)
 
-    if season_start == live_start:
+    if season_start == live_start and italy:
         show_next_round()
+    elif season_start == live_start:
+        fixtures = load_fixtures(code)
+        soon = (
+            fixtures[
+                (fixtures["date"] >= pd.Timestamp(as_of))
+                & (fixtures["date"] <= fixtures["date"].min() + pd.Timedelta(days=6))
+            ]
+            if len(fixtures)
+            else fixtures
+        )
+        show_upcoming(upcoming(*args[:5], soon))
 
     st.subheader("Classifica finale prevista")
-    show_table(summary)
+    show_table(summary, "Scudetto" if italy else "Titolo", relegated)
 
-    if season_start == live_start:
+    if season_start == live_start and italy:
         show_races()
 
     st.subheader("Dove può finire ogni squadra")

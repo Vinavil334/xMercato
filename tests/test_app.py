@@ -405,3 +405,34 @@ def test_fantacalcio_page_builds_a_lineup():
     assert not at.exception
     assert len(at.tabs) == 3
     assert len(at.dataframe) >= 1  # at least the auction list
+
+
+def test_other_leagues_are_simulated_too(monkeypatch):
+    # The bundled Serie A season stands in for the Premier League download.
+    asked = []
+
+    def fake(source):
+        asked.append(str(source))
+        return ORIGINAL_LOAD(football_data.SAMPLE_SEASON)
+
+    monkeypatch.setattr(football_data, "load_results", fake)
+    sample = ORIGINAL_LOAD(football_data.SAMPLE_SEASON)
+    soon = pd.DataFrame(
+        {
+            "date": [pd.Timestamp("2099-01-01")] * 2,
+            "home": [sample["home"].iloc[0], sample["home"].iloc[1]],
+            "away": [sample["away"].iloc[0], sample["away"].iloc[1]],
+            "time": ["15:00", "17:30"],
+        }
+    )
+    monkeypatch.setattr(football_data, "load_fixtures", lambda source, code: soon)
+    st.cache_data.clear()
+    at = AppTest.from_file(CLASSIFICA, default_timeout=60)
+    at.query_params["campionato"] = "premier"
+    at.run()
+    assert not at.exception
+    assert any(url.endswith("/E0.csv") for url in asked)
+    table = _table(at, "Classifica finale prevista")
+    assert "Titolo" in table.columns and len(table) == 20
+    heads = " ".join(h.value for h in at.subheader)
+    assert "Prossima giornata" not in heads and "Prossime partite" in heads

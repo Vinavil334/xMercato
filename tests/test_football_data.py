@@ -39,3 +39,14 @@ def test_rejects_other_files(tmp_path):
 def test_season_url():
     assert football_data.serie_a_url(2025).endswith("/2526/I1.csv")
     assert football_data.serie_a_url(1999).endswith("/9900/I1.csv")
+
+
+def test_fixtures_of_one_league(tmp_path):
+    path = tmp_path / "fixtures.csv"
+    path.write_text(
+        "Div,Date,Time,HomeTeam,AwayTeam,B365H\n"
+        "E0,20/12/2026,15:00,Arsenal,Chelsea,1.9\n"
+        "I1,20/12/2026,18:00,Inter,Milan,2.0\n"
+    )
+    out = football_data.load_fixtures(path, "E0")
+    assert list(out["home"]) == ["Arsenal"] and out["date"].iloc[0] == pd.Timestamp("2026-12-20")
