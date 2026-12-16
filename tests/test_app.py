@@ -467,3 +467,18 @@ def test_marcatori_page_lists_likely_scorers():
         at.selectbox[0].select_index(1).run()
         assert not at.exception
         assert len(at.dataframe) == 2
+
+
+def test_pronostico_page_predicts_any_match(monkeypatch):
+    monkeypatch.setattr(football_data, "load_results", _offline)
+    st.cache_data.clear()
+    at = AppTest.from_file(str(Path(APP).with_name("pronostico.py")), default_timeout=120)
+    at.query_params["casa"] = "Inter"
+    at.query_params["trasferta"] = "Milan"
+    at.run()
+    assert not at.exception
+    assert at.selectbox[0].value == "Inter" and at.selectbox[1].value == "Milan"
+    html = " ".join(h.proto.body for h in at.get("html"))
+    assert "Inter – Milan" in html
+    at.selectbox[1].set_value("Juventus").run()
+    assert not at.exception

@@ -451,6 +451,34 @@ EN: dict[str, str] = {
     "or down with the goals his team should score in that match compared with usual. "
     "Substitutes score now and then too: for bench players the numbers are a little low. "
     "Goalkeepers are not included.",
+    # Match prediction
+    "Pronostico partita": "Match prediction",
+    "Pronostico di una partita": "Match prediction",
+    "Stimo la forza delle squadre…": "Estimating team strength…",
+    "Non riesco a scaricare la {league}: riprova tra poco.": "I can't download the {league}: try again shortly.",
+    "In casa": "Home",
+    "In trasferta": "Away",
+    "Come finirebbe giocata oggi, con la forza delle squadre stimata sui risultati di questa "
+    "stagione e delle due precedenti.": "How it would end if played today, with team strength estimated from this season's "
+    "results and the two before it.",
+    "xMercato · Pronostico · {league}": "xMercato · Prediction · {league}",
+    "Gol attesi {x} – {y}": "Expected goals {x} – {y}",
+    "1 · vince {team}": "1 · {team} win",
+    "X · pareggio": "X · draw",
+    "2 · vince {team}": "2 · {team} win",
+    "Più di 2,5 gol": "Over 2.5 goals",
+    "Segnano entrambe: {p}": "Both teams score: {p}",
+    "Probabilità di ogni risultato (%)": "Chance of each score (%)",
+    "I risultati più probabili": "Most likely scores",
+    "Gol {team}": "{team} goals",
+    "Probabilità (%)": "Probability (%)",
+    "Stesso modello della classifica simulata: forza in attacco e in difesa di ogni squadra "
+    "con un modello di Poisson, partite recenti più pesanti, vantaggio del campo e correzione "
+    "di Dixon-Coles per 0-0 e 1-1. Non tiene conto di infortuni, turnover e motivazioni: per "
+    "la prossima giornata di Serie A, con gli assenti, vedi la pagina Classifica.": "Same model as the simulated table: each team's attacking and defensive strength from "
+    "a Poisson model, recent matches weighing more, home advantage and the Dixon-Coles "
+    "correction for 0-0 and 1-1. It ignores injuries, rotation and motivation: for the "
+    "next Serie A round, with absences, see the Table page.",
 }
 
 
