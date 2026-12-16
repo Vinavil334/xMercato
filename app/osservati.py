@@ -8,10 +8,11 @@ import pandas as pd
 import streamlit as st
 
 from xmercato import app_style
+from xmercato.i18n import t
 from xmercato.recommend import watchlist
 
 FOLDER = Path(__file__).resolve().parents[1] / "mercato"
-NOTICE_HELP = (
+NOTICE_HELP = t(
     "Rispetto alla settimana prima: infortuni e rientri (dal bollettino DAZN del venerdì), "
     "gol e assist degli attaccanti di Serie A, probabilità che una squadra che ne ha bisogno "
     "lo prenda (pagina Mercato)."
@@ -32,7 +33,7 @@ def status(row: pd.Series) -> str:
     if not out:
         return "disponibile"
     back = "" if pd.isna(row["rientro"]) else watchlist.when(str(row["rientro"]))
-    return f"fuori: {out}" + (f" (rientro {back})" if back else "")
+    return t("fuori: {out}", out=out) + (t(" (rientro {back})", back=back) if back else "")
 
 
 def delta(now, before, fmt: str = "{:.0f}") -> str:
@@ -46,16 +47,18 @@ def delta(now, before, fmt: str = "{:.0f}") -> str:
 
 app_style.inject()
 app_style.hero(
-    "Osservati",
-    "I giocatori che vuoi seguire e cosa è cambiato per loro in una settimana: infortuni, gol e "
-    "assist, probabilità di un trasferimento in Serie A. La lista resta nel link della pagina: "
-    "salvalo nei preferiti per ritrovarla.",
-    kicker="xMercato · Lista personale",
+    t("Osservati"),
+    t(
+        "I giocatori che vuoi seguire e cosa è cambiato per loro in una settimana: infortuni, gol e "
+        "assist, probabilità di un trasferimento in Serie A. La lista resta nel link della pagina: "
+        "salvalo nei preferiti per ritrovarla."
+    ),
+    kicker=t("xMercato · Lista personale"),
 )
 path = FOLDER / watchlist.FILE
 history = load(path.stat().st_mtime) if path.exists() else None
 if history is None or history.empty:
-    st.info("L'archivio settimanale arriva col prossimo aggiornamento del mercato.")
+    st.info(t("L'archivio settimanale arriva col prossimo aggiornamento del mercato."))
     st.stop()
 
 weeks = sorted(history["settimana"].unique())
@@ -67,43 +70,48 @@ for part in st.query_params.get("ids", "").split(","):
     if part.strip().isdigit() and int(part) in names:
         wanted.append(int(part))
 chosen = st.multiselect(
-    "Giocatori da seguire",
+    t("Giocatori da seguire"),
     list(names),
     default=wanted,
     format_func=names.get,
-    placeholder="Scrivi un nome: rose di Serie A e candidati",
+    placeholder=t("Scrivi un nome: rose di Serie A e candidati"),
 )
 if chosen:
     st.query_params["ids"] = ",".join(str(i) for i in chosen)
 elif "ids" in st.query_params:
     del st.query_params["ids"]
 
-since = f"dal {day(weeks[-2])}" if len(weeks) > 1 else "prima settimana in archivio"
+since = t("dal {x}", x=f"{day(weeks[-2])}") if len(weeks) > 1 else t("prima settimana in archivio")
 st.caption(
-    f"Settimana del {day(weeks[-1])}, confronto {since}. {len(weeks)} settimane in archivio."
+    t(
+        "Settimana del {x}, confronto {since}. {x2} settimane in archivio.",
+        x=f"{day(weeks[-1])}",
+        since=since,
+        x2=f"{len(weeks)}",
+    )
 )
 
 table = watchlist.changes(history, chosen) if chosen else pd.DataFrame()
 if chosen and not table.empty:
     shown = pd.DataFrame(
         {
-            "Giocatore": table["giocatore"],
-            "Club": table["club"],
-            "Stato": table.apply(status, axis=1),
-            "Novità della settimana": table["novita"],
-            "Partite": [
+            t("Giocatore"): table["giocatore"],
+            t("Club"): table["club"],
+            t("Stato"): table.apply(status, axis=1),
+            t("Novità della settimana"): table["novita"],
+            t("Partite"): [
                 delta(n, b) for n, b in zip(table["partite"], table["partite_prima"], strict=True)
             ],
-            "Gol+assist": [
+            t("Gol+assist"): [
                 delta(n, b) for n, b in zip(table["gol_assist"], table["gol_assist_prima"], strict=True)
             ],
-            "Probabilità d'acquisto": [
+            t("Probabilità d'acquisto"): [
                 delta(100 * n, 100 * b, "{:.1f}%")
                 for n, b in zip(table["probabilita"], table["probabilita_prima"], strict=True)
             ],
-            "Più interessata": table["club_interessato"].astype("string").fillna(""),
-            "Squadre interessate": table["club_interessati"],
-            "Scheda": "/giocatori?id=" + table["tm_id"].astype(int).astype(str),
+            t("Più interessata"): table["club_interessato"].astype("string").fillna(""),
+            t("Squadre interessate"): table["club_interessati"],
+            t("Scheda"): "/giocatori?id=" + table["tm_id"].astype(int).astype(str),
         }
     )  # fmt: skip
     st.dataframe(
@@ -111,29 +119,33 @@ if chosen and not table.empty:
         hide_index=True,
         width="stretch",
         column_config={
-            "Novità della settimana": st.column_config.TextColumn(help=NOTICE_HELP, width="large"),
-            "Partite": st.column_config.TextColumn(
-                help="Partite di campionato in questa stagione (solo attaccanti di Serie A)"
+            t("Novità della settimana"): st.column_config.TextColumn(
+                help=NOTICE_HELP, width="large"
             ),
-            "Gol+assist": st.column_config.TextColumn(
-                help="Gol più assist in campionato (solo attaccanti di Serie A)"
+            t("Partite"): st.column_config.TextColumn(
+                help=t("Partite di campionato in questa stagione (solo attaccanti di Serie A)")
             ),
-            "Probabilità d'acquisto": st.column_config.TextColumn(
-                help="La più alta tra le squadre di Serie A che ne hanno bisogno, per la "
-                "prossima finestra"
+            t("Gol+assist"): st.column_config.TextColumn(
+                help=t("Gol più assist in campionato (solo attaccanti di Serie A)")
             ),
-            "Squadre interessate": st.column_config.NumberColumn(
-                help="Quante squadre lo hanno tra i candidati"
+            t("Probabilità d'acquisto"): st.column_config.TextColumn(
+                help=t(
+                    "La più alta tra le squadre di Serie A che ne hanno bisogno, per la "
+                    "prossima finestra"
+                )
             ),
-            "Scheda": st.column_config.LinkColumn(display_text="Apri"),
+            t("Squadre interessate"): st.column_config.NumberColumn(
+                help=t("Quante squadre lo hanno tra i candidati")
+            ),
+            t("Scheda"): st.column_config.LinkColumn(display_text=t("Apri")),
         },
     )
 elif not chosen:
-    st.info("Scegli qualche giocatore: vedi subito le novità della settimana.")
+    st.info(t("Scegli qualche giocatore: vedi subito le novità della settimana."))
 
-st.subheader("Le novità della settimana in Serie A")
+st.subheader(t("Le novità della settimana in Serie A"))
 if len(weeks) < 2:
-    st.caption("Servono due settimane in archivio.")
+    st.caption(t("Servono due settimane in archivio."))
     st.stop()
 before = history[history["settimana"] == weeks[-2]].set_index("tm_id")
 now = latest.set_index("tm_id")
@@ -144,23 +156,23 @@ new_out = now.loc[common[out_now & ~out_before]]
 back = now.loc[common[~out_now & out_before]]
 c1, c2 = st.columns(2)
 with c1:
-    st.markdown(f"**Nuovi indisponibili** ({len(new_out)})")
+    st.markdown(t("**Nuovi indisponibili** ({x})", x=f"{len(new_out)}"))
     st.dataframe(
         pd.DataFrame(
             {
-                "Giocatore": new_out["giocatore"],
-                "Club": new_out["club"],
-                "Problema": new_out["indisponibile"],
-                "Rientro": new_out["rientro"].fillna("").map(watchlist.when),
+                t("Giocatore"): new_out["giocatore"],
+                t("Club"): new_out["club"],
+                t("Problema"): new_out["indisponibile"],
+                t("Rientro"): new_out["rientro"].fillna("").map(watchlist.when),
             }
         ),
         hide_index=True,
         width="stretch",
     )
 with c2:
-    st.markdown(f"**Di nuovo disponibili** ({len(back)})")
+    st.markdown(t("**Di nuovo disponibili** ({x})", x=f"{len(back)}"))
     st.dataframe(
-        pd.DataFrame({"Giocatore": back["giocatore"], "Club": back["club"]}),
+        pd.DataFrame({t("Giocatore"): back["giocatore"], t("Club"): back["club"]}),
         hide_index=True,
         width="stretch",
     )

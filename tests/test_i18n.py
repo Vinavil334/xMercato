@@ -8,10 +8,7 @@ from pathlib import Path
 from xmercato.i18n_en import EN
 
 APP = Path(__file__).resolve().parents[1] / "app"
-TRANSLATED = [
-    "streamlit_app.py", "classifica.py", "previsioni.py", "affidabilita.py", "giocatore.py",
-    "sostituto.py", "confronto.py", "marcatori.py", "pronostico.py",
-]  # fmt: skip
+TRANSLATED = sorted(p.name for p in APP.glob("*.py"))
 PLACEHOLDER = re.compile(r"{\w*}")
 
 
@@ -54,3 +51,14 @@ def test_t_falls_back_to_italian_and_fills_placeholders(monkeypatch):
     assert i18n.t("Testo senza traduzione") == "Testo senza traduzione"
     monkeypatch.setattr(i18n, "english", lambda: False)
     assert i18n.t("Risultati al {data}", data="14/12") == "Risultati al 14/12"
+
+
+def test_english_ordinals(monkeypatch):
+    from xmercato import i18n
+
+    monkeypatch.setattr(i18n, "english", lambda: True)
+    monkeypatch.setitem(i18n.EN, "{n}° posto", "{n}th place")
+    assert [i18n.t("{n}° posto", n=n) for n in (1, 2, 3, 4, 11, 12, 13, 21, 22)] == [
+        "1st place", "2nd place", "3rd place", "4th place", "11th place", "12th place",
+        "13th place", "21st place", "22nd place",
+    ]  # fmt: skip

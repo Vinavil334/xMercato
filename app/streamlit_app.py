@@ -898,9 +898,13 @@ def page(file: str, title: str, icon: str, url: str) -> st.Page:
     return st.Page(str(Path(__file__).with_name(file)), title=t(title), icon=icon, url_path=url)
 
 
-# Pages fully in English when the visitor picks EN; the others say they are Italian only.
+# Pages fully in English when the visitor picks EN (all of them now); a new page that is not
+# translated yet says it is Italian only.
 TRANSLATED = {
-    "", "classifica", "previsioni", "marcatori", "pronostico", "quanto-ci-azzecca", "giocatori", "sostituto", "confronto",
+    "", "classifica", "previsioni", "marcatori", "pronostico", "quanto-ci-azzecca",
+    "mercato-live", "mercato", "report", "simulatore", "sottovalutati", "giocatori",
+    "sostituto", "confronto", "osservati", "fantacalcio", "fai-il-ds", "indovina",
+    "squadra-a-budget",
 }  # fmt: skip
 
 
