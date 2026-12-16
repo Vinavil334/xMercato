@@ -34,6 +34,23 @@ def test_next_matchday_and_probabilities():
     assert (out[["p_home", "p_draw", "p_away"]].sum(axis=1).round(3) == 1).all()
 
 
+def test_injured_starters_lower_a_teams_chances():
+    fixtures = football_data_org.parse_matches(PAYLOAD)
+    now = pd.Timestamp("2026-01-12T08:00:00Z")
+    todo = predictions.next_matchday(fixtures, now)
+    history = _history()
+    history = history[history["date"] < "2026-01-12"]
+    plain = predictions.predict(history, 2025, todo, now)
+    absent = pd.DataFrame(
+        {"club": ["Napoli"], "data": ["2026-01-17"], "calo": [-0.3], "assenti": ["Uno, Due"]}
+    )
+    hurt = predictions.predict(history, 2025, todo, now, absent=absent)
+    assert hurt["p_home"].iloc[0] < plain["p_home"].iloc[0]
+    assert hurt["gol_trasferta"].iloc[0] > plain["gol_trasferta"].iloc[0]
+    assert hurt["assenti_casa"].iloc[0] == "Uno, Due"
+    assert hurt.iloc[1].equals(plain.iloc[1])
+
+
 def test_archive_freezes_matches_after_kickoff():
     row = {c: 0 for c in predictions.COLUMNS}
     sat, sun = "2026-01-17T17:00:00Z", "2026-01-18T19:45:00Z"

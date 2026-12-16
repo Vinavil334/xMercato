@@ -51,6 +51,7 @@ from xmercato.models import (
     forecast,
     good_buy,
     league_factors,
+    lineups,
     minutes,
     projections,
     squad_prior,
@@ -418,7 +419,14 @@ def _previsioni(args: argparse.Namespace) -> None:
     if todo.empty:
         print("Nessuna partita da giocare: niente previsioni nuove.")
     else:
-        new = predictions.predict(past, season, todo, now, values=_eleven_values(past, season))
+        new = predictions.predict(
+            past,
+            season,
+            todo,
+            now,
+            values=_eleven_values(past, season),
+            absent=_absent(past, season, todo),
+        )
         new.to_csv(folder / "prossima_giornata.csv", index=False)
         archive = predictions.update_archive(archive, new, now)
         with pd.option_context("display.width", 160):
@@ -457,6 +465,35 @@ def _eleven_values(past: pd.DataFrame, season: int) -> pd.Series | None:
         return None
     print(f"Valore degli undici dalle rose di {tag}: {len(values)} squadre.")
     return values
+
+
+def _absent(past: pd.DataFrame, season: int, todo: pd.DataFrame) -> pd.DataFrame | None:
+    """Injured and suspended starters of each team on each match day of ``todo``."""
+    folder = Path("mercato")
+    try:
+        tag = watchlist.latest_tag(folder)
+        info = json.loads((folder / f"info_{tag}.json").read_text())
+        squad = pd.read_csv(folder / f"rosa_{tag}.csv")
+        usage = pd.read_csv(folder / f"utilizzo_{tag}.csv")
+        absences = availability.read(info["indisponibili"])
+    except (FileNotFoundError, KeyError, ValueError) as error:
+        print(f"Senza indisponibili ({error}).")
+        return None
+    current = past[past["season"] == season]
+    names = squad_prior.map_some(set(squad["club"]), set(current["home"]) | set(current["away"]))
+    days = pd.to_datetime(todo["utc"], utc=True).dt.tz_convert(None).dt.normalize().unique()
+    out = pd.concat(
+        [lineups.absences_on(squad, usage, absences, day).assign(data=day) for day in days],
+        ignore_index=True,
+    )
+    out["club"] = out["club"].map(names)
+    out = out.dropna(subset=["club"])
+    hit = out[out["calo"] < 0]
+    print(
+        f"Indisponibili al {info.get('indisponibili_al', '?')}: "
+        f"{hit['club'].nunique()} squadre senza qualche titolare"
+    )
+    return out
 
 
 def _with_backfill(archive: pd.DataFrame | None, past: pd.DataFrame, season: int) -> pd.DataFrame:
