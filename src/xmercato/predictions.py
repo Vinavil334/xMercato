@@ -14,11 +14,11 @@ import pandas as pd
 
 from xmercato.evaluation import backtest
 from xmercato.ingest import teams as team_names
-from xmercato.models import forecast, poisson
+from xmercato.models import forecast, lineups, poisson
 
 COLUMNS = [
     "match_id", "giornata", "utc", "home", "away", "p_home", "p_draw", "p_away",
-    "gol_casa", "gol_trasferta", "previsto_il", "tipo",
+    "gol_casa", "gol_trasferta", "previsto_il", "tipo", "assenti_casa", "assenti_trasferta",
 ]  # fmt: skip
 PUBLISHED, REBUILT = "pubblicata", "ricostruita"
 CHECK_COLUMNS = [
@@ -43,10 +43,15 @@ def predict(
     now: pd.Timestamp,
     config: forecast.ModelConfig = forecast.GOALS,
     values: pd.Series | None = None,
+    absent: pd.DataFrame | None = None,
+    effect: lineups.Effect = lineups.BOOKMAKERS,
 ) -> pd.DataFrame:
     """Probabilities for ``fixtures`` from the matches played before ``now``.
 
     ``values``: value of each team's likely eleven, the model's starting point.
+    ``absent``: per ``club`` and ``data`` (match day), ``calo`` (log change of the eleven's
+    value without the injured and suspended) and ``assenti`` (starters out); each team's
+    expected goals move with the bookmakers' elasticities (:mod:`xmercato.models.lineups`).
     """
     current = history[history["season"] == season]
     canonical = set(current["home"]) | set(current["away"])
@@ -55,6 +60,20 @@ def predict(
     as_of = pd.Timestamp(now.tz_convert(None).normalize()) + pd.Timedelta(days=1)
     strengths = forecast.fit_as_of(history, season, as_of, config, canonical, values)
     lam = np.array([strengths.expected_goals(h, a) for h, a in zip(home, away, strict=True)])
+    days = pd.to_datetime(fixtures["utc"], utc=True).dt.tz_convert(None).dt.normalize()
+    loss_h = loss_a = np.zeros(len(fixtures))
+    out_h = out_a = pd.Series("", index=fixtures.index)
+    if absent is not None and not absent.empty:
+        table = absent.assign(data=pd.to_datetime(absent["data"]).dt.normalize())
+        table = table.set_index(["club", "data"])
+        keys_h = list(zip(home, days, strict=True))
+        keys_a = list(zip(away, days, strict=True))
+        loss_h = table["calo"].reindex(keys_h).fillna(0).to_numpy()
+        loss_a = table["calo"].reindex(keys_a).fillna(0).to_numpy()
+        out_h = pd.Series(table["assenti"].reindex(keys_h).fillna("").to_numpy())
+        out_a = pd.Series(table["assenti"].reindex(keys_a).fillna("").to_numpy())
+        lam[:, 0] *= np.exp(effect.own * loss_h + effect.opponent * loss_a)
+        lam[:, 1] *= np.exp(effect.own * loss_a + effect.opponent * loss_h)
     probs = poisson.outcome_probabilities(lam[:, 0], lam[:, 1], rho=strengths.rho)
     return pd.DataFrame(
         {
@@ -70,6 +89,8 @@ def predict(
             "gol_trasferta": lam[:, 1].round(2),
             "previsto_il": now.isoformat(timespec="minutes"),
             "tipo": PUBLISHED,
+            "assenti_casa": np.asarray(out_h),
+            "assenti_trasferta": np.asarray(out_a),
         }
     )[COLUMNS]
 
@@ -138,7 +159,7 @@ def backfill(
     rebuilt = pd.concat(out, ignore_index=True).sort_values("utc", ignore_index=True)
     rebuilt["match_id"] = -(rebuilt.index + 1)  # no football-data.org id: negative, never clash
     rebuilt["giornata"] = pd.NA
-    return rebuilt[COLUMNS]
+    return rebuilt.reindex(columns=COLUMNS)
 
 
 def scored(archive: pd.DataFrame, history: pd.DataFrame) -> pd.DataFrame:

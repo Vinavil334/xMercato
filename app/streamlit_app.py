@@ -657,15 +657,25 @@ def show_next_round() -> None:
             ).to_numpy(),
         }
     )
+    if "assenti_casa" in games:
+        home = games["assenti_casa"].fillna("").astype(str)
+        away = games["assenti_trasferta"].fillna("").astype(str)
+        table["Titolari assenti"] = [
+            " · ".join(f"{t}: {o}" for t, o in ((h_t, h), (a_t, a)) if o)
+            for h_t, h, a_t, a in zip(games["home"], home, games["away"], away, strict=True)
+        ]
     share = {
         c: st.column_config.ProgressColumn(format="%.0f%%", min_value=0, max_value=100)
         for c in ("1", "X", "2")
     }
+    share["Titolari assenti"] = st.column_config.TextColumn(width="large")
     st.subheader(f"Prossima giornata · {int(games['giornata'].iloc[0])}ª")
     st.dataframe(table, hide_index=True, width="stretch", column_config=share)
     st.caption(
         "Probabilità del modello della classifica, aggiornate ogni mattina con i risultati fino al "
-        "giorno prima. Orari italiani."
+        "giorno prima e con infortunati e squalificati: senza un titolare la squadra segna un po' "
+        "meno e subisce un po' di più, con le stesse proporzioni che usano i bookmaker. Orari "
+        "italiani."
     )
 
 

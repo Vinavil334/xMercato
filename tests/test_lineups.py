@@ -79,3 +79,28 @@ def test_deltas():
     d = lb.deltas(elevens)
     assert list(d["game_id"]) == [3, 4]  # three earlier games needed
     assert d["delta"].iloc[-1] == pytest.approx(np.log(0.5))
+
+
+def test_absences_on_a_day_name_the_starters_out():
+    squad = pd.DataFrame(
+        {
+            "club": ["A", "A", "A"],
+            "giocatore": ["Titolare", "Riserva", "Portiere"],
+            "slot": ["ATT", "ATT", "POR"],
+            "valore": [30.0, 5.0, 10.0],
+        }
+    )
+    usage = pd.DataFrame({"club": ["A", "A"], "slot": ["ATT", "POR"], "titolari": [1.0, 1.0]})
+    absences = pd.DataFrame(
+        {
+            "club": ["A", "A"],
+            "giocatore": ["Titolare", "Riserva"],
+            "rientro_stimato": pd.to_datetime(["2027-01-10", "2027-03-01"]),
+            "aggiornato": pd.to_datetime(["2026-12-11", "2026-12-11"]),
+        }
+    )
+    before = lineups.absences_on(squad, usage, absences, pd.Timestamp("2026-12-20")).iloc[0]
+    assert before["assenti"] == "Titolare"
+    assert before["calo"] == pytest.approx(np.log(10 / 40))  # nobody fit up front
+    after = lineups.absences_on(squad, usage, absences, pd.Timestamp("2027-01-15")).iloc[0]
+    assert after["calo"] == 0 and after["assenti"] == ""

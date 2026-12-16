@@ -59,6 +59,48 @@ def season_end(season_start: int) -> pd.Timestamp:
     return pd.Timestamp(year=season_start + 1, month=5, day=31)
 
 
+def _listed(squad: pd.DataFrame, absences: pd.DataFrame) -> pd.DataFrame:
+    """The absences found in ``squad`` (``row``: its index) and until when (``fino``)."""
+    index = availability.match(squad, absences)
+    listed = absences.assign(row=index).dropna(subset=["row"])
+    listed["fino"] = listed["rientro_stimato"].fillna(
+        listed["aggiornato"] + pd.Timedelta(days=UNKNOWN_RETURN_DAYS)
+    )
+    return listed
+
+
+def eleven_rows(squad: pd.DataFrame, usage: pd.DataFrame) -> pd.Index:
+    """Index of the players in each club's likely eleven (most valuable per slot)."""
+    starters = usage.set_index(["club", "slot"])["titolari"]
+    rows = []
+    for (club, slot), here in squad.groupby(["club", "slot"]):
+        n = int(round(float(starters.get((club, slot), 0.0))))
+        rows.extend(here["valore"].fillna(0).nlargest(n).index)
+    return pd.Index(rows)
+
+
+def absences_on(
+    squad: pd.DataFrame, usage: pd.DataFrame, absences: pd.DataFrame, day: pd.Timestamp
+) -> pd.DataFrame:
+    """Per club on ``day``: ``calo`` (log change of the eleven's value without the players
+    out, zero or negative) and ``assenti`` (the starters among them, by value)."""
+    squad = squad.dropna(subset=["slot"])
+    listed = _listed(squad, absences)
+    out = listed[(listed["fino"] > day) & (listed["aggiornato"] <= day)]["row"].astype(int)
+    full = eleven_value(squad, usage)
+    value = eleven_value(squad.drop(index=out), usage).reindex(full.index).fillna(0)
+    starters = squad.loc[eleven_rows(squad, usage).intersection(out)]
+    starters = starters.sort_values("valore", ascending=False)
+    names = starters.groupby("club", sort=False)["giocatore"].agg(", ".join)
+    return pd.DataFrame(
+        {
+            "club": full.index,
+            "calo": np.log(value.clip(lower=0.5) / full.clip(lower=0.5)).to_numpy(),
+            "assenti": full.index.map(names).fillna(""),
+        }
+    )
+
+
 def absence_effect(
     squad: pd.DataFrame,
     usage: pd.DataFrame,
@@ -74,11 +116,7 @@ def absence_effect(
     negative), ``gol_fatti`` and ``gol_subiti`` (multipliers for the simulation).
     """
     squad = squad.dropna(subset=["slot"])
-    index = availability.match(squad, absences)
-    listed = absences.assign(row=index).dropna(subset=["row"])
-    listed["fino"] = listed["rientro_stimato"].fillna(
-        listed["aggiornato"] + pd.Timedelta(days=UNKNOWN_RETURN_DAYS)
-    )
+    listed = _listed(squad, absences)
     listed = listed[listed["fino"] > start]
     full = eleven_value(squad, usage)
     weeks = pd.date_range(start, max(start, end), freq="7D")

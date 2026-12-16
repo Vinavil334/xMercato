@@ -312,8 +312,9 @@ per difensori e centrocampisti. Serve il secret `API_FOOTBALL_KEY`.
 
 ## Aggiornamenti automatici
 
-- **Ogni mattina** il workflow *Previsioni* rifà le probabilità della prossima giornata e la verifica di
-  quelle passate; il workflow *Aggiorna mercato* controlla se lo storico ha risultati più recenti
+- **Ogni mattina** il workflow *Previsioni* rifà le probabilità della prossima giornata, tenendo conto
+  dei titolari indisponibili nel giorno di ogni partita (stesse elasticità dei bookmaker della
+  classifica), e la verifica di quelle passate; il workflow *Aggiorna mercato* controlla se lo storico ha risultati più recenti
   dell'ultimo aggiornamento (`xmercato mercato nuovi-risultati`) e, solo in quel caso, rifà
   fabbisogni, candidati, proiezioni e carriere. Quindi il mercato si aggiorna dopo ogni giornata,
   anche infrasettimanale, appena football-data.co.uk pubblica i risultati.
