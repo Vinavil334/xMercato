@@ -403,7 +403,7 @@ def test_fantacalcio_page_builds_a_lineup():
     at.query_params["rosa"] = ",".join(str(i) for i in ids)
     at.run()
     assert not at.exception
-    assert len(at.tabs) == 3
+    assert len(at.tabs) == 4
     assert len(at.dataframe) >= 1  # at least the auction list
 
 
