@@ -56,7 +56,7 @@ from xmercato.models import (
     squad_prior,
     value,
 )
-from xmercato.recommend import availability, careers, defense, market, points, watchlist
+from xmercato.recommend import availability, careers, deals, defense, market, points, watchlist
 from xmercato.recommend import candidates as candidates_mod
 from xmercato.recommend import data as market_data
 from xmercato.sim import race, season
@@ -656,8 +656,25 @@ def _mercato_suggerisci(args: argparse.Namespace) -> None:
         candidates = _with_good_buy(candidates, parts.squad, data, args.tm, args.ultima)
     if past is not None:
         candidates = _with_points(candidates, parts, past, int(args.stagione[:4]))
+    beta, slope = candidates.attrs.get("beta"), candidates.attrs.get("slope")
     candidates.to_csv(out / f"candidati_{tag}.csv", index=False)
     parts.save(out, tag)
+    deal_list = Path(args.rose).parent / f"mercato_{tag}.csv"
+    if deal_list.exists():
+        judged = deals.evaluate(
+            deals.read(deal_list),
+            parts.squad,
+            parts.usage,
+            market.player_pool(data, args.ultima),
+            as_of,
+            slope if slope is not None else pd.Series(dtype=float),
+            beta,
+            _eleventh(parts.squad),
+            needs.set_index(["club", "slot"])["valore_titolari"],
+        )
+        judged.to_csv(out / f"operazioni_{tag}.csv", index=False)
+        info["operazioni"] = True
+        print(f"::notice::Mercato live: {len(judged)} operazioni valutate da {deal_list}")
     proj = projections.current(data.player_seasons, data.players, int(args.stagione[:4]))
     proj.to_csv(out / f"proiezioni_{tag}.csv", index=False)
     info["proiezioni"] = True
@@ -715,6 +732,12 @@ def _mercato_suggerisci(args: argparse.Namespace) -> None:
     print(f"Scritti {out}/fabbisogni_{tag}.csv e {out}/candidati_{tag}.csv")
 
 
+def _eleventh(squad: pd.DataFrame) -> pd.Series:
+    """Value (euro) of each club's eleventh most valuable player."""
+    values = squad.assign(v=squad["valore"] * 1e6).groupby("club")["v"]
+    return values.apply(lambda v: v.nlargest(11).iloc[-1] if v.notna().sum() >= 11 else np.nan)
+
+
 def _with_good_buy(
     candidates: pd.DataFrame, squad: pd.DataFrame, data, tm: str, last: int
 ) -> pd.DataFrame:
@@ -728,14 +751,14 @@ def _with_good_buy(
         transfers, data.player_seasons, valuations, data.players, range(2015, last)
     )
     beta = good_buy.final_model(cases, age_change)
-    values = squad.assign(v=squad["valore"] * 1e6).groupby("club")["v"]
-    eleventh = values.apply(lambda v: v.nlargest(11).iloc[-1] if v.notna().sum() >= 11 else np.nan)
+    eleventh = _eleventh(squad)
     leagues = {name: code for code, name in candidates_mod.LEAGUE_GROUPS.items()}
     frame = good_buy.candidate_cases(candidates, eleventh, leagues)
     ok = frame[["valore", "eta", "rapporto_rosa"]].notna().all(axis=1)
     p = np.full(len(frame), np.nan)
     p[ok.to_numpy()] = good_buy.predict(good_buy.design(frame[ok]), beta)
     out = candidates.assign(buon_acquisto=np.round(p, 3))
+    out.attrs["beta"] = beta
     out["fascia_riuscita"] = np.where(ok, good_buy.band(np.nan_to_num(p)), "")
     print(
         f"::notice::Buon acquisto: modello su {int((~cases['prestito']).sum())} acquisti "
@@ -755,6 +778,7 @@ def _with_points(
     out = candidates.assign(
         punti_in_piu=points.candidate_points(candidates, parts.squad, parts.usage, slope)
     )
+    out.attrs["slope"] = slope
     best = out.loc[out["punti_in_piu"].idxmax()] if len(out) else None
     print(
         f"::notice::Punti in più: {left} partite a testa da giocare, "

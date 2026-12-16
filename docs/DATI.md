@@ -326,3 +326,28 @@ per difensori e centrocampisti. Serve il secret `API_FOOTBALL_KEY`.
   di Serie A, probabilità d'acquisto più alta e squadre interessate. La pagina *Osservati* confronta
   le ultime due settimane. Le prime tre (23/11, 30/11, 07/12) sono state ricostruite dai file
   dello storico git di quelle date.
+- **Ogni sera durante il mercato invernale** (2 gennaio – 2 febbraio) un'attività programmata di
+  Claude legge i riepiloghi dei trasferimenti ufficiali e aggiunge le operazioni nuove a
+  `rose/mercato_gennaio_2027.csv`, con una PR. L'unione fa ripartire il mercato, che valuta ogni
+  operazione nella pagina *Mercato live* (vedi sotto).
+
+## Mercato live
+
+Le operazioni ufficiali della finestra sono in `rose/mercato_<finestra>_<anno>.csv`, una riga per
+operazione:
+
+| Colonna | Contenuto |
+|---|---|
+| `data` | Giorno dell'annuncio ufficiale (AAAA-MM-GG) |
+| `giocatore` | Nome come in Transfermarkt o nelle rose |
+| `tm_id` | Id Transfermarkt, se noto; vuoto e il comando lo cerca per nome (rose, poi giocatori dell'ultima stagione) |
+| `da`, `a` | Club, con i nomi delle rose per quelli di Serie A |
+| `tipo` | `definitivo`, `prestito`, `prestito_diritto`, `prestito_obbligo`, `svincolato` |
+| `costo_mln` | Cifra ufficiale o riportata dalla fonte, in milioni; vuota se non dichiarata |
+| `fonte` | Link al comunicato o all'articolo |
+
+`xmercato mercato suggerisci` la legge, se c'è, e scrive `mercato/operazioni_<finestra>_<anno>.csv`
+con, per ogni operazione: valore Transfermarkt, prezzo rispetto al valore, probabilità di buon
+acquisto (modello di *Buon acquisto*, con la cifra vera se è un definitivo) e punti attesi in più per
+chi compra e in meno per chi vende, entro fine stagione (stesso metodo dei *punti in più* dei candidati).
+Chi non è nei dati Transfermarkt è elencato senza giudizio.
