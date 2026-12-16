@@ -110,12 +110,18 @@ def match_points(
     games: pd.DataFrame,
     usual_goals: pd.Series,
     out_today: set[tuple[str, str]] = frozenset(),
+    usual_conceded: pd.Series | None = None,
 ) -> pd.DataFrame:
     """Expected fantasy points of each player in his team's next match.
 
     ``games``: ``home``, ``away``, ``gol_casa``, ``gol_trasferta`` (names as the squads);
     ``usual_goals``: each club's goals per match this season. A team with no match gets
-    no row. ``out_today``: (club, player) injured or suspended.
+    no row. ``out_today``: (club, player) injured or suspended. ``usual_conceded``: each
+    club's goals conceded per match, for ``solito``, the points of an ordinary match
+    (usual goals, usual chance of starting), against which this match is compared.
+
+    Also ``gol_partita`` and ``assist_partita``: the player's expected goals and assists in
+    this match if he starts.
     """
     goals_for, goals_against, opponent = {}, {}, {}
     for _, g in games.iterrows():
@@ -127,9 +133,18 @@ def match_points(
     usual = usual.fillna(float(usual_goals.mean()) if len(usual_goals) else 1.3).clip(lower=0.3)
     factor = out["club"].map(goals_for).astype(float) / usual
     against = out["club"].map(goals_against).astype(float)
-    bonus = (GOAL * out["gol"] + ASSIST * out["assist"]) * factor
+    out["gol_partita"] = (out["gol"] * factor).round(3)
+    out["assist_partita"] = (out["assist"] * factor).round(3)
+    usual_bonus = GOAL * out["gol"] + ASSIST * out["assist"]
+    bonus = usual_bonus * factor
     keeper = out["ruolo_fanta"] == "P"
     bonus = bonus.where(~keeper, CONCEDED * against + CLEAN * np.exp(-against))
+    if usual_conceded is not None and len(usual_conceded):
+        conceded = out["club"].map(usual_conceded).astype(float)
+        conceded = conceded.fillna(float(usual_conceded.mean()))
+    else:
+        conceded = against
+    usual_bonus = usual_bonus.where(~keeper, CONCEDED * conceded + CLEAN * np.exp(-conceded))
     missing = [(c, p) in out_today for c, p in zip(out["club"], out["giocatore"], strict=True)]
     p = out["p_titolare"].where(~pd.Series(missing, index=out.index), 0.0)
     out["avversario"] = out["club"].map(opponent)
@@ -137,8 +152,57 @@ def match_points(
     out["bonus"] = bonus.round(2)
     out["fantapunti"] = (BASE_VOTE + bonus).round(2)
     out["atteso"] = (p * (BASE_VOTE + bonus)).round(2)
+    out["solito"] = (out["p_titolare"] * (BASE_VOTE + usual_bonus)).round(2)
     out["indisponibile"] = missing
     return out.sort_values("atteso", ascending=False, ignore_index=True)
+
+
+def scorers(points: pd.DataFrame) -> pd.DataFrame:
+    """Chance that each outfield player scores, assists, or does either in the next match.
+
+    Goals and assists in a match are taken as Poisson with the expected numbers of
+    :func:`match_points` when he starts, times the chance of starting (a substitute's few
+    minutes are left out, so the numbers are slightly low for players often on the bench).
+    """
+    out = points[points["ruolo_fanta"] != "P"].copy()
+    play = out["p_gioca"]
+    out["p_gol"] = play * (1 - np.exp(-out["gol_partita"]))
+    out["p_assist"] = play * (1 - np.exp(-out["assist_partita"]))
+    out["p_gol_assist"] = play * (1 - np.exp(-(out["gol_partita"] + out["assist_partita"])))
+    return out.sort_values("p_gol", ascending=False, ignore_index=True)
+
+
+TIPS = ("schiera", "sorpresa", "evita")
+
+
+def tips(points: pd.DataFrame, n: int = 5) -> pd.DataFrame:
+    """This week's advice, per role: whom to field, the surprises and whom to avoid.
+
+    * ``schiera``: the highest expected points among the available players.
+    * ``sorpresa``: players outside the usual picks (``solito`` below the role's top
+      quarter) whose match is much better than usual: weak opponent, or teammates out.
+    * ``evita``: usual picks (top quarter by ``solito``) who should score clearly less than
+      usual this week: a hard match, or injured or suspended.
+
+    ``differenza`` is ``atteso - solito``.
+    """
+    out = points.assign(differenza=(points["atteso"] - points["solito"]).round(2))
+    rows = []
+    for role in ROLES:
+        here = out[out["ruolo_fanta"] == role]
+        if here.empty:
+            continue
+        top = here["solito"] >= here["solito"].quantile(0.75)
+        fit = here[~here["indisponibile"]]
+        rows.append(fit.nlargest(n, "atteso").assign(consiglio="schiera"))
+        picked = set(rows[-1].index)
+        surprise = fit[~top.loc[fit.index] & (fit["differenza"] > 0) & ~fit.index.isin(picked)]
+        rows.append(surprise.nlargest(n, "differenza").assign(consiglio="sorpresa"))
+        avoid = here[top & (here["differenza"] < 0)]
+        rows.append(avoid.nsmallest(n, "differenza").assign(consiglio="evita"))
+    if not rows:
+        return out.iloc[:0].assign(consiglio=pd.Series(dtype=str))
+    return pd.concat(rows, ignore_index=True)
 
 
 def best_eleven(points: pd.DataFrame, ids: list[int]) -> tuple[str, pd.DataFrame]:
