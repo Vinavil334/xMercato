@@ -9,9 +9,12 @@ import pandas as pd
 import streamlit as st
 
 from xmercato import app_style, share_card
+from xmercato.i18n import t
 from xmercato.ingest import teams as team_names
 from xmercato.recommend import availability, watchlist
-from xmercato.recommend.slots import LABELS
+from xmercato.recommend.slots import LABELS as SLOT_LABELS
+
+LABELS = {k: t(v) for k, v in SLOT_LABELS.items()}  # position names, translated
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "mercato"
@@ -38,13 +41,21 @@ def load(tag: str, mtime: float) -> dict:
 
 
 def money(v: float) -> str:
-    return "—" if pd.isna(v) else (f"{v:.0f} mln" if v >= 10 else f"{v:.1f} mln")
+    return (
+        "—"
+        if pd.isna(v)
+        else (t("{v} mln", v=f"{v:.0f}") if v >= 10 else t("{v} mln", v=f"{v:.1f}"))
+    )
 
 
 def candidate_line(row: pd.Series) -> tuple[str, str]:
-    bits = [str(row["club_attuale"]), f"{row['eta']:.0f} anni", money(row["valore_mln"])]
+    bits = [
+        str(row["club_attuale"]),
+        t("{x} anni", x=f"{row['eta']:.0f}"),
+        money(row["valore_mln"]),
+    ]
     if pd.notna(row.get("punti_in_piu")) and row["punti_in_piu"] > 0:
-        bits.append(f"+{row['punti_in_piu']:.1f} punti")
+        bits.append(t("+{x} punti", x=f"{row['punti_in_piu']:.1f}"))
     return str(row["giocatore"]), " · ".join(bits)
 
 
@@ -88,35 +99,37 @@ def report(data: dict, club: str) -> dict:
     stats = []
     if race is not None:
         stats += [
-            ("Posizione attesa", f"{race['posizione']}°"),
-            ("Punti attesi", f"{race['punti_attesi']:.0f}"),
+            (t("Posizione attesa"), f"{race['posizione']}°"),
+            (t("Punti attesi"), f"{race['punti_attesi']:.0f}"),
         ]
         if race["p_retrocessione"] > race["p_champions"]:
-            stats.append(("Rischio B", f"{100 * race['p_retrocessione']:.0f}%"))
+            stats.append((t("Rischio B"), f"{100 * race['p_retrocessione']:.0f}%"))
         else:
-            stats.append(("Champions", f"{100 * race['p_champions']:.0f}%"))
+            stats.append((t("Champions"), f"{100 * race['p_champions']:.0f}%"))
     else:
-        stats.append(("Valore della rosa", money(squad["valore"].sum())))
-    stats.append(("Indisponibili", str(out)))
+        stats.append((t("Valore della rosa"), money(squad["valore"].sum())))
+    stats.append((t("Indisponibili"), str(out)))
     return {"stats": stats, "blocks": blocks, "race": race}
 
 
 app_style.inject()
 app_style.hero(
-    "Report di squadra",
-    "Una squadra in una pagina: come sta andando, dove ha bisogno di rinforzi e chi prendere. "
-    "Si scarica come immagine da condividere.",
-    kicker="xMercato · Report",
+    t("Report di squadra"),
+    t(
+        "Una squadra in una pagina: come sta andando, dove ha bisogno di rinforzi e chi prendere. "
+        "Si scarica come immagine da condividere."
+    ),
+    kicker=t("xMercato · Report"),
 )
 try:
     tag = watchlist.latest_tag(FOLDER)
 except FileNotFoundError:
-    st.error("Mancano i dati del mercato: arrivano col prossimo aggiornamento.")
+    st.error(t("Mancano i dati del mercato: arrivano col prossimo aggiornamento."))
     st.stop()
 data = load(tag, (FOLDER / f"candidati_{tag}.csv").stat().st_mtime)
 clubs = sorted(data["squad"]["club"].dropna().unique())
 wanted = st.query_params.get("squadra")
-club = st.selectbox("Squadra", clubs, index=clubs.index(wanted) if wanted in clubs else 0)
+club = st.selectbox(t("Squadra"), clubs, index=clubs.index(wanted) if wanted in clubs else 0)
 st.query_params["squadra"] = club
 
 rep = report(data, club)
@@ -124,32 +137,37 @@ app_style.cards([(label, value, "", "neutro") for label, value in rep["stats"]])
 window, year = tag.rsplit("_", 1)
 info = data["info"]
 updated = pd.Timestamp(info.get("risultati_al") or info["apertura"])
-subtitle = f"Mercato di {window} {year} · risultati al {updated:%d/%m/%Y}"
+subtitle = t(
+    "Mercato di {window} {year} · risultati al {updated}",
+    window=t(window),
+    year=year,
+    updated=f"{updated:%d/%m/%Y}",
+)
 st.caption(subtitle)
 
 for k, (role, why, _, rows) in enumerate(rep["blocks"], start=1):
     st.subheader(f"{k}. {role}")
     st.write(why)
     if rows.empty:
-        st.caption("Nessun candidato in lista per questo ruolo.")
+        st.caption(t("Nessun candidato in lista per questo ruolo."))
         continue
     st.dataframe(
         pd.DataFrame(
             {
-                "Giocatore": rows["giocatore"],
-                "Club": rows["club_attuale"],
-                "Età": rows["eta"].round(0),
-                "Valore (mln)": rows["valore_mln"],
-                "Probabilità": (100 * rows["probabilita"]).round(1).astype(str) + "%",
-                "Punti in più": rows.get("punti_in_piu"),
-                "Scheda": "/giocatori?id=" + rows["tm_id"].astype(int).astype(str),
+                t("Giocatore"): rows["giocatore"],
+                t("Club"): rows["club_attuale"],
+                t("Età"): rows["eta"].round(0),
+                t("Valore (mln)"): rows["valore_mln"],
+                t("Probabilità"): (100 * rows["probabilita"]).round(1).astype(str) + "%",
+                t("Punti in più"): rows.get("punti_in_piu"),
+                t("Scheda"): "/giocatori?id=" + rows["tm_id"].astype(int).astype(str),
             }
         ),
         hide_index=True,
         width="stretch",
         column_config={
-            "Scheda": st.column_config.LinkColumn(display_text="Apri"),
-            "Punti in più": st.column_config.NumberColumn(format="%+.1f"),
+            t("Scheda"): st.column_config.LinkColumn(display_text=t("Apri")),
+            t("Punti in più"): st.column_config.NumberColumn(format="%+.1f"),
         },
     )
 
@@ -158,14 +176,14 @@ image = share_card.team_report(
     subtitle,
     rep["stats"],
     [(role, why, lines) for role, why, lines, _ in rep["blocks"]],
-    "Fabbisogni, candidati e punti in più: modelli di xMercato su dati Transfermarkt.",
+    t("Fabbisogni, candidati e punti in più: modelli di xMercato su dati Transfermarkt."),
 )
 st.download_button(
-    "Scarica il report come immagine",
+    t("Scarica il report come immagine"),
     image,
     file_name=f"report-{club.lower().replace(' ', '-')}.png",
     mime="image/png",
     icon=":material/download:",
 )
-with st.expander("Anteprima dell'immagine"):
+with st.expander(t("Anteprima dell'immagine")):
     st.image(image)

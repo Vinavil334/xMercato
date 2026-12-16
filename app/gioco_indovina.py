@@ -11,6 +11,7 @@ import streamlit as st
 
 from xmercato import app_style
 from xmercato.games import guess
+from xmercato.i18n import t
 from xmercato.recommend import careers
 
 FOLDER = Path(__file__).resolve().parents[1] / "mercato"
@@ -30,14 +31,16 @@ def start(seed: int, daily: bool) -> None:
 
 app_style.inject()
 app_style.hero(
-    "Indovina il giocatore",
-    "Un giocatore della Serie A, qualche indizio alla volta. Più indovini presto, più punti fai: "
-    "5 al primo indizio, poi 3, 2 e 1.",
-    kicker="xMercato · Gioco",
+    t("Indovina il giocatore"),
+    t(
+        "Un giocatore della Serie A, qualche indizio alla volta. Più indovini presto, più punti fai: "
+        "5 al primo indizio, poi 3, 2 e 1."
+    ),
+    kicker=t("xMercato · Gioco"),
 )
 tag = careers.latest_tag(FOLDER)
 if tag is None:
-    st.error("Mancano i dati dei giocatori.")
+    st.error(t("Mancano i dati dei giocatori."))
     st.stop()
 pool, record = load(tag)
 names = pool.set_index("tm_id")["giocatore"]
@@ -49,9 +52,9 @@ if "g_round" not in st.session_state:
     start(daily_seed, daily=True)
 
 c1, c2 = st.columns(2)
-if c1.button("Giocatore del giorno", icon=":material/today:", width="stretch"):
+if c1.button(t("Giocatore del giorno"), icon=":material/today:", width="stretch"):
     start(daily_seed, daily=True)
-if c2.button("Nuovo giocatore", icon=":material/casino:", width="stretch"):
+if c2.button(t("Nuovo giocatore"), icon=":material/casino:", width="stretch"):
     start(int(np.random.default_rng().integers(1, 1 << 31)), daily=False)
 
 rnd: guess.Round = st.session_state["g_round"]
@@ -60,13 +63,15 @@ career = careers.by_season(record[record["tm_id"] == rnd.answer])
 clues = guess.clues(player, career)
 app_style.cards(
     [
-        ("Punti", str(st.session_state["g_score"]), f"{st.session_state['g_played']} giocatori", "bene"),
-        ("Serie", str(st.session_state["g_streak"]), "indovinati di fila", "neutro"),
-        ("Indizi", f"{st.session_state['g_seen']}/{len(clues)}", "visti finora", "neutro"),
+        (t("Punti"), str(st.session_state["g_score"]), t("{x} giocatori", x=f"{st.session_state['g_played']}"), "bene"),
+        (t("Serie"), str(st.session_state["g_streak"]), t("indovinati di fila"), "neutro"),
+        (t("Indizi"), f"{st.session_state['g_seen']}/{len(clues)}", t("visti finora"), "neutro"),
     ]
 )  # fmt: skip
 st.caption(
-    f"Giocatore del giorno, {today:%d/%m/%Y}" if st.session_state["g_daily"] else "Partita libera"
+    t("Giocatore del giorno, {today}", today=f"{today:%d/%m/%Y}")
+    if st.session_state["g_daily"]
+    else t("Partita libera")
 )
 
 for title, text in clues[: st.session_state["g_seen"]]:
@@ -75,13 +80,13 @@ for title, text in clues[: st.session_state["g_seen"]]:
 if st.session_state["g_done"]:
     won = rnd.answer not in st.session_state["g_wrong"] and st.session_state.get("g_won")
     if won:
-        st.success(f"Giusto: è **{names[rnd.answer]}** ({player['club']}).")
+        st.success(t("Giusto: è **{x}** ({x2}).", x=f"{names[rnd.answer]}", x2=f"{player['club']}"))
     else:
-        st.error(f"Era **{names[rnd.answer]}** ({player['club']}).")
-    st.markdown(f"[Apri la sua scheda](/giocatori?id={rnd.answer})")
+        st.error(t("Era **{x}** ({x2}).", x=f"{names[rnd.answer]}", x2=f"{player['club']}"))
+    st.markdown(t("[Apri la sua scheda](/giocatori?id={x})", x=f"{rnd.answer}"))
     st.stop()
 
-st.subheader("Chi è?")
+st.subheader(t("Chi è?"))
 cols = st.columns(2)
 for k, option in enumerate(rnd.options):
     wrong = option in st.session_state["g_wrong"]
@@ -103,7 +108,7 @@ for k, option in enumerate(rnd.options):
             st.session_state["g_played"] += 1
         st.rerun()
 if st.session_state["g_seen"] < len(clues) and st.button(
-    "Un altro indizio", icon=":material/lightbulb:"
+    t("Un altro indizio"), icon=":material/lightbulb:"
 ):
     st.session_state["g_seen"] += 1
     st.rerun()

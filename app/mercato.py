@@ -17,15 +17,18 @@ import pandas as pd
 import streamlit as st
 
 from xmercato import app_style, publish
+from xmercato.i18n import t
 from xmercato.ingest.football_data_org import ATTRIBUTION
 from xmercato.recommend import availability, careers, market
-from xmercato.recommend.slots import LABELS
+from xmercato.recommend.slots import LABELS as SLOT_LABELS
+
+LABELS = {k: t(v) for k, v in SLOT_LABELS.items()}  # position names, translated
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "mercato"
 TM_URL = "https://www.transfermarkt.it/-/profil/spieler/{}"
 SHOWN = 15  # candidates listed after the filters
-EDITED = "modifica dall'app"
+EDITED = t("modifica dall'app")
 
 
 @st.cache_data
@@ -47,7 +50,7 @@ def load_projections(tag: str) -> pd.Series:
     return table.set_index("tm_id")["ga90"]
 
 
-PROJECTION_HELP = (
+PROJECTION_HELP = t(
     "Gol più assist ogni 90 minuti previsti per questa stagione, dalle ultime tre stagioni di "
     "Serie A (metodo Marcel: più peso alle recenti, avvicinate alla media del ruolo per chi ha "
     "giocato poco, corrette per l'età). Vuoto per chi non ha giocato in Serie A."
@@ -80,12 +83,12 @@ def compute_needs(
 
 def available_windows() -> list[str]:
     tags = [p.stem.removeprefix("rosa_") for p in FOLDER.glob("rosa_*.csv")]
-    return sorted(tags, key=lambda t: (t.split("_")[-1], t.startswith("estate")), reverse=True)
+    return sorted(tags, key=lambda i: (i.split("_")[-1], i.startswith("estate")), reverse=True)
 
 
 def window_label(tag: str) -> str:
     window, year = tag.rsplit("_", 1)
-    return f"{window.capitalize()} {year}"
+    return f"{t(window.capitalize())} {year}"
 
 
 def day(value: str) -> str:
@@ -95,32 +98,32 @@ def day(value: str) -> str:
 def needs_table(needs: pd.DataFrame) -> None:
     table = pd.DataFrame(
         {
-            "Ruolo": needs["slot"].map(LABELS),
-            "Urgenza": needs["punteggio"],
-            "Perché": needs["motivo"],
-            "Titolari attuali": needs["titolari_nomi"].fillna(""),
-            "In rosa": needs["giocatori"],
-            "Servono": needs["servono"],
-            "Valore titolari": needs["valore_titolari"],
+            t("Ruolo"): needs["slot"].map(LABELS),
+            t("Urgenza"): needs["punteggio"],
+            t("Perché"): needs["motivo"],
+            t("Titolari attuali"): needs["titolari_nomi"].fillna(""),
+            t("In rosa"): needs["giocatori"],
+            t("Servono"): needs["servono"],
+            t("Valore titolari"): needs["valore_titolari"],
         }
-    ).set_index("Ruolo")
+    ).set_index(t("Ruolo"))
     top = max(1.0, float(needs["punteggio"].max()))
     st.dataframe(
         table,
         width="stretch",
         height=35 * (len(table) + 1) + 3,
         column_config={
-            "Urgenza": st.column_config.ProgressColumn(
+            t("Urgenza"): st.column_config.ProgressColumn(
                 format="%.2f", min_value=0, max_value=top,
-                help="Somma pesata di profondità, qualità, età, contratti, rendimento e infortuni (vedi sotto)",
+                help=t("Somma pesata di profondità, qualità, età, contratti, rendimento e infortuni (vedi sotto)"),
             ),
-            "Perché": st.column_config.TextColumn(width="large"),
-            "In rosa": st.column_config.NumberColumn(help="Giocatori del ruolo nella rosa verificata"),
-            "Servono": st.column_config.NumberColumn(
-                help="Un ricambio per ogni titolare del modulo usato l'anno scorso; tre portieri"
+            t("Perché"): st.column_config.TextColumn(width="large"),
+            t("In rosa"): st.column_config.NumberColumn(help=t("Giocatori del ruolo nella rosa verificata")),
+            t("Servono"): st.column_config.NumberColumn(
+                help=t("Un ricambio per ogni titolare del modulo usato l'anno scorso; tre portieri")
             ),
-            "Valore titolari": st.column_config.NumberColumn(
-                format="%.1f mln", help="Media (geometrica) del valore dei titolari più probabili"
+            t("Valore titolari"): st.column_config.NumberColumn(
+                format="%.1f mln", help=t("Media (geometrica) del valore dei titolari più probabili")
             ),
         },
     )  # fmt: skip
@@ -135,14 +138,14 @@ def load_level(tag: str) -> pd.Series:
     return players.drop_duplicates("tm_id").set_index("tm_id")["ga90_a"]
 
 
-LEVEL_HELP = (
+LEVEL_HELP = t(
     "Gol più assist ogni 90 minuti nell'ultima stagione, riportati al livello della Serie A con "
     "i coefficienti di campionato (da chi si è spostato tra quel campionato e la Serie A). "
     "Vuoto sotto i 270 minuti."
 )
 
 
-GOOD_BUY_HELP = (
+GOOD_BUY_HELP = t(
     "Quanto è probabile che sia un buon acquisto, se pagato al valore di mercato: in due stagioni "
     "gioca abbastanza per il ruolo previsto e tiene il valore. Da come sono andati gli acquisti "
     "definitivi dei Big 5 dal 2015. Fasce larghe, perché il modello distingue poco: nella verifica "
@@ -150,7 +153,7 @@ GOOD_BUY_HELP = (
 )
 
 
-POINTS_HELP = (
+POINTS_HELP = t(
     "Punti in più attesi per la squadra a fine stagione se lo prende: quanto sale il valore del "
     "suo undici titolare (prende il posto del titolare più debole del ruolo, se vale di più; "
     "altrimenti zero) tradotto in gol fatti e subiti con le elasticità ricavate dalle quote, e "
@@ -162,25 +165,25 @@ def candidates_table(candidates: pd.DataFrame, proj: pd.Series, level: pd.Series
     table = pd.DataFrame(
         {
             "#": candidates["rango"],
-            "Giocatore": candidates["giocatore"],
-            "Probabilità": 100 * candidates["probabilita"],
-            "Ruolo previsto": candidates["ruolo_previsto"],
-            "Età": candidates["eta"],
-            "Club": candidates["club_attuale"],
-            "Campionato 25/26": candidates["campionato_2025_26"],
-            "Valore": candidates["valore_mln"],
-            "Minuti 25/26": 100 * candidates["minuti_quota"],
-            "Gol": candidates["gol"],
-            "Assist": candidates["assist"],
-            "G+A/90 livello A": candidates["tm_id"].map(level),
-            "Riuscita": candidates.get("fascia_riuscita", pd.Series("", index=candidates.index)),
-            "Punti in più": candidates.get(
+            t("Giocatore"): candidates["giocatore"],
+            t("Probabilità"): 100 * candidates["probabilita"],
+            t("Ruolo previsto"): candidates["ruolo_previsto"],
+            t("Età"): candidates["eta"],
+            t("Club"): candidates["club_attuale"],
+            t("Campionato 25/26"): candidates["campionato_2025_26"],
+            t("Valore"): candidates["valore_mln"],
+            t("Minuti 25/26"): 100 * candidates["minuti_quota"],
+            t("Gol"): candidates["gol"],
+            t("Assist"): candidates["assist"],
+            t("G+A/90 livello A"): candidates["tm_id"].map(level),
+            t("Riuscita"): candidates.get("fascia_riuscita", pd.Series("", index=candidates.index)),
+            t("Punti in più"): candidates.get(
                 "punti_in_piu", pd.Series(np.nan, index=candidates.index)
             ),
-            "G+A/90 previsti": candidates["tm_id"].map(proj),
-            "Contratto": candidates["scadenza"].replace("nan", ""),
-            "Stato": candidates["stato"],
-            "Scheda": candidates["tm_id"].map(TM_URL.format),
+            t("G+A/90 previsti"): candidates["tm_id"].map(proj),
+            t("Contratto"): candidates["scadenza"].replace("nan", ""),
+            t("Stato"): candidates["stato"],
+            t("Scheda"): candidates["tm_id"].map(TM_URL.format),
         }
     ).set_index("#")
     st.dataframe(
@@ -188,26 +191,26 @@ def candidates_table(candidates: pd.DataFrame, proj: pd.Series, level: pd.Series
         width="stretch",
         height=35 * (len(table) + 1) + 3,
         column_config={
-            "Età": st.column_config.NumberColumn(format="%.0f"),
-            "Valore": st.column_config.NumberColumn(format="%.1f mln", help="Transfermarkt, luglio 2026"),
-            "Minuti 25/26": st.column_config.ProgressColumn(
+            t("Età"): st.column_config.NumberColumn(format="%.0f"),
+            t("Valore"): st.column_config.NumberColumn(format="%.1f mln", help=t("Transfermarkt, luglio 2026")),
+            t("Minuti 25/26"): st.column_config.ProgressColumn(
                 format="%.0f%%", min_value=0, max_value=100,
-                help="Quota dei minuti di campionato della sua squadra giocati nel 2025/26",
+                help=t("Quota dei minuti di campionato della sua squadra giocati nel 2025/26"),
             ),
-            "Ruolo previsto": st.column_config.TextColumn(
-                help="Rispetto al valore dei titolari attuali del ruolo: titolare se vale almeno "
-                "quanto loro, rotazione se almeno la metà, altrimenti riserva",
+            t("Ruolo previsto"): st.column_config.TextColumn(
+                help=t("Rispetto al valore dei titolari attuali del ruolo: titolare se vale almeno "
+                "quanto loro, rotazione se almeno la metà, altrimenti riserva"),
             ),
-            "Probabilità": st.column_config.NumberColumn(
+            t("Probabilità"): st.column_config.NumberColumn(
                 format="%.1f%%",
-                help="Stima della probabilità che il club lo prenda in questa finestra, "
-                "da come hanno comprato i club di Serie A dal 2019. Non dice se sarebbe un buon acquisto",
+                help=t("Stima della probabilità che il club lo prenda in questa finestra, "
+                "da come hanno comprato i club di Serie A dal 2019. Non dice se sarebbe un buon acquisto"),
             ),
-            "Scheda": st.column_config.LinkColumn(display_text="Transfermarkt"),
-            "G+A/90 previsti": st.column_config.NumberColumn(format="%.2f", help=PROJECTION_HELP),
-            "G+A/90 livello A": st.column_config.NumberColumn(format="%.2f", help=LEVEL_HELP),
-            "Riuscita": st.column_config.TextColumn(help=GOOD_BUY_HELP),
-            "Punti in più": st.column_config.NumberColumn(format="%+.1f", help=POINTS_HELP),
+            t("Scheda"): st.column_config.LinkColumn(display_text=t("Transfermarkt")),
+            t("G+A/90 previsti"): st.column_config.NumberColumn(format="%.2f", help=PROJECTION_HELP),
+            t("G+A/90 livello A"): st.column_config.NumberColumn(format="%.2f", help=LEVEL_HELP),
+            t("Riuscita"): st.column_config.TextColumn(help=GOOD_BUY_HELP),
+            t("Punti in più"): st.column_config.NumberColumn(format="%+.1f", help=POINTS_HELP),
         },
     )  # fmt: skip
 
@@ -217,16 +220,18 @@ def all_clubs_table(needs: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for club_name, group in needs.sort_values("rango").groupby("club"):
         top = group.head(3)
-        row = {"Squadra": club_name}
+        row = {t("Squadra"): club_name}
         for k, (_, need) in enumerate(top.iterrows(), start=1):
-            row[f"Priorità {k}"] = LABELS.get(need["slot"], need["slot"])
-            row[f"Urgenza {k}"] = need["punteggio"]
+            row[t("Priorità {k}", k=k)] = LABELS.get(need["slot"], need["slot"])
+            row[t("Urgenza {k}", k=k)] = need["punteggio"]
         rows.append(row)
-    return pd.DataFrame(rows).sort_values("Urgenza 1", ascending=False, ignore_index=True)
+    return pd.DataFrame(rows).sort_values(t("Urgenza 1"), ascending=False, ignore_index=True)
 
 
 ALL_CLUBS_CONFIG = {
-    f"Urgenza {k}": st.column_config.ProgressColumn(format="%.2f", min_value=0, max_value=1.5)
+    t("Urgenza {k}", k=k): st.column_config.ProgressColumn(
+        format="%.2f", min_value=0, max_value=1.5
+    )
     for k in (1, 2, 3)
 }
 
@@ -237,20 +242,20 @@ def squad_table(squad: pd.DataFrame, absences: pd.DataFrame, proj: pd.Series) ->
     back = latest.set_index("giocatore")["rientro"] if len(latest) else pd.Series(dtype=str)
     table = pd.DataFrame(
         {
-            "Giocatore": squad["giocatore"],
-            "Ruolo": squad["slot"].map(LABELS),
-            "Età": squad["eta"],
-            "Valore": squad["valore"],
-            "Contratto": squad["scadenza"].fillna("").astype(str).str[:10],
-            "Tipo": squad["tipo"].fillna("").str.replace("_", " "),
-            "Stato": squad["stato"],
-            "Rientro": squad["giocatore"].map(back).fillna(""),
-            "G+A/90 previsti": squad["tm_id"].map(proj),
+            t("Giocatore"): squad["giocatore"],
+            t("Ruolo"): squad["slot"].map(LABELS),
+            t("Età"): squad["eta"],
+            t("Valore"): squad["valore"],
+            t("Contratto"): squad["scadenza"].fillna("").astype(str).str[:10],
+            t("Tipo"): squad["tipo"].fillna("").str.replace("_", " "),
+            t("Stato"): squad["stato"],
+            t("Rientro"): squad["giocatore"].map(back).fillna(""),
+            t("G+A/90 previsti"): squad["tm_id"].map(proj),
         }
     )
     order = {slot: k for k, slot in enumerate(LABELS)}
     table = table.assign(_o=squad["slot"].map(order)).sort_values(
-        ["_o", "Valore"], ascending=[True, False]
+        ["_o", t("Valore")], ascending=[True, False]
     )
     st.dataframe(
         table.drop(columns="_o"),
@@ -258,9 +263,11 @@ def squad_table(squad: pd.DataFrame, absences: pd.DataFrame, proj: pd.Series) ->
         width="stretch",
         height=35 * (len(table) + 1) + 3,
         column_config={
-            "Età": st.column_config.NumberColumn(format="%.0f"),
-            "Valore": st.column_config.NumberColumn(format="%.1f mln"),
-            "G+A/90 previsti": st.column_config.NumberColumn(format="%.2f", help=PROJECTION_HELP),
+            t("Età"): st.column_config.NumberColumn(format="%.0f"),
+            t("Valore"): st.column_config.NumberColumn(format="%.1f mln"),
+            t("G+A/90 previsti"): st.column_config.NumberColumn(
+                format="%.2f", help=PROJECTION_HELP
+            ),
         },
     )
 
@@ -270,11 +277,11 @@ def edit_absences(club: str, squad: pd.DataFrame, all_absences: pd.DataFrame) ->
     mine = all_absences[all_absences["club"] == club]
     shown = pd.DataFrame(
         {
-            "Giocatore": mine["giocatore"],
-            "Problema": mine["problema"],
-            "Rientro": mine["rientro"],
-            "Rientro stimato": pd.to_datetime(mine["rientro_stimato"]).dt.date,
-            "Fonte": mine["fonte"],
+            t("Giocatore"): mine["giocatore"],
+            t("Problema"): mine["problema"],
+            t("Rientro"): mine["rientro"],
+            t("Rientro stimato"): pd.to_datetime(mine["rientro_stimato"]).dt.date,
+            t("Fonte"): mine["fonte"],
         }
     ).reset_index(drop=True)
     edited = st.data_editor(
@@ -284,30 +291,30 @@ def edit_absences(club: str, squad: pd.DataFrame, all_absences: pd.DataFrame) ->
         hide_index=True,
         width="stretch",
         column_config={
-            "Giocatore": st.column_config.SelectboxColumn(
+            t("Giocatore"): st.column_config.SelectboxColumn(
                 options=sorted(squad["giocatore"]), required=True
             ),
-            "Problema": st.column_config.TextColumn(help="In breve, per esempio: muscolare, crociato"),
-            "Rientro": st.column_config.TextColumn(help="Come lo dice la notizia, per esempio: dicembre"),
-            "Rientro stimato": st.column_config.DateColumn(
+            t("Problema"): st.column_config.TextColumn(help=t("In breve, per esempio: muscolare, crociato")),
+            t("Rientro"): st.column_config.TextColumn(help=t("Come lo dice la notizia, per esempio: dicembre")),
+            t("Rientro stimato"): st.column_config.DateColumn(
                 format="DD/MM/YYYY",
-                help="Data usata nel calcolo: chi rientra dopo la chiusura della finestra non conta "
-                "nella rosa. Vuota se non si sa",
+                help=t("Data usata nel calcolo: chi rientra dopo la chiusura della finestra non conta "
+                "nella rosa. Vuota se non si sa"),
             ),
-            "Fonte": st.column_config.LinkColumn(display_text="notizia"),
+            t("Fonte"): st.column_config.LinkColumn(display_text="notizia"),
         },
     )  # fmt: skip
-    edited = edited.dropna(subset=["Giocatore"])
-    edited = edited[edited["Giocatore"].astype(str).str.len() > 0]
+    edited = edited.dropna(subset=[t("Giocatore")])
+    edited = edited[edited[t("Giocatore")].astype(str).str.len() > 0]
     today = pd.Timestamp.today().normalize()
     rows = pd.DataFrame(
         {
             "club": club,
-            "giocatore": edited["Giocatore"].astype(str),
-            "problema": edited["Problema"].fillna("").astype(str),
-            "rientro": edited["Rientro"].fillna("").astype(str),
-            "rientro_stimato": pd.to_datetime(edited["Rientro stimato"], errors="coerce"),
-            "fonte": edited["Fonte"].fillna("").astype(str).replace("", EDITED),
+            "giocatore": edited[t("Giocatore")].astype(str),
+            "problema": edited[t("Problema")].fillna("").astype(str),
+            "rientro": edited[t("Rientro")].fillna("").astype(str),
+            "rientro_stimato": pd.to_datetime(edited[t("Rientro stimato")], errors="coerce"),
+            "fonte": edited[t("Fonte")].fillna("").astype(str).replace("", EDITED),
             "aggiornato": today,
         }
     )
@@ -334,7 +341,7 @@ def edit_absences(club: str, squad: pd.DataFrame, all_absences: pd.DataFrame) ->
 def save_box(absences: pd.DataFrame, path: Path | None, changed: bool) -> None:
     left, right = st.columns(2)
     left.download_button(
-        "Scarica l'elenco (CSV)",
+        t("Scarica l'elenco (CSV)"),
         availability.to_csv(absences),
         file_name=path.name if path else "indisponibili.csv",
         mime="text/csv",
@@ -347,26 +354,33 @@ def save_box(absences: pd.DataFrame, path: Path | None, changed: bool) -> None:
         pass
     if not (secrets.get("token") and secrets.get("password") and path is not None):
         right.caption(
-            "Le modifiche valgono solo per te finché non ricarichi la pagina. Per salvarle per "
-            "tutti serve la configurazione descritta in docs/DATI.md."
+            t(
+                "Le modifiche valgono solo per te finché non ricarichi la pagina. Per salvarle per "
+                "tutti serve la configurazione descritta in docs/DATI.md."
+            )
         )
         return
-    with right.popover("Salva per tutti", disabled=not changed, width="stretch"):
-        password = st.text_input("Password", type="password", key="save_password")
-        if st.button("Salva nel repository", type="primary", key="save_button"):
+    with right.popover(t("Salva per tutti"), disabled=not changed, width="stretch"):
+        password = st.text_input(t("Password"), type="password", key="save_password")
+        if st.button(t("Salva nel repository"), type="primary", key="save_button"):
             if not hmac.compare_digest(password, str(secrets["password"])):
-                st.error("Password sbagliata.")
+                st.error(t("Password sbagliata."))
                 return
             relative = path.relative_to(ROOT).as_posix()
             url = publish.save_file(
                 secrets.get("repo", "Vinavil334/xMercato"),
                 relative,
                 availability.to_csv(absences),
-                f"Infortunati: modifica dall'app del {pd.Timestamp.today():%d/%m/%Y}",
+                t("Infortunati: modifica dall'app del {x}", x=f"{pd.Timestamp.today():%d/%m/%Y}"),
                 secrets["token"],
                 secrets.get("branch", "main"),
             )
-            st.success(f"Salvato. L'app si aggiorna da sola in un paio di minuti. [Commit]({url})")
+            st.success(
+                t(
+                    "Salvato. L'app si aggiorna da sola in un paio di minuti. [Commit]({url})",
+                    url=url,
+                )
+            )
 
 
 # --------------------------------------------------------------------------------- page
@@ -375,12 +389,12 @@ app_style.inject()
 hero_box = st.container()
 tags = available_windows()
 if not tags:
-    st.error("Mancano i file in `mercato/`: generali con `uv run xmercato mercato suggerisci`.")
+    st.error(t("Mancano i file in `mercato/`: generali con `uv run xmercato mercato suggerisci`."))
     st.stop()
 
 with st.sidebar:
-    st.header("Finestra")
-    tag = st.selectbox("Finestra di mercato", tags, format_func=window_label)
+    st.header(t("Finestra"))
+    tag = st.selectbox(t("Finestra di mercato"), tags, format_func=window_label)
 parts, candidates, info = load(tag)
 proj = load_projections(tag)
 window = info.get("finestra", tag.rsplit("_", 1)[0])
@@ -394,32 +408,36 @@ if key not in st.session_state:
 original = read_absences(str(path) if path else None)
 
 with hero_box:
-    chips = [f"Finestra di {window_label(tag)}", f"Apre il {day(opens)}"]
+    chips = [t("Finestra di {x}", x=f"{window_label(tag)}"), t("Apre il {x}", x=f"{day(opens)}")]
     if info.get("indisponibili_al"):
-        chips.append(f"Infortuni al {day(info['indisponibili_al'])}")
+        chips.append(t("Infortuni al {x}", x=f"{day(info['indisponibili_al'])}"))
     if info.get("risultati_al"):
-        chips.append(f"Risultati al {day(info['risultati_al'])}")
+        chips.append(t("Risultati al {x}", x=f"{day(info['risultati_al'])}"))
     app_style.hero(
-        "Mercato",
-        "Dove la rosa di ogni squadra è più debole e quali giocatori potrebbero coprire il buco, "
-        "tenendo conto di rendimento, età, contratti e infortuni.",
-        kicker="xMercato · Serie A",
+        t("Mercato"),
+        t(
+            "Dove la rosa di ogni squadra è più debole e quali giocatori potrebbero coprire il buco, "
+            "tenendo conto di rendimento, età, contratti e infortuni."
+        ),
+        kicker=t("xMercato · Serie A"),
         chips=chips,
     )
 
-club = st.selectbox("Squadra", sorted(parts.squad["club"].unique()), key="club")
+club = st.selectbox(t("Squadra"), sorted(parts.squad["club"].unique()), key="club")
 squad_club = parts.squad[parts.squad["club"] == club]
 club_cards = st.container()
 
 today = min(pd.Timestamp(opens), pd.Timestamp.today().normalize())
 tab_needs, tab_squad, tab_candidates, tab_all = st.tabs(
-    ["Fabbisogni", "Rosa e infortuni", "Candidati", "Tutte le squadre"]
+    [t("Fabbisogni"), t("Rosa e infortuni"), t("Candidati"), t("Tutte le squadre")]
 )
 
 with tab_squad:
     st.markdown(
-        "**Infortunati** · aggiungi una riga in fondo, cambia una cella o seleziona una riga "
-        "per eliminarla: fabbisogni e candidati si ricalcolano subito."
+        t(
+            "**Infortunati** · aggiungi una riga in fondo, cambia una cella o seleziona una riga "
+            "per eliminarla: fabbisogni e candidati si ricalcolano subito."
+        )
     )
     absences = edit_absences(club, squad_club, st.session_state[key])
     changed = availability.to_csv(absences) != availability.to_csv(original)
@@ -436,29 +454,29 @@ with club_cards:
     app_style.cards(
         [
             (
-                "Primo fabbisogno",
+                t("Primo fabbisogno"),
                 LABELS.get(top_need["slot"], top_need["slot"]) if top_need is not None else "—",
-                f"urgenza {top_need['punteggio']:.2f}" if top_need is not None else "",
+                t("urgenza {x}", x=f"{top_need['punteggio']:.2f}") if top_need is not None else "",
                 "male",
             ),
             (
-                "Rosa",
-                f"{len(mine)} giocatori",
-                f"età media {mine['eta'].mean():.1f} anni",
+                t("Rosa"),
+                t("{x} giocatori", x=f"{len(mine)}"),
+                t("età media {x} anni", x=f"{mine['eta'].mean():.1f}"),
                 "neutro",
             ),
             (
-                "Valore della rosa",
-                f"{mine['valore'].sum():.0f} mln",
-                "valori Transfermarkt",
+                t("Valore della rosa"),
+                t("{x} mln", x=f"{mine['valore'].sum():.0f}"),
+                t("valori Transfermarkt"),
                 "bene",
             ),
             (
-                "Infortunati",
+                t("Infortunati"),
                 str(len(hurt)),
                 ", ".join(hurt["giocatore"].head(3)) + (" …" if len(hurt) > 3 else "")
                 if len(hurt)
-                else "nessuno al momento",
+                else t("nessuno al momento"),
                 "attenzione",
             ),
         ]
@@ -466,35 +484,40 @@ with club_cards:
 
 with tab_squad:
     if changed:
-        st.info("Elenco modificato: fabbisogni e candidati tengono già conto delle modifiche.")
-        if st.button("Annulla le modifiche", key="reset"):
+        st.info(t("Elenco modificato: fabbisogni e candidati tengono già conto delle modifiche."))
+        if st.button(t("Annulla le modifiche"), key="reset"):
             st.session_state[key] = original
             st.session_state.pop(f"editor_{club}", None)
             st.rerun()
     save_box(st.session_state[key], path, changed)
-    st.markdown(f"**Rosa · {len(squad_club)} giocatori**")
+    st.markdown(t("**Rosa · {x} giocatori**", x=f"{len(squad_club)}"))
     club_absences = st.session_state[key][st.session_state[key]["club"] == club]
     squad_table(squad[squad["club"] == club], club_absences, proj)
 
 with tab_needs:
-    st.subheader(f"Dove la rosa è più debole · {window_label(tag)}")
+    st.subheader(t("Dove la rosa è più debole · {x}", x=f"{window_label(tag)}"))
     needs_table(club_needs)
     notes = []
     if info.get("risultati_al"):
         notes.append(
-            f"Rendimento della stagione calcolato sui risultati fino al {day(info['risultati_al'])}."
+            t(
+                "Rendimento della stagione calcolato sui risultati fino al {x}.",
+                x=f"{day(info['risultati_al'])}",
+            )
         )
     if info.get("indisponibili_al"):
         notes.append(
-            f"Infortunati aggiornati al {day(info['indisponibili_al'])}"
-            + (", con le tue modifiche" if changed else "")
-            + ": chi resta fuori oltre la finestra non conta nella rosa."
+            t("Infortunati aggiornati al {x}", x=f"{day(info['indisponibili_al'])}")
+            + (t(", con le tue modifiche") if changed else "")
+            + t(": chi resta fuori oltre la finestra non conta nella rosa.")
         )
     if info.get("marcatori"):
-        notes.append(f"Gol e assist degli attaccanti: {ATTRIBUTION}.")
+        notes.append(t("Gol e assist degli attaccanti: {x}.", x=f"{ATTRIBUTION}"))
     notes.append(
-        "Più che una previsione è una lettura della rosa: dei segnali, solo il rendimento dei "
-        "reparti si è visto anche negli acquisti veri delle finestre passate (vedi sotto)."
+        t(
+            "Più che una previsione è una lettura della rosa: dei segnali, solo il rendimento dei "
+            "reparti si è visto anche negli acquisti veri delle finestre passate (vedi sotto)."
+        )
     )
     st.caption(" ".join(notes))
 
@@ -502,9 +525,11 @@ with tab_candidates:
     left, middle, right, abroad = st.columns([2, 1, 1, 1], vertical_alignment="bottom")
     order = list(club_needs["slot"])
     slot = left.selectbox(
-        "Ruolo",
+        t("Ruolo"),
         order,
-        format_func=lambda s: f"{LABELS[s]} (urgenza {order.index(s) + 1}ª)",
+        format_func=lambda s: t(
+            "{x} (urgenza {x2}ª)", x=f"{LABELS[s]}", x2=f"{order.index(s) + 1}"
+        ),
         key=f"slot_{club}",
     )
     here = candidates[(candidates["club"] == club) & (candidates["slot"] == slot)].copy()
@@ -512,28 +537,28 @@ with tab_candidates:
         here, st.session_state[key], today, market.window_end(pd.Timestamp(opens), window)
     )
     here["stato"] = note
-    max_age = middle.slider("Età massima", 17, 40, 40, key="max_age")
+    max_age = middle.slider(t("Età massima"), 17, 40, 40, key="max_age")
     max_value = right.number_input(
-        "Valore massimo (mln)", 0.0, 300.0, float(max(1.0, here["valore_mln"].max())), step=1.0
+        t("Valore massimo (mln)"), 0.0, 300.0, float(max(1.0, here["valore_mln"].max())), step=1.0
     )
     only_abroad = abroad.toggle(
-        "Solo dall'estero", key="abroad", help="Giocatori che non giocano in Serie A"
+        t("Solo dall'estero"), key="abroad", help=t("Giocatori che non giocano in Serie A")
     )
     shown = here[~out & (here["eta"].fillna(0) <= max_age) & (here["valore_mln"] <= max_value)]
     if only_abroad:
         shown = shown[shown["estero"]]
     shown = shown.head(SHOWN)
     if shown.empty:
-        st.info("Nessun candidato con questi filtri.")
+        st.info(t("Nessun candidato con questi filtri."))
     else:
         candidates_table(shown, proj, load_level(tag))
     if out.any():
         names = ", ".join(here.loc[out, "giocatore"])
-        st.caption(f"Tolti perché infortunati oltre la finestra: {names}.")
+        st.caption(t("Tolti perché infortunati oltre la finestra: {names}.", names=names))
 
-with st.expander("Come funziona, quanto è affidabile, cosa non fa"):
+with st.expander(t("Come funziona, quanto è affidabile, cosa non fa")):
     st.markdown(
-        """
+        t("""
 - **Fabbisogni.** Per ogni ruolo: quanti giocatori ci sono rispetto a quanti ne servono col modulo
   usato l'anno scorso (un ricambio per titolare, tre portieri); quanto valgono i titolari rispetto a
   un titolare tipico della squadra, confrontato col distacco che c'è di solito nelle altre squadre;
@@ -565,19 +590,23 @@ with st.expander("Come funziona, quanto è affidabile, cosa non fa"):
 - **Cosa non fa.** Non vede i voti in pagella. Non dice se l'acquisto sarebbe buono: quella stima arriva con le proiezioni dei
   giocatori. Non vede Serie B, Sudamerica e gli altri campionati senza statistiche nel dataset (circa
   un acquisto su tre arriva da lì). Valori e club sono fermi a luglio 2026, statistiche al 2025/26.
-"""
+""")
     )
 st.caption(
-    "Dati: [Transfermarkt](https://www.transfermarkt.it) tramite il dataset pubblico "
-    "[transfermarkt-datasets](https://github.com/dcaribou/transfermarkt-datasets) (CC0) e rose "
-    "verificate a mano. Sono stime per divertimento, non consigli."
+    t(
+        "Dati: [Transfermarkt](https://www.transfermarkt.it) tramite il dataset pubblico "
+        "[transfermarkt-datasets](https://github.com/dcaribou/transfermarkt-datasets) (CC0) e rose "
+        "verificate a mano. Sono stime per divertimento, non consigli."
+    )
 )
 
 
 with tab_all:
     st.markdown(
-        "**Le tre priorità di ogni squadra**, ordinate per l'urgenza del primo fabbisogno. "
-        "Stesso calcolo della scheda Fabbisogni, con gli infortuni come li vedi qui."
+        t(
+            "**Le tre priorità di ogni squadra**, ordinate per l'urgenza del primo fabbisogno. "
+            "Stesso calcolo della scheda Fabbisogni, con gli infortuni come li vedi qui."
+        )
     )
     st.dataframe(all_clubs_table(needs), hide_index=True, width="stretch",
                  height=35 * 21 + 3, column_config=ALL_CLUBS_CONFIG)  # fmt: skip

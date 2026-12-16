@@ -11,6 +11,8 @@ from page to page and can be shared.
 
 from __future__ import annotations
 
+import re
+
 import streamlit as st
 
 from xmercato.i18n_en import EN
@@ -30,9 +32,22 @@ def english() -> bool:
     return lang() == "en"
 
 
+def _ordinals(text: str) -> str:
+    """English translations write every ordinal as "{n}th": fix 1st, 2nd, 3rd, 21st…"""
+
+    def suffix(match: re.Match) -> str:
+        n = int(match.group(1))
+        end = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+        return f"{n}{end}"
+
+    return re.sub(r"\b(\d+)th\b", suffix, text)
+
+
 def t(text: str, **values) -> str:
-    out = EN.get(text, text) if english() else text
-    return out.format(**values) if values else out
+    if not english():
+        return text.format(**values) if values else text
+    out = EN.get(text, text)
+    return _ordinals(out.format(**values)) if values else out
 
 
 def _changed() -> None:
