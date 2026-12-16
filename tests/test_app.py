@@ -442,3 +442,15 @@ def test_quanto_ci_azzecca_page_shows_calibration_and_past_tests():
     at = AppTest.from_file(str(Path(APP).with_name("affidabilita.py")), default_timeout=60).run()
     assert not at.exception
     assert sum("Riferimento" in m.value for m in at.markdown) >= 5
+
+
+def test_pages_switch_to_english_from_the_link(monkeypatch):
+    monkeypatch.setattr(football_data, "load_results", _offline)
+    st.cache_data.clear()
+    at = AppTest.from_file(str(Path(APP).with_name("previsioni.py")), default_timeout=60)
+    at.query_params["lang"] = "en"
+    at.run()
+    assert not at.exception
+    page = " ".join(h.proto.body for h in at.get("html"))
+    assert "Predictions put to the test" in page
+    assert "Le previsioni alla prova" not in page

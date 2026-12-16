@@ -10,6 +10,7 @@ import streamlit as st
 
 from xmercato import app_style
 from xmercato.evaluation import calibration
+from xmercato.i18n import t
 
 PATH = Path(__file__).resolve().parents[1] / "previsioni" / "verifica.csv"
 MODEL, BOOK = "Modello", "Bookmaker"
@@ -52,11 +53,12 @@ def calibration_chart(games: pd.DataFrame) -> alt.LayerChart:
         part = calibration.reliability(games[cols].to_numpy(), games["esito"])
         rows.append(part.assign(Chi=who))
     data = pd.concat(rows, ignore_index=True)
+    data["Chi"] = data["Chi"].map(t)
     data["Previsto"], data["Accaduto"] = 100 * data["previsto"], 100 * data["accaduto"]
     scale = alt.Scale(domain=[0, 100])
     color = alt.Color(
         "Chi:N",
-        scale=alt.Scale(domain=list(COLORS), range=list(COLORS.values())),
+        scale=alt.Scale(domain=[t(k) for k in COLORS], range=list(COLORS.values())),
         legend=alt.Legend(title=None, orient="top"),
     )
     diagonal = (
@@ -65,17 +67,17 @@ def calibration_chart(games: pd.DataFrame) -> alt.LayerChart:
         .encode(x="x:Q", y="y:Q")
     )
     base = alt.Chart(data).encode(
-        x=alt.X("Previsto:Q", scale=scale, title="Probabilità data (%)"),
-        y=alt.Y("Accaduto:Q", scale=scale, title="Quante volte è successo (%)"),
+        x=alt.X("Previsto:Q", scale=scale, title=t("Probabilità data (%)")),
+        y=alt.Y("Accaduto:Q", scale=scale, title=t("Quante volte è successo (%)")),
         color=color,
     )
     lines = base.mark_line(strokeWidth=2)
     dots = base.mark_circle(size=90, opacity=1, stroke="white", strokeWidth=2).encode(
         tooltip=[
-            alt.Tooltip("Chi:N"),
-            alt.Tooltip("Previsto:Q", title="Probabilità media data", format=".0f"),
-            alt.Tooltip("Accaduto:Q", title="Successo davvero (%)", format=".0f"),
-            alt.Tooltip("n:Q", title="Previsioni"),
+            alt.Tooltip("Chi:N", title=t("Chi")),
+            alt.Tooltip("Previsto:Q", title=t("Probabilità media data"), format=".0f"),
+            alt.Tooltip("Accaduto:Q", title=t("Successo davvero (%)"), format=".0f"),
+            alt.Tooltip("n:Q", title=t("Previsioni")),
         ]
     )
     return (diagonal + lines + dots).properties(height=320)
@@ -84,7 +86,7 @@ def calibration_chart(games: pd.DataFrame) -> alt.LayerChart:
 def hits_chart(games: pd.DataFrame) -> alt.Chart:
     weekly = calibration.by_matchday(games)
     long = weekly.melt(["settimana", "partite"], ["modello", "bookmaker"], "Chi", "Azzeccati")
-    long["Chi"] = long["Chi"].map({"modello": MODEL, "bookmaker": BOOK})
+    long["Chi"] = long["Chi"].map({"modello": t(MODEL), "bookmaker": t(BOOK)})
     long["Azzeccati"] = 100 * long["Azzeccati"]
     return (
         alt.Chart(long)
@@ -95,17 +97,19 @@ def hits_chart(games: pd.DataFrame) -> alt.Chart:
                 title=None,
                 axis=alt.Axis(format="%d/%m", grid=False, labelOverlap=True, tickCount=8),
             ),
-            y=alt.Y("Azzeccati:Q", title="Esiti azzeccati finora (%)", scale=alt.Scale(zero=False)),
+            y=alt.Y(
+                "Azzeccati:Q", title=t("Esiti azzeccati finora (%)"), scale=alt.Scale(zero=False)
+            ),
             color=alt.Color(
                 "Chi:N",
-                scale=alt.Scale(domain=list(COLORS), range=list(COLORS.values())),
+                scale=alt.Scale(domain=[t(k) for k in COLORS], range=list(COLORS.values())),
                 legend=alt.Legend(title=None, orient="top"),
             ),
             tooltip=[
-                alt.Tooltip("settimana:T", title="Fino al", format="%d/%m/%Y"),
-                alt.Tooltip("Chi:N"),
-                alt.Tooltip("Azzeccati:Q", format=".1f"),
-                alt.Tooltip("partite:Q", title="Partite"),
+                alt.Tooltip("settimana:T", title=t("Fino al"), format="%d/%m/%Y"),
+                alt.Tooltip("Chi:N", title=t("Chi")),
+                alt.Tooltip("Azzeccati:Q", title=t("Azzeccati"), format=".1f"),
+                alt.Tooltip("partite:Q", title=t("Partite")),
             ],
         )
         .properties(height=260)
@@ -114,15 +118,18 @@ def hits_chart(games: pd.DataFrame) -> alt.Chart:
 
 app_style.inject()
 app_style.hero(
-    "Quanto ci azzecca",
-    "Ogni modello del sito messo alla prova: le previsioni di questa stagione contro risultati e "
-    "bookmaker, giornata dopo giornata, e gli altri modelli verificati sulle stagioni passate.",
-    kicker="xMercato · Trasparenza",
+    t("Quanto ci azzecca"),
+    t(
+        "Ogni modello del sito messo alla prova: le previsioni di questa stagione contro "
+        "risultati e bookmaker, giornata dopo giornata, e gli altri modelli verificati sulle "
+        "stagioni passate."
+    ),
+    kicker=t("xMercato · Trasparenza"),
 )
 
-st.subheader("Le previsioni di questa stagione")
+st.subheader(t("Le previsioni di questa stagione"))
 if not PATH.exists():
-    st.info("Nessuna partita ancora verificata: torna dopo la prossima giornata.")
+    st.info(t("Nessuna partita ancora verificata: torna dopo la prossima giornata."))
 else:
     games = load()
     hit = (games["previsto"] == games["esito"]).mean()
@@ -133,39 +140,46 @@ else:
     book_hit = (pd.Series(["1", "X", "2"]).iloc[book_pick].to_numpy() == priced["esito"]).mean()
     app_style.cards(
         [
-            ("Partite verificate", f"{len(games)}", f"{(games['tipo'] == 'pubblicata').sum()} pubblicate prima del via", "neutro"),
-            ("Esiti azzeccati", f"{hit:.0%}", f"bookmaker {book_hit:.0%}", "bene" if hit >= book_hit else "attenzione"),
-            ("Log loss media", f"{games['log_loss'].mean():.3f}", f"bookmaker {priced['log_loss_book'].mean():.3f} · più bassa è meglio", "neutro"),
+            (t("Partite verificate"), f"{len(games)}", t("{n} pubblicate prima del via", n=(games["tipo"] == "pubblicata").sum()), "neutro"),
+            (t("Esiti azzeccati"), f"{hit:.0%}", f"bookmaker {book_hit:.0%}", "bene" if hit >= book_hit else "attenzione"),
+            (t("Log loss media"), f"{games['log_loss'].mean():.3f}", f"bookmaker {priced['log_loss_book'].mean():.3f} · " + t("più bassa è meglio"), "neutro"),
         ]
     )  # fmt: skip
     left, right = st.columns(2, gap="large")
     with left:
-        st.markdown("**Quando diciamo 60%, succede il 60% delle volte?**")
+        st.markdown(f"**{t('Quando diciamo 60%, succede il 60% delle volte?')}**")
         st.altair_chart(calibration_chart(games), width="stretch")
         st.caption(
-            "Ogni partita dà tre probabilità (1, X, 2), raggruppate per valore. Sulla diagonale "
-            "un modello perfettamente calibrato; sopra, l'evento è successo più spesso di quanto "
-            "detto. Con poche partite i punti ballano: conta la tendenza."
+            t(
+                "Ogni partita dà tre probabilità (1, X, 2), raggruppate per valore. Sulla "
+                "diagonale un modello perfettamente calibrato; sopra, l'evento è successo più "
+                "spesso di quanto detto. Con poche partite i punti ballano: conta la tendenza."
+            )
         )
     with right:
-        st.markdown("**Esiti azzeccati, settimana dopo settimana**")
+        st.markdown(f"**{t('Esiti azzeccati, settimana dopo settimana')}**")
         st.altair_chart(hits_chart(games), width="stretch")
         st.caption(
-            "Quota cumulata di partite in cui l'esito più probabile era quello giusto. Partita "
-            "per partita nella pagina [Previsioni](/previsioni)."
+            t(
+                "Quota cumulata di partite in cui l'esito più probabile era quello giusto. "
+                "Partita per partita nella pagina [Previsioni](/previsioni)."
+            )
         )
 
-st.subheader("Gli altri modelli, verificati sul passato")
+st.subheader(t("Gli altri modelli, verificati sul passato"))
 for row in range(0, len(PAST), 3):
     for col, (what, where, period, result, ref, short) in zip(
         st.columns(3), PAST[row : row + 3], strict=False
     ):
         box = col.container(border=True)
-        box.markdown(f"**{what}**")
-        box.caption(f"{where} · provato su {period}")
-        box.markdown(f"{result}  \nRiferimento: {ref}")
-        box.caption(short)
+        box.markdown(f"**{t(what)}**")
+        box.caption(f"{t(where)} · {t('provato su')} {t(period)}")
+        box.markdown(f"{t(result)}  \n{t('Riferimento')}: {t(ref)}")
+        box.caption(t(short))
 st.caption(
-    "Ogni modello è stato stimato su un periodo e provato su uno successivo, senza guardare i "
-    f"dati della prova. Metodo e numeri completi in [docs/STUDIO.md]({STUDY})."
+    t(
+        "Ogni modello è stato stimato su un periodo e provato su uno successivo, senza guardare "
+        "i dati della prova. Metodo e numeri completi in [docs/STUDIO.md]({url}).",
+        url=STUDY,
+    )
 )

@@ -15,6 +15,7 @@ import pandas as pd
 import streamlit as st
 
 from xmercato import app_style
+from xmercato.i18n import t, tr_config, tr_frame
 
 PATH = Path(__file__).resolve().parents[1] / "previsioni" / "verifica.csv"
 MODEL, BOOK = "Modello", "Bookmaker"
@@ -46,14 +47,15 @@ def running_log_loss(games: pd.DataFrame) -> pd.DataFrame:
 
 
 def chart(running: pd.DataFrame) -> alt.Chart:
+    running = running.assign(Chi=running["Chi"].map(t))
     color = alt.Color(
         "Chi:N",
-        scale=alt.Scale(domain=list(COLORS), range=list(COLORS.values())),
+        scale=alt.Scale(domain=[t(k) for k in COLORS], range=list(COLORS.values())),
         legend=alt.Legend(title=None, orient="top"),
     )
     base = alt.Chart(running).encode(
         x=alt.X("settimana:T", title=None, axis=alt.Axis(format="%d/%m", grid=False)),
-        y=alt.Y("Log loss media:Q", scale=alt.Scale(zero=False), title="Log loss media"),
+        y=alt.Y("Log loss media:Q", scale=alt.Scale(zero=False), title=t("Log loss media")),
         color=color,
     )
     hover = alt.selection_point(fields=["settimana"], nearest=True, on="pointerover", empty=False)
@@ -63,10 +65,10 @@ def chart(running: pd.DataFrame) -> alt.Chart:
         .encode(
             opacity=alt.condition(hover, alt.value(1), alt.value(0)),
             tooltip=[
-                alt.Tooltip("settimana:T", title="Settimana fino al", format="%d/%m/%Y"),
-                alt.Tooltip("Chi:N"),
-                alt.Tooltip("Log loss media:Q", format=".3f"),
-                alt.Tooltip("partite:Q", title="Partite"),
+                alt.Tooltip("settimana:T", title=t("Settimana fino al"), format="%d/%m/%Y"),
+                alt.Tooltip("Chi:N", title=t("Chi")),
+                alt.Tooltip("Log loss media:Q", title=t("Log loss media"), format=".3f"),
+                alt.Tooltip("partite:Q", title=t("Partite")),
             ],
         )
         .add_params(hover)
@@ -104,22 +106,25 @@ def table(games: pd.DataFrame) -> pd.DataFrame:
 
 app_style.inject()
 app_style.hero(
-    "Le previsioni alla prova",
-    "Ogni mattina il modello dà le probabilità 1X2 della giornata successiva. "
-    "Qui le confrontiamo con i risultati e con le quote dei bookmaker.",
-    kicker="xMercato · Previsioni",
+    t("Le previsioni alla prova"),
+    t(
+        "Ogni mattina il modello dà le probabilità 1X2 della giornata successiva. "
+        "Qui le confrontiamo con i risultati e con le quote dei bookmaker."
+    ),
+    kicker=t("xMercato · Previsioni"),
 )
 
 if not PATH.exists():
-    st.info("Nessuna partita ancora verificata: torna dopo la prossima giornata.")
+    st.info(t("Nessuna partita ancora verificata: torna dopo la prossima giornata."))
     st.stop()
 
 games = load()
 choice = st.segmented_control(
-    "Quali previsioni",
+    t("Quali previsioni"),
     list(KINDS),
     default="Tutte",
-    help=(
+    format_func=t,
+    help=t(
         "Pubblicate: salvate prima del calcio d'inizio. Ricostruite: le partite di questa "
         "stagione giocate prima che il sito pubblicasse le previsioni, ricalcolate usando solo i "
         "risultati precedenti a ciascuna settimana."
@@ -128,7 +133,7 @@ choice = st.segmented_control(
 kind = KINDS.get(choice or "Tutte")
 shown = games if kind is None else games[games["tipo"] == kind]
 if shown.empty:
-    st.info("Nessuna partita di questo tipo, per ora.")
+    st.info(t("Nessuna partita di questo tipo, per ora."))
     st.stop()
 
 hit = (shown["previsto"] == shown["esito"]).mean()
@@ -147,40 +152,50 @@ same_loss = priced["log_loss"].mean() if len(priced) else np.nan
 published = int((shown["tipo"] == "pubblicata").sum())
 app_style.cards(
     [
-        ("Partite verificate", f"{len(shown)}", f"{published} pubblicate prima del via", "neutro"),
-        ("Esito più probabile azzeccato", f"{hit:.0%}", "bookmaker n.d." if np.isnan(book_hit) else f"bookmaker {book_hit:.0%}", "bene" if np.isnan(book_hit) or hit >= book_hit else "attenzione"),
-        ("Log loss media", f"{loss:.3f}", "più bassa è meglio" if np.isnan(book_loss) else f"bookmaker {book_loss:.3f} · più bassa è meglio", "bene" if np.isnan(book_loss) or same_loss <= book_loss else "attenzione"),
-        ("Partite meglio dei bookmaker", "n.d." if np.isnan(better) else f"{better:.0%}", "probabilità più alta sull'esito vero", "neutro"),
+        (t("Partite verificate"), f"{len(shown)}", t("{n} pubblicate prima del via", n=published), "neutro"),
+        (t("Esito più probabile azzeccato"), f"{hit:.0%}", "bookmaker n.d." if np.isnan(book_hit) else f"bookmaker {book_hit:.0%}", "bene" if np.isnan(book_hit) or hit >= book_hit else "attenzione"),
+        (t("Log loss media"), f"{loss:.3f}", t("più bassa è meglio") if np.isnan(book_loss) else f"bookmaker {book_loss:.3f} · " + t("più bassa è meglio"), "bene" if np.isnan(book_loss) or same_loss <= book_loss else "attenzione"),
+        (t("Partite meglio dei bookmaker"), "n.d." if np.isnan(better) else f"{better:.0%}", t("probabilità più alta sull'esito vero"), "neutro"),
     ]
 )  # fmt: skip
 
-st.subheader("Log loss media, stagione in corso")
+st.subheader(t("Log loss media, stagione in corso"))
 st.altair_chart(chart(running_log_loss(shown)), width="stretch")
 st.caption(
-    "La log loss misura quanto probabilità ha dato ciascuno all'esito che si è verificato: "
-    "più bassa è meglio. Un modello che dà sempre un terzo a 1, X e 2 farebbe 1.099. "
-    "Le quote dei bookmaker sono quelle di chiusura, senza il loro margine: sono il riferimento "
-    "più difficile da battere."
+    t(
+        "La log loss misura quanto probabilità ha dato ciascuno all'esito che si è verificato: "
+        "più bassa è meglio. Un modello che dà sempre un terzo a 1, X e 2 farebbe 1.099. "
+        "Le quote dei bookmaker sono quelle di chiusura, senza il loro margine: sono il "
+        "riferimento più difficile da battere."
+    )
 )
 
-st.subheader("Partita per partita")
+st.subheader(t("Partita per partita"))
 share = {
     c: st.column_config.ProgressColumn(format="%.0f%%", min_value=0, max_value=100)
     for c in ("1", "X", "2")
 }
+shown_table = table(shown)
+shown_table["Tipo"] = shown_table["Tipo"].map(t)
 st.dataframe(
-    table(shown),
+    tr_frame(shown_table),
     hide_index=True,
     width="stretch",
-    column_config={
-        **share,
-        "Azzeccato": st.column_config.CheckboxColumn(help="L'esito più probabile per il modello"),
-        "Bookmaker": st.column_config.TextColumn(help="L'esito più probabile per i bookmaker"),
-        "Meglio dei bookmaker": st.column_config.CheckboxColumn(
-            help="Il modello ha dato più probabilità dei bookmaker all'esito vero"
-        ),
-        "Tipo": st.column_config.TextColumn(
-            help="Pubblicata prima del calcio d'inizio, o ricostruita dopo"
-        ),
-    },
+    column_config=tr_config(
+        {
+            **share,
+            "Azzeccato": st.column_config.CheckboxColumn(
+                help=t("L'esito più probabile per il modello")
+            ),
+            "Bookmaker": st.column_config.TextColumn(
+                help=t("L'esito più probabile per i bookmaker")
+            ),
+            "Meglio dei bookmaker": st.column_config.CheckboxColumn(
+                help=t("Il modello ha dato più probabilità dei bookmaker all'esito vero")
+            ),
+            "Tipo": st.column_config.TextColumn(
+                help=t("Pubblicata prima del calcio d'inizio, o ricostruita dopo")
+            ),
+        }
+    ),
 )

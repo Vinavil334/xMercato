@@ -18,6 +18,7 @@ import pandas as pd
 import streamlit as st
 
 from xmercato import app_style, share_card
+from xmercato.i18n import t, tr_config, tr_frame
 from xmercato.models import aging
 from xmercato.recommend import careers
 from xmercato.recommend.slots import LABELS
@@ -43,10 +44,10 @@ def small_chart(seasons: pd.DataFrame, field: str, title: str, fmt: str, kind: s
         x=alt.X("Stagione:O", title=None, axis=alt.Axis(labelAngle=0)),
         y=alt.Y(f"{field}:Q", title=None, axis=alt.Axis(format=fmt, tickCount=4)),
         tooltip=[
-            alt.Tooltip("Stagione:O"),
+            alt.Tooltip("Stagione:O", title=t("Stagione")),
             alt.Tooltip("club:N", title="Club"),
-            alt.Tooltip(f"{field}:Q", title=title, format=fmt),
-            alt.Tooltip("minuti:Q", title="Minuti"),
+            alt.Tooltip(f"{field}:Q", title=t(title), format=fmt),
+            alt.Tooltip("minuti:Q", title=t("Minuti")),
         ],
     )
     if kind == "bar":
@@ -55,7 +56,7 @@ def small_chart(seasons: pd.DataFrame, field: str, title: str, fmt: str, kind: s
         mark = base.mark_line(color=GREEN, strokeWidth=2) + base.mark_point(
             color=GREEN, filled=True, size=70
         )
-    return mark.properties(title=alt.Title(title, anchor="start", fontSize=14), height=200)
+    return mark.properties(title=alt.Title(t(title), anchor="start", fontSize=14), height=200)
 
 
 @st.cache_data(max_entries=200)
@@ -86,7 +87,9 @@ def open_similar() -> None:
 app_style.inject()
 tag = careers.latest_tag(FOLDER)
 if tag is None:
-    st.error("Mancano le carriere in `mercato/`: arrivano col prossimo aggiornamento del mercato.")
+    st.error(
+        t("Mancano le carriere in `mercato/`: arrivano col prossimo aggiornamento del mercato.")
+    )
     st.stop()
 players, record = load(tag)
 players = players.sort_values(["giocatore", "club"], ignore_index=True)
@@ -100,50 +103,56 @@ if KEY not in st.session_state:
     first = int(wanted) if wanted and wanted.isdigit() and int(wanted) in names else None
     st.session_state[KEY] = first
 tm_id = st.selectbox(
-    "Cerca un giocatore",
+    t("Cerca un giocatore"),
     list(names),
     format_func=names.get,
     key=KEY,
     index=None,
-    placeholder="Scrivi un nome: rose di Serie A e candidati del mercato",
+    placeholder=t("Scrivi un nome: rose di Serie A e candidati del mercato"),
 )
 if tm_id is None:
     app_style.hero(
-        "Scheda giocatore",
-        "Minuti, gol e assist, valore stagione per stagione, la proiezione per la Serie A e i "
-        "giocatori più simili per ruolo, età, valore e rendimento.",
-        kicker="xMercato · Giocatori",
+        t("Scheda giocatore"),
+        t(
+            "Minuti, gol e assist, valore stagione per stagione, la proiezione per la Serie A e i "
+            "giocatori più simili per ruolo, età, valore e rendimento."
+        ),
+        kicker=t("xMercato · Giocatori"),
     )
     st.stop()
 st.query_params["id"] = str(tm_id)
 
 me = players.set_index("tm_id").loc[tm_id]
 seasons = careers.by_season(record[record["tm_id"] == tm_id])
-chips = [LABELS.get(me["slot"], me["slot"] or ""), f"{me['eta']:.0f} anni", str(me["campionato"])]
+chips = [
+    t(LABELS.get(me["slot"], me["slot"] or "")),
+    t("{n} anni", n=f"{me['eta']:.0f}"),
+    str(me["campionato"]),
+]
 expiry = str(me["scadenza"])[:4] if pd.notna(me["scadenza"]) else ""
 if expiry:
-    chips.append(f"contratto fino al {expiry}")
-app_style.hero(me["giocatore"], str(me["club"]), kicker="xMercato · Giocatori", chips=chips)
+    chips.append(t("contratto fino al {anno}", anno=expiry))
+app_style.hero(me["giocatore"], str(me["club"]), kicker=t("xMercato · Giocatori"), chips=chips)
 
 last = seasons.iloc[-1] if len(seasons) else None
 card_items = (
     [
-        ("Valore", f"{me['valore']:.1f} mln" if pd.notna(me["valore"]) else "n.d.", "Transfermarkt", "neutro"),
+        (t("Valore"), f"{me['valore']:.1f} mln" if pd.notna(me["valore"]) else "n.d.", "Transfermarkt", "neutro"),
         (
-            ("G+A/90 previsti", f"{me['ga90_previsti']:.2f}", "in Serie A, questa stagione", "bene")
+            (t("G+A/90 previsti"), f"{me['ga90_previsti']:.2f}", t("in Serie A, questa stagione"), "bene")
             if pd.notna(me["ga90_previsti"])
-            else ("G+A/90 livello A", f"{me['ga90_a']:.2f}", "ultima stagione, riportata alla Serie A", "bene")
+            else (t("G+A/90 livello A"), f"{me['ga90_a']:.2f}", t("ultima stagione, riportata alla Serie A"), "bene")
             if pd.notna(me["ga90_a"])
-            else ("G+A/90 previsti", "n.d.", "meno di 270 minuti nell'ultima stagione", "bene")
+            else (t("G+A/90 previsti"), "n.d.", t("meno di 270 minuti nell'ultima stagione"), "bene")
         ),
-        ("Minuti", f"{last['minuti']:,.0f}".replace(",", ".") if last is not None else "n.d.", f"{season_label(int(last['stagione']))}, {last['quota_minuti']:.0%} di quelli della squadra" if last is not None else "", "neutro"),
-        ("Gol + assist", f"{last['gol']:.0f} + {last['assist']:.0f}" if last is not None else "n.d.", f"{season_label(int(last['stagione']))}, in campionato" if last is not None else "", "neutro"),
+        (t("Minuti"), f"{last['minuti']:,.0f}".replace(",", ".") if last is not None else "n.d.", f"{season_label(int(last['stagione']))}, " + t("{p} di quelli della squadra", p=f"{last['quota_minuti']:.0%}") if last is not None else "", "neutro"),
+        (t("Gol + assist"), f"{last['gol']:.0f} + {last['assist']:.0f}" if last is not None else "n.d.", f"{season_label(int(last['stagione']))}, " + t("in campionato") if last is not None else "", "neutro"),
     ]
 )  # fmt: skip
 app_style.cards(card_items)
 
 if seasons.empty:
-    st.info("Nessuna stagione di campionato nei dati per questo giocatore.")
+    st.info(t("Nessuna stagione di campionato nei dati per questo giocatore."))
 else:
     cols = st.columns(3)
     charts = [
@@ -154,35 +163,39 @@ else:
     for col, (field, title, fmt, kind) in zip(cols, charts, strict=True):
         col.altair_chart(small_chart(seasons, field, title, fmt, kind), width="stretch")
     st.caption(
-        "Solo campionato, con tutte le squadre della stagione sommate. Gol + assist ogni 90 è "
-        "vuoto sotto i 270 minuti. Gli xG per giocatore non ci sono: l'archivio gratuito che li "
-        "ha si ferma al 2023/24."
+        t(
+            "Solo campionato, con tutte le squadre della stagione sommate. Gol + assist ogni 90 è "
+            "vuoto sotto i 270 minuti. Gli xG per giocatore non ci sono: l'archivio gratuito che "
+            "li ha si ferma al 2023/24."
+        )
     )
-    with st.expander("Stagione per stagione"):
+    with st.expander(t("Stagione per stagione")):
         st.dataframe(
-            pd.DataFrame(
-                {
-                    "Stagione": seasons["stagione"].map(season_label),
-                    "Club": seasons["club"],
-                    "Campionato": seasons["campionato"],
-                    "Presenze": seasons["partite"].astype(int),
-                    "Da titolare": seasons["titolare"].astype(int),
-                    "Minuti": seasons["minuti"].astype(int),
-                    "Gol": seasons["gol"].astype(int),
-                    "Assist": seasons["assist"].astype(int),
-                    "Valore a fine stagione": seasons["valore_fine"],
-                }
-            ).iloc[::-1],
+            tr_frame(
+                pd.DataFrame(
+                    {
+                        "Stagione": seasons["stagione"].map(season_label),
+                        "Club": seasons["club"],
+                        "Campionato": seasons["campionato"],
+                        "Presenze": seasons["partite"].astype(int),
+                        "Da titolare": seasons["titolare"].astype(int),
+                        "Minuti": seasons["minuti"].astype(int),
+                        "Gol": seasons["gol"].astype(int),
+                        "Assist": seasons["assist"].astype(int),
+                        "Valore a fine stagione": seasons["valore_fine"],
+                    }
+                ).iloc[::-1]
+            ),
             hide_index=True,
             width="stretch",
-            column_config={
-                "Valore a fine stagione": st.column_config.NumberColumn(format="%.1f mln")
-            },
+            column_config=tr_config(
+                {"Valore a fine stagione": st.column_config.NumberColumn(format="%.1f mln")}
+            ),
         )
     left, right = st.columns(2)
-    left.link_button("Profilo su Transfermarkt", TM_URL.format(tm_id), width="stretch")
+    left.link_button(t("Profilo su Transfermarkt"), TM_URL.format(tm_id), width="stretch")
     right.download_button(
-        "Scarica la scheda come immagine",
+        t("Scarica la scheda come immagine"),
         data=share_image(
             me["giocatore"], str(me["club"]), tuple(chips),
             tuple((label, value) for label, value, _, _ in card_items),
@@ -191,7 +204,7 @@ else:
         file_name=f"xmercato-{slugify(me['giocatore'])}.png",
         mime="image/png",
         width="stretch",
-        help="Un'immagine 1200×630 da condividere, con i numeri principali e due grafici",
+        help=t("Un'immagine 1200×630 da condividere, con i numeri principali e due grafici"),
     )  # fmt: skip
 
 curve_path = FOLDER / f"curve_eta_{tag}.csv"
@@ -204,67 +217,81 @@ if curve_path.exists() and group and pd.notna(me["eta"]):
     }
     ahead = aging.project(load_curve(str(curve_path)), group, me["eta"], start)
     first = int(seasons["stagione"].max()) + 1 if len(seasons) else date.today().year
-    st.subheader("Le prossime stagioni, secondo l'età")
+    st.subheader(t("Le prossime stagioni, secondo l'età"))
     st.dataframe(
-        pd.DataFrame(
-            {
-                "Stagione": [season_label(first + k) for k in ahead["avanti"]],
-                "Età": ahead["eta"],
-                "Valore": ahead["valore"],
-                "G+A/90 livello A": ahead["ga90"],
-                "Quota minuti": 100 * ahead["quota"],
-            }
+        tr_frame(
+            pd.DataFrame(
+                {
+                    "Stagione": [season_label(first + k) for k in ahead["avanti"]],
+                    "Età": ahead["eta"],
+                    "Valore": ahead["valore"],
+                    "G+A/90 livello A": ahead["ga90"],
+                    "Quota minuti": 100 * ahead["quota"],
+                }
+            )
         ),
         hide_index=True,
         width="stretch",
-        column_config={
-            "Valore": st.column_config.NumberColumn(format="%.1f mln"),
-            "G+A/90 livello A": st.column_config.NumberColumn(format="%.2f"),
-            "Quota minuti": st.column_config.ProgressColumn(
-                format="%.0f%%", min_value=0, max_value=100
-            ),
-        },
+        column_config=tr_config(
+            {
+                "Valore": st.column_config.NumberColumn(format="%.1f mln"),
+                "G+A/90 livello A": st.column_config.NumberColumn(format="%.2f"),
+                "Quota minuti": st.column_config.ProgressColumn(
+                    format="%.0f%%", min_value=0, max_value=100
+                ),
+            }
+        ),
     )
     st.caption(
-        f"Valore, gol + assist e minuti di oggi portati avanti con la curva d'età dei "
-        f"{GROUP_NAMES[group]}: come cambiano in media, da un anno all'altro, i giocatori dello "
-        "stesso ruolo e della stessa età nei principali campionati europei. Conta solo chi gioca "
-        "entrambe le stagioni, quindi per i più anziani la curva è un po' ottimista."
+        t(
+            "Valore, gol + assist e minuti di oggi portati avanti con la curva d'età dei "
+            "{gruppo}: come cambiano in media, da un anno all'altro, i giocatori dello stesso "
+            "ruolo e della stessa età nei principali campionati europei. Conta solo chi gioca "
+            "entrambe le stagioni, quindi per i più anziani la curva è un po' ottimista.",
+            gruppo=t(GROUP_NAMES[group]),
+        )
     )
 
-st.subheader("Giocatori simili")
+st.subheader(t("Giocatori simili"))
 alike = careers.similar(players.assign(ga90=players["ga90_a"]), tm_id)
 if alike.empty:
-    st.write("Nessun giocatore dello stesso ruolo da confrontare.")
+    st.write(t("Nessun giocatore dello stesso ruolo da confrontare."))
 else:
     st.session_state["simili_ids"] = alike["tm_id"].tolist()
     st.dataframe(
-        pd.DataFrame(
-            {
-                "Giocatore": alike["giocatore"],
-                "Club": alike["club"],
-                "Campionato": alike["campionato"],
-                "Età": alike["eta"].round(0),
-                "Valore": alike["valore"],
-                "Quota minuti": 100 * alike["quota_minuti"],
-                "G+A/90 livello A": alike["ga90"],
-            }
+        tr_frame(
+            pd.DataFrame(
+                {
+                    "Giocatore": alike["giocatore"],
+                    "Club": alike["club"],
+                    "Campionato": alike["campionato"],
+                    "Età": alike["eta"].round(0),
+                    "Valore": alike["valore"],
+                    "Quota minuti": 100 * alike["quota_minuti"],
+                    "G+A/90 livello A": alike["ga90"],
+                }
+            )
         ),
         hide_index=True,
         width="stretch",
         key="simili",
         on_select=open_similar,
         selection_mode="single-row",
-        column_config={
-            "Età": st.column_config.NumberColumn(format="%d"),
-            "Valore": st.column_config.NumberColumn(format="%.1f mln"),
-            "Quota minuti": st.column_config.ProgressColumn(
-                format="%.0f%%", min_value=0, max_value=100
-            ),
-            "G+A/90 livello A": st.column_config.NumberColumn(format="%.2f"),
-        },
+        column_config=tr_config(
+            {
+                "Età": st.column_config.NumberColumn(format="%d"),
+                "Valore": st.column_config.NumberColumn(format="%.1f mln"),
+                "Quota minuti": st.column_config.ProgressColumn(
+                    format="%.0f%%", min_value=0, max_value=100
+                ),
+                "G+A/90 livello A": st.column_config.NumberColumn(format="%.2f"),
+            }
+        ),
     )
     st.caption(
-        "Stesso ruolo; vicini per età, valore (conta di più), quota di minuti e gol + assist "
-        "ogni 90 nell'ultima stagione, riportati al livello della Serie A. Seleziona una riga per aprire la sua scheda."
+        t(
+            "Stesso ruolo; vicini per età, valore (conta di più), quota di minuti e gol + assist "
+            "ogni 90 nell'ultima stagione, riportati al livello della Serie A. Seleziona una riga "
+            "per aprire la sua scheda."
+        )
     )
