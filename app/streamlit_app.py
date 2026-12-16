@@ -45,7 +45,9 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 
-from xmercato import app_style  # noqa: E402
+from xmercato import app_style, i18n  # noqa: E402
+from xmercato.i18n import t, tr_config, tr_frame  # noqa: E402
+from xmercato.i18n_en import HOW_IT_WORKS as HOW_IT_WORKS_EN  # noqa: E402
 from xmercato.ingest import football_data  # noqa: E402
 from xmercato.models import forecast, lineups, poisson  # noqa: E402
 from xmercato.recommend import availability  # noqa: E402
@@ -136,11 +138,13 @@ def show_upcoming(games: pd.DataFrame) -> None:
         c: st.column_config.ProgressColumn(format="%.0f%%", min_value=0, max_value=100)
         for c in ("1", "X", "2")
     }
-    st.subheader("Prossime partite")
-    st.dataframe(table, hide_index=True, width="stretch", column_config=share)
+    st.subheader(t("Prossime partite"))
+    st.dataframe(tr_frame(table), hide_index=True, width="stretch", column_config=share)
     st.caption(
-        "Probabilità calcolate qui con la stessa forza delle squadre usata per la classifica. "
-        "Orari del Regno Unito, come nel calendario di football-data.co.uk."
+        t(
+            "Probabilità calcolate qui con la stessa forza delle squadre usata per la classifica. "
+            "Orari del Regno Unito, come nel calendario di football-data.co.uk."
+        )
     )
 
 
@@ -233,32 +237,38 @@ def remove_fixed(pair: tuple[str, str]) -> None:
 
 
 def strength_controls(teams: list[str]) -> tuple[dict[str, float], dict[str, float]]:
-    st.markdown("**Forza delle squadre**")
+    st.markdown(f"**{t('Forza delle squadre')}**")
     chosen = st.multiselect(
-        "Squadre da modificare",
+        t("Squadre da modificare"),
         teams,
         key="mod_teams",
-        placeholder="Scegli una o più squadre",
+        placeholder=t("Scegli una o più squadre"),
         label_visibility="collapsed",
     )
     goals_for, goals_against = {}, {}
     for team in chosen:
         left, right = st.columns(2)
-        up = left.slider(f"{team}: gol fatti", -50, 50, 0, 5, format="%+d%%", key=f"gf_{team}")
-        down = right.slider(f"{team}: gol subiti", -50, 50, 0, 5, format="%+d%%", key=f"ga_{team}")
+        up = left.slider(
+            f"{team}: {t('gol fatti')}", -50, 50, 0, 5, format="%+d%%", key=f"gf_{team}"
+        )
+        down = right.slider(
+            f"{team}: {t('gol subiti')}", -50, 50, 0, 5, format="%+d%%", key=f"ga_{team}"
+        )
         if up:
             goals_for[team] = 1 + up / 100
         if down:
             goals_against[team] = 1 + down / 100
     if not chosen:
         st.caption(
-            "Esempio: +10% di gol fatti equivale a un attacco che segna un gol in più ogni dieci."
+            t(
+                "Esempio: +10% di gol fatti equivale a un attacco che segna un gol in più ogni dieci."
+            )
         )
     return goals_for, goals_against
 
 
 def fixed_controls(todo: pd.DataFrame) -> dict[tuple[str, str], tuple[int, int]]:
-    st.markdown("**Risultati fissati**")
+    st.markdown(f"**{t('Risultati fissati')}**")
     fixed: dict[tuple[str, str], tuple[int, int]] = st.session_state.setdefault("fixed", {})
     # Drop pins that no longer apply (the date moved and the match has now been played).
     left_to_play = set(zip(todo["home"], todo["away"], strict=True))
@@ -268,23 +278,25 @@ def fixed_controls(todo: pd.DataFrame) -> dict[tuple[str, str], tuple[int, int]]
     options = [pair for pair in zip(todo["home"], todo["away"], strict=True) if pair not in fixed]
     with st.form("fix_result", clear_on_submit=True, border=False):
         match = st.selectbox(
-            "Partita ancora da giocare",
+            t("Partita ancora da giocare"),
             options,
             format_func=lambda pair: f"{pair[0]} – {pair[1]}",
             index=None,
-            placeholder="Scegli una partita (casa – trasferta)",
+            placeholder=t("Scegli una partita (casa – trasferta)"),
             label_visibility="collapsed",
         )
         left, right, button = st.columns([1, 1, 1.4], vertical_alignment="bottom")
-        home_goals = left.number_input("Gol casa", 0, 15, 0)
-        away_goals = right.number_input("Gol trasferta", 0, 15, 0)
-        if button.form_submit_button("Fissa il risultato", width="stretch") and match:
+        home_goals = left.number_input(t("Gol casa"), 0, 15, 0)
+        away_goals = right.number_input(t("Gol trasferta"), 0, 15, 0)
+        if button.form_submit_button(t("Fissa il risultato"), width="stretch") and match:
             fixed[match] = (int(home_goals), int(away_goals))
 
     for (home, away), (hg, ag) in fixed.items():
         text, button = st.columns([4, 1], vertical_alignment="center")
         text.write(f"{home} – {away} **{hg}-{ag}**")
-        button.button("Togli", key=f"rm_{home}_{away}", on_click=remove_fixed, args=((home, away),))
+        button.button(
+            t("Togli"), key=f"rm_{home}_{away}", on_click=remove_fixed, args=((home, away),)
+        )
     return fixed
 
 
@@ -315,28 +327,38 @@ def show_table(summary: pd.DataFrame, title: str = "Scudetto", relegated: int = 
             format="%.1f%%", min_value=0, max_value=100, help=help_text
         )
 
-    last = {2: "ultime due", 3: "ultime tre"}.get(relegated, f"ultime {relegated}")
+    last = {2: t("ultime due"), 3: t("ultime tre")}.get(relegated, str(relegated))
     st.dataframe(
-        league_table(summary).rename(columns={"Scudetto": title}),
+        tr_frame(league_table(summary).rename(columns={"Scudetto": title})),
         width="stretch",
         height=35 * (len(summary) + 1) + 3,
-        column_config={
-            "#": st.column_config.NumberColumn(width=40),
-            "Squadra": st.column_config.TextColumn(width=140),
-            "PG": st.column_config.NumberColumn(width=60, help="Partite giocate"),
-            "Punti": st.column_config.NumberColumn(width=70, help="Punti reali alla data scelta"),
-            "Punti attesi": st.column_config.NumberColumn(
-                width=110, format="%.1f", help="Media dei punti finali nelle stagioni simulate"
-            ),
-            title: share("Probabilità di finire al primo posto"),
-            "Prime 4": share("Probabilità di finire tra le prime quattro (Champions League)"),
-            "Europa (5°)": share(
-                "Probabilità di finire quinta. Senza contare la Coppa Italia e un eventuale posto "
-                "in più dato dall'UEFA, che a maggio possono spostare i posti europei"
-            ),
-            "Conference (6°)": share("Probabilità di finire sesta (vedi Europa)"),
-            "Retrocessione": share(f"Probabilità di finire tra le {last}"),
-        },
+        column_config=tr_config(
+            {
+                "#": st.column_config.NumberColumn(width=40),
+                "Squadra": st.column_config.TextColumn(width=140),
+                "PG": st.column_config.NumberColumn(width=60, help=t("Partite giocate")),
+                "Punti": st.column_config.NumberColumn(
+                    width=70, help=t("Punti reali alla data scelta")
+                ),
+                "Punti attesi": st.column_config.NumberColumn(
+                    width=110,
+                    format="%.1f",
+                    help=t("Media dei punti finali nelle stagioni simulate"),
+                ),
+                title: share(t("Probabilità di finire al primo posto")),
+                "Prime 4": share(
+                    t("Probabilità di finire tra le prime quattro (Champions League)")
+                ),
+                "Europa (5°)": share(
+                    t(
+                        "Probabilità di finire quinta. Senza contare la Coppa Italia e un eventuale "
+                        "posto in più dato dall'UEFA, che a maggio possono spostare i posti europei"
+                    )
+                ),
+                "Conference (6°)": share(t("Probabilità di finire sesta (vedi Europa)")),
+                "Retrocessione": share(t("Probabilità di finire tra le {last}", last=last)),
+            }
+        ),
     )
 
 
@@ -355,27 +377,30 @@ def show_changes(summary: pd.DataFrame, baseline: pd.DataFrame) -> None:
     moved = (delta["Punti attesi"].abs() >= 0.5) | (delta.iloc[:, 2:].abs() >= 1.0).any(axis=1)
     delta = delta[moved].sort_values("Punti attesi", ascending=False, key=abs)
     if delta.empty:
-        st.caption("Con questo scenario non cambia nulla di apprezzabile.")
+        st.caption(t("Con questo scenario non cambia nulla di apprezzabile."))
         return
     numbers = delta.columns[1:]
     delta[numbers] = delta[numbers].round(1) + 0.0  # the sum turns -0.0 into 0.0
     points = st.column_config.NumberColumn(format="%+.1f")
+    pp = t("Punti percentuali")
     st.dataframe(
-        delta.set_index("Squadra"),
+        tr_frame(delta.set_index("Squadra")),
         width="stretch",
-        column_config={
-            "Punti attesi": points,
-            "Scudetto": st.column_config.NumberColumn(format="%+.1f", help="Punti percentuali"),
-            "Prime 4": st.column_config.NumberColumn(format="%+.1f", help="Punti percentuali"),
-            "Retrocessione": st.column_config.NumberColumn(
-                format="%+.1f", help="Punti percentuali"
-            ),
-        },
+        column_config=tr_config(
+            {
+                "Punti attesi": points,
+                "Scudetto": st.column_config.NumberColumn(format="%+.1f", help=pp),
+                "Prime 4": st.column_config.NumberColumn(format="%+.1f", help=pp),
+                "Retrocessione": st.column_config.NumberColumn(format="%+.1f", help=pp),
+            }
+        ),
     )
     st.caption(
-        "Differenze rispetto alla simulazione senza modifiche: punti attesi in punti, le altre "
-        "colonne in punti percentuali. Sono elencate solo le squadre che si spostano di almeno "
-        "mezzo punto o di un punto percentuale."
+        t(
+            "Differenze rispetto alla simulazione senza modifiche: punti attesi in punti, le "
+            "altre colonne in punti percentuali. Sono elencate solo le squadre che si spostano "
+            "di almeno mezzo punto o di un punto percentuale."
+        )
     )
 
 
@@ -400,7 +425,7 @@ def position_heatmap(table: pd.DataFrame) -> alt.Chart:
         .encode(
             x=alt.X(
                 "Posizione:O",
-                title="Posizione finale",
+                title=t("Posizione finale"),
                 axis=alt.Axis(
                     orient="top", labelAngle=0, ticks=False, domain=False, labelOverlap=False
                 ),
@@ -416,12 +441,12 @@ def position_heatmap(table: pd.DataFrame) -> alt.Chart:
             color=alt.Color(
                 "Probabilità:Q",
                 scale=alt.Scale(range=ramp, domainMin=0),
-                legend=alt.Legend(title="Probabilità", format=".0%", orient="bottom"),
+                legend=alt.Legend(title=t("Probabilità"), format=".0%", orient="bottom"),
             ),
             tooltip=[
-                alt.Tooltip("Squadra:N"),
-                alt.Tooltip("Posizione:O", title="Posizione finale"),
-                alt.Tooltip("Probabilità:Q", format=".1%"),
+                alt.Tooltip("Squadra:N", title=t("Squadra")),
+                alt.Tooltip("Posizione:O", title=t("Posizione finale")),
+                alt.Tooltip("Probabilità:Q", title=t("Probabilità"), format=".1%"),
             ],
         )
         .properties(height=HEATMAP_ROW * len(table))
@@ -437,14 +462,17 @@ def headline(
 ) -> None:
     """Hero and stat cards at the top of the page."""
     app_style.hero(
-        "Simulatore della classifica",
-        f"Come può finire la {league}, giocando migliaia di volte le partite che mancano. "
-        "Cambia la forza di una squadra o fissa un risultato e guarda cosa succede.",
+        t("Simulatore della classifica"),
+        t(
+            "Come può finire la {league}, giocando migliaia di volte le partite che mancano. "
+            "Cambia la forza di una squadra o fissa un risultato e guarda cosa succede.",
+            league=league,
+        ),
         kicker=f"xMercato · {league}",
         chips=[
-            f"Risultati al {as_of:%d/%m/%Y}",
-            f"{played} partite giocate",
-            f"{todo} da simulare",
+            t("Risultati al {data}", data=f"{as_of:%d/%m/%Y}"),
+            t("{n} partite giocate", n=played),
+            t("{n} da simulare", n=todo),
         ],
     )
     by_title = summary.sort_values("p_title", ascending=False)
@@ -455,27 +483,27 @@ def headline(
     app_style.cards(
         [
             (
-                "Favorita per lo scudetto" if league == "Serie A" else "Favorita per il titolo",
+                t("Favorita per lo scudetto" if league == "Serie A" else "Favorita per il titolo"),
                 f"{first} · {summary.loc[first, 'p_title']:.0%}",
-                f"poi {second} al {summary.loc[second, 'p_title']:.0%}",
+                t("poi {team} al {p}", team=second, p=f"{summary.loc[second, 'p_title']:.0%}"),
                 "bene",
             ),
             (
-                "In bilico per la Champions",
+                t("In bilico per la Champions"),
                 f"{race} · {summary.loc[race, 'p_top4']:.0%}",
-                "probabilità di chiudere tra le prime quattro",
+                t("probabilità di chiudere tra le prime quattro"),
                 "neutro",
             ),
             (
-                "Più a rischio",
+                t("Più a rischio"),
                 f"{danger} · {summary.loc[danger, 'p_relegation']:.0%}",
-                "probabilità di retrocedere",
+                t("probabilità di retrocedere"),
                 "male",
             ),
             (
-                "Punti attesi della prima",
+                t("Punti attesi della prima"),
                 f"{summary['exp_points'].max():.0f}",
-                f"oggi ne ha {int(summary.loc[summary['exp_points'].idxmax(), 'points'])}",
+                t("oggi ne ha {n}", n=int(summary.loc[summary["exp_points"].idxmax(), "points"])),
                 "attenzione",
             ),
         ]
@@ -489,7 +517,7 @@ def classifica() -> None:
     asked = st.query_params.get("campionato", "serie-a")
     key = (
         st.segmented_control(
-            "Campionato",
+            t("Campionato"),
             keys,
             format_func=lambda k: football_data.LEAGUES[k][0],
             default=asked if asked in keys else "serie-a",
@@ -507,9 +535,18 @@ def classifica() -> None:
     live_start = current_season_start(date.today())
     live_label = f"{live_start}/{(live_start + 1) % 100:02d} (in corso)"
 
+    def season_name(label: str) -> str:
+        return label.replace("(in corso)", t("(in corso)")).replace(
+            "(completa, inclusa nell'app)", t("(completa, inclusa nell'app)")
+        )
+
     with st.sidebar:
-        st.header("Dati")
-        choice = st.radio("Stagione", [live_label, SAMPLE_LABEL] if italy else [live_label])
+        st.header(t("Dati"))
+        choice = st.radio(
+            t("Stagione"),
+            [live_label, SAMPLE_LABEL] if italy else [live_label],
+            format_func=season_name,
+        )
         results, season_start = None, SAMPLE_START
         if choice == live_label:
             try:
@@ -517,18 +554,27 @@ def classifica() -> None:
             except Exception as error:  # network down, file not published yet, format changed
                 if not italy:
                     st.error(
-                        f"Non riesco a scaricare la {league} da football-data.co.uk "
-                        f"({type(error).__name__}). Riprova tra poco."
+                        t(
+                            "Non riesco a scaricare la {league} da football-data.co.uk "
+                            "({error}). Riprova tra poco.",
+                            league=league,
+                            error=type(error).__name__,
+                        )
                     )
                     st.stop()
                 st.warning(
-                    "Non riesco a scaricare la stagione in corso da football-data.co.uk "
-                    f"({type(error).__name__}). Uso la stagione 2025/26 inclusa nell'app."
+                    t(
+                        "Non riesco a scaricare la stagione in corso da football-data.co.uk "
+                        "({error}). Uso la stagione 2025/26 inclusa nell'app.",
+                        error=type(error).__name__,
+                    )
                 )
             else:
                 season_start = live_start
         if (results is None or results.empty) and not italy:
-            st.info(f"La {league} non ha ancora partite giocate in questa stagione.")
+            st.info(
+                t("La {league} non ha ancora partite giocate in questa stagione.", league=league)
+            )
             st.stop()
         if results is None or results.empty:
             results, season_start = load_sample(), SAMPLE_START
@@ -539,20 +585,23 @@ def classifica() -> None:
         # A finished season is only interesting from an earlier point: start at the halfway mark.
         default = results["date"].iloc[len(results) // 2].date() if complete else last
         as_of = st.slider(
-            "Usa i risultati fino al", first, last, default, format="DD/MM/YYYY",
-            help="Sposta indietro la data per vedere come appariva il campionato in quel momento.",
+            t("Usa i risultati fino al"), first, last, default, format="DD/MM/YYYY",
+            help=t("Sposta indietro la data per vedere come appariva il campionato in quel momento."),
         )  # fmt: skip
-        n_sims = st.select_slider("Stagioni simulate", [2_000, 10_000, 20_000], value=10_000)
+        n_sims = st.select_slider(t("Stagioni simulate"), [2_000, 10_000, 20_000], value=10_000)
         model_label = st.radio(
-            "Da quali partite stimare la forza",
+            t("Da quali partite stimare la forza"),
             list(MODELS),
-            help="Con le stagioni precedenti le previsioni sono più precise, soprattutto nelle "
-            "prime giornate: vedi il backtest in docs/STUDIO.md.",
+            format_func=t,
+            help=t(
+                "Con le stagioni precedenti le previsioni sono più precise, soprattutto nelle "
+                "prime giornate: vedi il backtest in docs/STUDIO.md."
+            ),
         )
         model = MODELS[model_label]
         previous = load_previous(season_start, forecast.CONFIGS[model].history_seasons, code)
         if forecast.CONFIGS[model].history_seasons and not previous:
-            st.warning("Non riesco a scaricare le stagioni precedenti: uso solo quella scelta.")
+            st.warning(t("Non riesco a scaricare le stagioni precedenti: uso solo quella scelta."))
             model = "base"
 
         # Injuries: only for the season in progress, seen from its latest results.
@@ -561,10 +610,12 @@ def classifica() -> None:
         use_injuries = False
         if absences is not None and as_of == last and not complete:
             use_injuries = st.toggle(
-                "Conta gli infortuni",
+                t("Conta gli infortuni"),
                 value=True,
-                help="Le partite rimanenti si giocano senza gli infortunati, finché non rientrano. "
-                "Elenco nella pagina Mercato, scheda Rosa e infortuni.",
+                help=t(
+                    "Le partite rimanenti si giocano senza gli infortunati, finché non rientrano. "
+                    "Elenco nella pagina Mercato, scheda Rosa e infortuni."
+                ),
             )
 
     played = results[results["date"].dt.date <= as_of].reset_index(drop=True)
@@ -581,14 +632,18 @@ def classifica() -> None:
     expected_teams = 18 if relegated == 2 else 20
     if len(teams) != expected_teams:
         st.warning(
-            f"Nei risultati compaiono {len(teams)} squadre invece di {expected_teams}: "
-            "a inizio stagione le squadre che non hanno ancora giocato mancano dalla simulazione."
+            t(
+                "Nei risultati compaiono {n} squadre invece di {m}: a inizio stagione le squadre "
+                "che non hanno ancora giocato mancano dalla simulazione.",
+                n=len(teams),
+                m=expected_teams,
+            )
         )
 
     with st.container(border=True):
         head, reset = st.columns([5, 1], vertical_alignment="center")
-        head.subheader("Scenario: e se…")
-        reset.button("Azzera", on_click=reset_scenario, width="stretch")
+        head.subheader(t("Scenario: e se…"))
+        reset.button(t("Azzera"), on_click=reset_scenario, width="stretch")
         left, right = st.columns(2, gap="large")
         with left:
             goals_for, goals_against = strength_controls(teams)
@@ -615,7 +670,7 @@ def classifica() -> None:
         )
 
     if has_scenario:
-        st.subheader("Cosa cambia")
+        st.subheader(t("Cosa cambia"))
         baseline = season.summarise(run(*args, (), (), (), n_sims), relegated=relegated)
         show_changes(summary, baseline)
 
@@ -633,24 +688,33 @@ def classifica() -> None:
         )
         show_upcoming(upcoming(*args[:5], soon))
 
-    st.subheader("Classifica finale prevista")
+    st.subheader(t("Classifica finale prevista"))
     show_table(summary, "Scudetto" if italy else "Titolo", relegated)
 
     if season_start == live_start and italy:
         show_races()
 
-    st.subheader("Dove può finire ogni squadra")
+    st.subheader(t("Dove può finire ogni squadra"))
     st.altair_chart(position_heatmap(table), width="stretch", height=HEATMAP_ROW * len(table) + 110)
-    with st.expander("Le stesse probabilità in tabella"):
+    with st.expander(t("Le stesse probabilità in tabella")):
         grid = table.filter(like="pos_").rename(columns=lambda c: c.removeprefix("pos_"))
         st.dataframe((100 * grid).round(1), width="stretch")
 
     if effect is not None:
         show_injuries(effect, summary, season.summarise(run(*args[:-1], (), *scenario, n_sims)))
 
-    with st.expander("Come funziona, e cosa non fa"):
-        st.markdown(
-            """
+    with st.expander(t("Come funziona, e cosa non fa")):
+        st.markdown(HOW_IT_WORKS_EN if i18n.english() else HOW_IT_WORKS)
+    st.caption(
+        t(
+            "Dati: [football-data.co.uk](https://www.football-data.co.uk). "
+            "Codice: [github.com/Vinavil334/xMercato](https://github.com/Vinavil334/xMercato). "
+            "Sono stime, non consigli per scommesse."
+        )
+    )
+
+
+HOW_IT_WORKS = """
 - **Modello.** La forza in attacco e in difesa di ogni squadra è stimata con un modello di Poisson
   dai risultati fino alla data scelta e, se lo lasci attivo, da quelli delle due stagioni precedenti:
   le partite più vecchie contano meno (metà peso ogni 9 mesi circa) e le neopromosse partono sotto la
@@ -672,12 +736,6 @@ def classifica() -> None:
   gol: gli xG migliorano poco le previsioni e non c'è una fonte gratuita aggiornata per la stagione in
   corso. Niente mercato o calendario delle coppe. A inizio stagione le stime restano incerte.
 """
-        )
-    st.caption(
-        "Dati: [football-data.co.uk](https://www.football-data.co.uk). "
-        "Codice: [github.com/Vinavil334/xMercato](https://github.com/Vinavil334/xMercato). "
-        "Sono stime, non consigli per scommesse."
-    )
 
 
 RACES = {
@@ -698,14 +756,14 @@ def show_races() -> None:
     history = pd.read_csv(path, parse_dates=["data"])
     if history["data"].nunique() < 2:
         return
-    st.subheader("Come sono cambiate le corse")
+    st.subheader(t("Come sono cambiate le corse"))
     left, right = st.columns([1, 3])
-    label = left.radio("Cosa", list(RACES), label_visibility="collapsed")
+    label = left.radio(t("Cosa"), list(RACES), format_func=t, label_visibility="collapsed")
     field = RACES[label]
     latest = history[history["data"] == history["data"].max()].sort_values(field, ascending=False)
     default = latest["squadra"].head(4).tolist()
     teams = right.multiselect(
-        "Squadre", sorted(history["squadra"].unique()), default=default, max_selections=6
+        t("Squadre"), sorted(history["squadra"].unique()), default=default, max_selections=6
     )
     data = history[history["squadra"].isin(teams)]
     if data.empty:
@@ -719,7 +777,7 @@ def show_races() -> None:
             x=alt.X("data:T", title=None, axis=alt.Axis(format="%d/%m")),
             y=alt.Y(
                 f"{field}:Q",
-                title=label,
+                title=t(label),
                 axis=alt.Axis(format=".0%" if percent else ".0f"),
                 scale=alt.Scale(zero=percent),
             ),
@@ -730,17 +788,19 @@ def show_races() -> None:
                 legend=alt.Legend(orient="top"),
             ),
             tooltip=[
-                alt.Tooltip("data:T", title="Giorno", format="%d/%m/%Y"),
-                alt.Tooltip("squadra:N", title="Squadra"),
-                alt.Tooltip(f"{field}:Q", title=label, format=".1%" if percent else ".1f"),
+                alt.Tooltip("data:T", title=t("Giorno"), format="%d/%m/%Y"),
+                alt.Tooltip("squadra:N", title=t("Squadra")),
+                alt.Tooltip(f"{field}:Q", title=t(label), format=".1%" if percent else ".1f"),
             ],
         )
         .properties(height=300)
     )
     st.altair_chart(chart, width="stretch")
     st.caption(
-        "Una simulazione al giorno con i risultati fino al giorno prima (le settimane prima del "
-        "14/12/2026 sono ricostruite con i risultati di allora)."
+        t(
+            "Una simulazione al giorno con i risultati fino al giorno prima (le settimane prima "
+            "del 14/12/2026 sono ricostruite con i risultati di allora)."
+        )
     )
 
 
@@ -773,7 +833,7 @@ def show_next_round() -> None:
         home = games["assenti_casa"].fillna("").astype(str)
         away = games["assenti_trasferta"].fillna("").astype(str)
         table["Titolari assenti"] = [
-            " · ".join(f"{t}: {o}" for t, o in ((h_t, h), (a_t, a)) if o)
+            " · ".join(f"{team}: {o}" for team, o in ((h_t, h), (a_t, a)) if o)
             for h_t, h, a_t, a in zip(games["home"], home, games["away"], away, strict=True)
         ]
     share = {
@@ -781,21 +841,23 @@ def show_next_round() -> None:
         for c in ("1", "X", "2")
     }
     share["Titolari assenti"] = st.column_config.TextColumn(width="large")
-    st.subheader(f"Prossima giornata · {int(games['giornata'].iloc[0])}ª")
-    st.dataframe(table, hide_index=True, width="stretch", column_config=share)
+    st.subheader(t("Prossima giornata · {n}ª", n=int(games["giornata"].iloc[0])))
+    st.dataframe(tr_frame(table), hide_index=True, width="stretch", column_config=tr_config(share))
     st.caption(
-        "Probabilità del modello della classifica, aggiornate ogni mattina con i risultati fino al "
-        "giorno prima e con infortunati e squalificati: senza un titolare la squadra segna un po' "
-        "meno e subisce un po' di più, con le stesse proporzioni che usano i bookmaker. Orari "
-        "italiani."
+        t(
+            "Probabilità del modello della classifica, aggiornate ogni mattina con i risultati "
+            "fino al giorno prima e con infortunati e squalificati: senza un titolare la squadra "
+            "segna un po' meno e subisce un po' di più, con le stesse proporzioni che usano i "
+            "bookmaker. Orari italiani."
+        )
     )
 
 
 def show_injuries(effect: pd.DataFrame, summary: pd.DataFrame, without: pd.DataFrame) -> None:
     hit = effect[effect["calo"] < -0.001].sort_values("calo")
-    with st.expander(f"Effetto degli infortuni ({len(hit)} squadre)"):
+    with st.expander(t("Effetto degli infortuni ({n} squadre)", n=len(hit))):
         if hit.empty:
-            st.write("Nessun infortunio pesa sulle partite rimanenti.")
+            st.write(t("Nessun infortunio pesa sulle partite rimanenti."))
             return
         points = summary["exp_points"] - without["exp_points"]
         table = pd.DataFrame(
@@ -809,29 +871,37 @@ def show_injuries(effect: pd.DataFrame, summary: pd.DataFrame, without: pd.DataF
             }
         )
         st.dataframe(
-            table,
+            tr_frame(table),
             hide_index=True,
             width="stretch",
-            column_config={
-                "Assenti": st.column_config.TextColumn(width="large"),
-                "Undici titolare": st.column_config.NumberColumn(
-                    format="%+.1f%%",
-                    help="Valore medio dell'undici titolare da qui a fine stagione",
-                ),
-                "Gol fatti": st.column_config.NumberColumn(format="%+.1f%%"),
-                "Gol subiti": st.column_config.NumberColumn(format="%+.1f%%"),
-                "Punti attesi": st.column_config.NumberColumn(
-                    format="%+.2f", help="Rispetto alla stessa simulazione senza infortuni"
-                ),
-            },
+            column_config=tr_config(
+                {
+                    "Assenti": st.column_config.TextColumn(width="large"),
+                    "Undici titolare": st.column_config.NumberColumn(
+                        format="%+.1f%%",
+                        help=t("Valore medio dell'undici titolare da qui a fine stagione"),
+                    ),
+                    "Gol fatti": st.column_config.NumberColumn(format="%+.1f%%"),
+                    "Gol subiti": st.column_config.NumberColumn(format="%+.1f%%"),
+                    "Punti attesi": st.column_config.NumberColumn(
+                        format="%+.2f", help=t("Rispetto alla stessa simulazione senza infortuni")
+                    ),
+                }
+            ),
         )
         st.caption(
-            "Gli infortuni sono quelli della pagina Mercato, con le tue eventuali modifiche."
+            t("Gli infortuni sono quelli della pagina Mercato, con le tue eventuali modifiche.")
         )
 
 
 def page(file: str, title: str, icon: str, url: str) -> st.Page:
-    return st.Page(str(Path(__file__).with_name(file)), title=title, icon=icon, url_path=url)
+    return st.Page(str(Path(__file__).with_name(file)), title=t(title), icon=icon, url_path=url)
+
+
+# Pages fully in English when the visitor picks EN; the others say they are Italian only.
+TRANSLATED = {
+    "", "classifica", "previsioni", "quanto-ci-azzecca", "giocatori", "sostituto", "confronto",
+}  # fmt: skip
 
 
 SECTIONS = {
@@ -877,9 +947,11 @@ SECTIONS = {
 def home(pages: dict[str, list[st.Page]]) -> None:
     app_style.inject()
     app_style.hero(
-        "Il mercato della Serie A, con i numeri",
-        "Classifica simulata, fabbisogni di ogni squadra, candidati e giochi: tutto da dati "
-        "pubblici e modelli verificati sul passato. Scegli da dove partire.",
+        t("Il mercato della Serie A, con i numeri"),
+        t(
+            "Classifica simulata, fabbisogni di ogni squadra, candidati e giochi: tutto da dati "
+            "pubblici e modelli verificati sul passato. Scegli da dove partire."
+        ),
         kicker="xMercato",
     )
     info = sorted(MARKET.glob("info_*.json"))
@@ -887,24 +959,31 @@ def home(pages: dict[str, list[st.Page]]) -> None:
         data = json.loads(info[-1].read_text())
         if data.get("risultati_al"):
             st.caption(
-                f"Risultati aggiornati al {pd.Timestamp(data['risultati_al']):%d/%m/%Y}; "
-                "i dati si aggiornano da soli dopo ogni giornata."
+                t(
+                    "Risultati aggiornati al {data}; i dati si aggiornano da soli dopo ogni "
+                    "giornata.",
+                    data=f"{pd.Timestamp(data['risultati_al']):%d/%m/%Y}",
+                )
             )
     names = list(SECTIONS)
     for row in (names[:2], names[2:]):
         for col, name in zip(st.columns(len(row)), row, strict=True):
             box = col.container(border=True)
-            box.subheader(name)
-            box.caption(SECTIONS[name][0])
+            box.subheader(t(name))
+            box.caption(t(SECTIONS[name][0]))
             for p in pages[name]:
                 box.page_link(p, label=p.title, icon=p.icon)
 
 
 def main() -> None:
     st.set_page_config(page_title="xMercato", page_icon="⚽", layout="wide")
+    i18n.switch()
     pages = {name: [page(*spec) for spec in specs] for name, (_, specs) in SECTIONS.items()}
-    start = st.Page(lambda: home(pages), title="Inizio", icon=":material/home:", default=True)
-    st.navigation({"": [start], **pages}, position="top").run()
+    start = st.Page(lambda: home(pages), title=t("Inizio"), icon=":material/home:", default=True)
+    current = st.navigation({"": [start], **{t(k): v for k, v in pages.items()}}, position="top")
+    if current.url_path not in TRANSLATED:
+        i18n.italian_only()
+    current.run()
 
 
 if __name__ == "__main__":

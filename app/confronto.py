@@ -10,6 +10,7 @@ import pandas as pd
 import streamlit as st
 
 from xmercato import app_style
+from xmercato.i18n import t
 from xmercato.recommend import careers
 from xmercato.recommend.slots import LABELS, SLOTS
 
@@ -29,6 +30,7 @@ def radar(long: pd.DataFrame, names: dict[int, str]) -> alt.LayerChart:
     angle = {a: np.pi / 2 - 2 * np.pi * i / len(axes) for i, a in enumerate(axes)}
     data = long.assign(
         Giocatore=long["tm_id"].map(names),
+        Misura=long["asse"].map(t),
         r=long["percentile"].fillna(0),
         theta=long["asse"].map(angle),
     )
@@ -50,7 +52,7 @@ def radar(long: pd.DataFrame, names: dict[int, str]) -> alt.LayerChart:
     )
     labels = pd.DataFrame(
         {
-            "asse": axes,
+            "asse": [t(a) for a in axes],
             "x": [118 * np.cos(angle[a]) for a in axes],
             "y": [112 * np.sin(angle[a]) for a in axes],
         }
@@ -92,9 +94,9 @@ def radar(long: pd.DataFrame, names: dict[int, str]) -> alt.LayerChart:
             **xy,
             color=color,
             tooltip=[
-                alt.Tooltip("Giocatore:N"),
-                alt.Tooltip("asse:N", title="Misura"),
-                alt.Tooltip("percentile:Q", title="Percentile nel ruolo", format=".0f"),
+                alt.Tooltip("Giocatore:N", title=t("Giocatore")),
+                alt.Tooltip("Misura:N", title=t("Misura")),
+                alt.Tooltip("percentile:Q", title=t("Percentile nel ruolo"), format=".0f"),
             ],
         )
     )
@@ -109,20 +111,24 @@ def raw_value(field_label: str, value: float) -> str:
     if field_label == "Valore":
         return f"{value:.1f} mln"
     if field_label == "Giovane":
-        return f"{value:.0f} anni"
+        return t("{n} anni", n=f"{value:.0f}")
     return f"{value:.2f}"
 
 
 app_style.inject()
 app_style.hero(
-    "Confronto tra giocatori",
-    "Fino a tre giocatori dello stesso ruolo, sul percentile di ciascuna misura tra tutti i "
-    "giocatori di quel ruolo nelle rose di Serie A e tra i candidati.",
-    kicker="xMercato · Confronto",
+    t("Confronto tra giocatori"),
+    t(
+        "Fino a tre giocatori dello stesso ruolo, sul percentile di ciascuna misura tra tutti i "
+        "giocatori di quel ruolo nelle rose di Serie A e tra i candidati."
+    ),
+    kicker=t("xMercato · Confronto"),
 )
 tag = careers.latest_tag(FOLDER)
 if tag is None:
-    st.error("Mancano le carriere in `mercato/`: arrivano col prossimo aggiornamento del mercato.")
+    st.error(
+        t("Mancano le carriere in `mercato/`: arrivano col prossimo aggiornamento del mercato.")
+    )
     st.stop()
 players, _ = load(tag)
 players = players.sort_values(["giocatore", "club"], ignore_index=True)
@@ -134,9 +140,9 @@ if isinstance(first_slot, pd.Series):
     first_slot = first_slot.iloc[0]
 left, right = st.columns([1, 2])
 slot = left.selectbox(
-    "Ruolo",
+    t("Ruolo"),
     present,
-    format_func=LABELS.get,
+    format_func=lambda s: t(LABELS.get(s, s)),
     index=present.index(first_slot if first_slot in present else "ATT"),
 )
 pool = players[players["slot"] == slot]
@@ -148,15 +154,15 @@ names = dict(
     )
 )
 picked = right.multiselect(
-    "Giocatori (fino a tre)",
+    t("Giocatori (fino a tre)"),
     [int(t) for t in names],
     format_func=names.get,
     default=[t for t in asked if t in names],
     max_selections=3,
-    placeholder="Scrivi un nome",
+    placeholder=t("Scrivi un nome"),
 )
 if not picked:
-    st.info("Scegli da uno a tre giocatori del ruolo.")
+    st.info(t("Scegli da uno a tre giocatori del ruolo."))
     st.stop()
 
 # Goals and assists at Serie A level, so that players of different leagues compare.
@@ -179,15 +185,17 @@ cells = pd.DataFrame(
         ]
         for who in short.values()
     },
-    index=order,
+    index=[t(a) for a in order],
 )
 table_col.dataframe(cells, width="stretch")
 table_col.caption(
-    "Valore dell'ultima stagione e percentile nel ruolo (50° = a metà). Minuti e Da titolare "
-    "sono quote delle partite della squadra; Gol, Assist per 90 minuti riportati al livello della "
-    "Serie A con i coefficienti di campionato, vuoti sotto i 270 minuti. "
-    "G+A/90 previsti solo per chi ha giocato in Serie A; una misura mancante è disegnata al "
-    "centro. Contrasti, intercetti, duelli e passaggi chiave dell'ultima stagione vengono da "
-    "API-Football (vuoti sotto i 450 minuti o finché il download non arriva al suo campionato); "
-    "non ci sono parate per i portieri."
+    t(
+        "Valore dell'ultima stagione e percentile nel ruolo (50° = a metà). Minuti e Da titolare "
+        "sono quote delle partite della squadra; Gol, Assist per 90 minuti riportati al livello "
+        "della Serie A con i coefficienti di campionato, vuoti sotto i 270 minuti. "
+        "G+A/90 previsti solo per chi ha giocato in Serie A; una misura mancante è disegnata al "
+        "centro. Contrasti, intercetti, duelli e passaggi chiave dell'ultima stagione vengono da "
+        "API-Football (vuoti sotto i 450 minuti o finché il download non arriva al suo "
+        "campionato); non ci sono parate per i portieri."
+    )
 )
