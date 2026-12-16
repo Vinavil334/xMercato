@@ -721,8 +721,9 @@ SECTIONS = {
         ],
     ),
     "Mercato": (
-        "Dove ogni squadra ha bisogno di rinforzi, chi prendere e cosa cambierebbe.",
+        "Le operazioni del giorno, dove ogni squadra ha bisogno di rinforzi e chi prendere.",
         [
+            ("operazioni.py", "Mercato live", ":material/bolt:", "mercato-live"),
             ("mercato.py", "Fabbisogni e candidati", ":material/swap_horiz:", "mercato"),
             ("report.py", "Report squadra", ":material/summarize:", "report"),
             ("simulatore.py", "Simulatore", ":material/tune:", "simulatore"),

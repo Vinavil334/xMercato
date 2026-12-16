@@ -307,3 +307,52 @@ def test_package_is_reloaded_when_its_sources_change(tmp_path, monkeypatch):
 
     os.utime(package / "a.py", (1e9, 2e9))
     assert main_app.fresh_package()
+
+
+def test_mercato_live_page_lists_the_deals():
+    from xmercato.recommend import careers
+
+    page = str(Path(APP).with_name("operazioni.py"))
+    tag = careers.latest_tag(MARKET)
+    if tag is None:
+        pytest.skip("no market files")
+    path = MARKET / f"operazioni_{tag}.csv"
+    made = not path.exists()
+    if made:
+        clubs = pd.read_csv(MARKET / f"rosa_{tag}.csv")["club"].unique()
+        pd.DataFrame(
+            {
+                "data": ["2027-01-05", "2027-01-08"],
+                "giocatore": ["Uno", "Due"],
+                "tm_id": [None, None],
+                "da": ["Chelsea", clubs[0]],
+                "a": [clubs[1], "Al-Hilal"],
+                "tipo": ["definitivo", "definitivo"],
+                "costo_mln": [20.0, 30.0],
+                "valore_mln": [18.0, 25.0],
+                "premio": [0.11, 0.2],
+                "prezzo": ["prezzo giusto", "prezzo giusto"],
+                "eta": [24.0, 29.0],
+                "slot": ["ATT", "CC"],
+                "posizione": ["Attaccante", "Centrocampista"],
+                "ruolo_previsto": ["titolare", "titolare"],
+                "buon_acquisto": [0.4, None],
+                "fascia_riuscita": ["media", ""],
+                "punti_a": [1.2, 0.0],
+                "punti_da": [0.0, -0.8],
+                "giudizio": ["Alza l'undici.", "Perde punti."],
+                "fonte": ["", ""],
+            }
+        ).to_csv(path, index=False)
+    try:
+        st.cache_data.clear()
+        at = AppTest.from_file(page, default_timeout=60).run()
+        assert not at.exception
+        assert len(at.dataframe) == 1  # per-club summary
+        assert len(at.metric) >= 1
+        at.selectbox[0].select(at.selectbox[0].options[1]).run()
+        assert not at.exception
+    finally:
+        if made:
+            path.unlink()
+            st.cache_data.clear()

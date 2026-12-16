@@ -215,6 +215,19 @@ def expected_role(value: pd.Series, starters_value: float) -> pd.Series:
     )
 
 
+def player_pool(data: MarketData, last_season: int) -> pd.DataFrame:
+    """Every player seen in ``last_season`` with slot, value and minutes (see ``cand.pool``)."""
+    ps = _with_slots(data)
+    slots = pd.Series(
+        best_slot(
+            data.players["player_id"].map(latest_position(ps, last_season)),
+            data.players["sub_position"],
+        ).to_numpy(),
+        index=data.players["player_id"].to_numpy(),
+    )
+    return cand.pool(ps, data.players, last_season, slots)
+
+
 def candidates_now(
     squad: pd.DataFrame,
     needs_table: pd.DataFrame,
@@ -229,15 +242,7 @@ def candidates_now(
     """The ``per_slot`` most plausible candidates of every club in every slot, plus the
     ``abroad`` most plausible among those playing abroad (``estero``: neither in Serie A
     last season nor in a Serie A squad now)."""
-    ps = _with_slots(data)
-    slots = pd.Series(
-        best_slot(
-            data.players["player_id"].map(latest_position(ps, last_season)),
-            data.players["sub_position"],
-        ).to_numpy(),
-        index=data.players["player_id"].to_numpy(),
-    )
-    pool = cand.pool(ps, data.players, last_season, slots)
+    pool = player_pool(data, last_season)
     info = data.players.set_index("player_id")
     # Where everyone plays now: the checked squads for Serie A, else the July snapshot.
     in_squads = squad.dropna(subset=["tm_id"]).set_index("tm_id")["club"]
