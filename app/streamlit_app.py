@@ -900,7 +900,7 @@ def page(file: str, title: str, icon: str, url: str) -> st.Page:
 
 # Pages fully in English when the visitor picks EN; the others say they are Italian only.
 TRANSLATED = {
-    "", "classifica", "previsioni", "marcatori", "quanto-ci-azzecca", "giocatori", "sostituto", "confronto",
+    "", "classifica", "previsioni", "marcatori", "pronostico", "quanto-ci-azzecca", "giocatori", "sostituto", "confronto",
 }  # fmt: skip
 
 
@@ -911,6 +911,7 @@ SECTIONS = {
             ("classifica.py", "Classifica", ":material/leaderboard:", "classifica"),
             ("previsioni.py", "Previsioni", ":material/fact_check:", "previsioni"),
             ("marcatori.py", "Marcatori", ":material/target:", "marcatori"),
+            ("pronostico.py", "Pronostico partita", ":material/scoreboard:", "pronostico"),
             ("affidabilita.py", "Quanto ci azzecca", ":material/verified:", "quanto-ci-azzecca"),
         ],
     ),
