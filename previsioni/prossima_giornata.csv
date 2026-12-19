@@ -1,11 +1,9 @@
 match_id,giornata,utc,home,away,p_home,p_draw,p_away,gol_casa,gol_trasferta,previsto_il,tipo,assenti_casa,assenti_trasferta
-558482,16,2026-12-18 17:30:00+00:00,Frosinone,Lazio,0.348,0.2181,0.4339,1.83,2.05,2026-12-18T11:37+00:00,pubblicata,Giorgi Kvernadze,Adam Marusic
-558486,16,2026-12-18 19:45:00+00:00,Lecce,Inter,0.0735,0.1412,0.7853,0.76,2.74,2026-12-18T11:37+00:00,pubblicata,"Tiago Gabriel, Ivan Ilić, Medon Berisha, Santiago Pierotti","Alessandro Bastoni, Marcus Thuram, Yann Bisseck, Carlos Augusto"
-558480,16,2026-12-19 14:00:00+00:00,Sassuolo,Parma,0.4352,0.2925,0.2723,1.32,0.99,2026-12-18T11:37+00:00,pubblicata,"Ismaël Koné, Cristian Volpato, Fedde Leysen",Sascha Britschgi
-558479,16,2026-12-19 17:00:00+00:00,Milan,Como,0.3494,0.2955,0.3552,1.17,1.18,2026-12-18T11:37+00:00,pubblicata,"Alexis Saelemaekers, Adrien Rabiot",Moise Kean
-558481,16,2026-12-19 19:45:00+00:00,Roma,Juventus,0.5041,0.2625,0.2335,1.61,1.02,2026-12-18T11:37+00:00,pubblicata,"Wesley, Nahuel Molina",Khéphren Thuram
-558484,16,2026-12-20 11:30:00+00:00,Fiorentina,Bologna,0.3378,0.2784,0.3838,1.25,1.35,2026-12-18T11:37+00:00,pubblicata,"Pedro Gonçalves, Marin Pongracic, Víctor Valdepeñas","Lewis Ferguson, Emil Holm"
-558487,16,2026-12-20 14:00:00+00:00,Torino,Cagliari,0.4484,0.285,0.2666,1.39,1.01,2026-12-18T11:37+00:00,pubblicata,Lucas Perri,"Joseph Liteta, Yerry Mina"
-558488,16,2026-12-20 14:00:00+00:00,Venezia,Monza,0.2995,0.2786,0.4219,1.15,1.41,2026-12-18T11:37+00:00,pubblicata,"Thierry Correia, Bartol Franjic",Cyril Ngonge
-558485,16,2026-12-20 17:00:00+00:00,Genoa,Udinese,0.4154,0.2852,0.2994,1.35,1.11,2026-12-18T11:37+00:00,pubblicata,"Leo Østigård, Lorenzo Colombo","Keinan Davis, Nicolò Bertola, Alessandro Zanoli, Jakub Piotrowski"
-558483,16,2026-12-20 19:45:00+00:00,Atalanta,Napoli,0.3541,0.284,0.3619,1.25,1.26,2026-12-18T11:37+00:00,pubblicata,"Marco Carnesecchi, Isak Hien, Giacomo Raspadori, Franck Kessié","Alessandro Buongiorno, Sam Beukema"
+558480,16,2026-12-19 14:00:00+00:00,Sassuolo,Parma,0.4352,0.2925,0.2723,1.32,0.99,2026-12-19T10:59+00:00,pubblicata,"Ismaël Koné, Cristian Volpato, Fedde Leysen",Sascha Britschgi
+558479,16,2026-12-19 17:00:00+00:00,Milan,Como,0.3494,0.2955,0.3552,1.17,1.18,2026-12-19T10:59+00:00,pubblicata,"Alexis Saelemaekers, Adrien Rabiot",Moise Kean
+558481,16,2026-12-19 19:45:00+00:00,Roma,Juventus,0.5041,0.2625,0.2335,1.61,1.02,2026-12-19T10:59+00:00,pubblicata,"Wesley, Nahuel Molina",Khéphren Thuram
+558484,16,2026-12-20 11:30:00+00:00,Fiorentina,Bologna,0.3378,0.2784,0.3837,1.25,1.35,2026-12-19T10:59+00:00,pubblicata,"Pedro Gonçalves, Marin Pongracic, Víctor Valdepeñas","Lewis Ferguson, Emil Holm"
+558487,16,2026-12-20 14:00:00+00:00,Torino,Cagliari,0.4484,0.285,0.2666,1.39,1.01,2026-12-19T10:59+00:00,pubblicata,Lucas Perri,"Joseph Liteta, Yerry Mina"
+558488,16,2026-12-20 14:00:00+00:00,Venezia,Monza,0.2996,0.2786,0.4218,1.15,1.41,2026-12-19T10:59+00:00,pubblicata,"Thierry Correia, Bartol Franjic",Cyril Ngonge
+558485,16,2026-12-20 17:00:00+00:00,Genoa,Udinese,0.4154,0.2852,0.2994,1.35,1.11,2026-12-19T10:59+00:00,pubblicata,"Leo Østigård, Lorenzo Colombo","Keinan Davis, Nicolò Bertola, Alessandro Zanoli, Jakub Piotrowski"
+558483,16,2026-12-20 19:45:00+00:00,Atalanta,Napoli,0.3541,0.284,0.3619,1.25,1.26,2026-12-19T10:59+00:00,pubblicata,"Marco Carnesecchi, Isak Hien, Giacomo Raspadori, Franck Kessié","Alessandro Buongiorno, Sam Beukema"
