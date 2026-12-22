@@ -1,14 +1,14 @@
 match_id,giornata,utc,home,away,p_home,p_draw,p_away,gol_casa,gol_trasferta,previsto_il,tipo,assenti_casa,assenti_trasferta
-558473,17.0,2027-01-02 11:30:00+00:00,Cagliari,Genoa,0.3519,0.316,0.3322,1.06,1.03,2026-12-21T13:31+00:00,pubblicata,Joseph Liteta,Lorenzo Colombo
-558474,17.0,2027-01-02 14:00:00+00:00,Torino,Venezia,0.5395,0.2693,0.1912,1.55,0.82,2026-12-21T13:31+00:00,pubblicata,,Bartol Franjic
-558478,17.0,2027-01-02 14:00:00+00:00,Fiorentina,Lazio,0.2615,0.261,0.4775,1.13,1.61,2026-12-21T13:31+00:00,pubblicata,Víctor Valdepeñas,
-558471,17.0,2027-01-02 17:00:00+00:00,Roma,Frosinone,0.6908,0.1611,0.1481,2.91,1.35,2026-12-21T13:31+00:00,pubblicata,"Wesley, Nahuel Molina",
-558475,17.0,2027-01-02 19:45:00+00:00,Monza,Milan,0.1857,0.2175,0.5967,1.09,2.08,2026-12-21T13:31+00:00,pubblicata,,"Alexis Saelemaekers, Adrien Rabiot"
-558476,17.0,2027-01-03 11:30:00+00:00,Inter,Sassuolo,0.8178,0.113,0.0692,3.34,0.98,2026-12-21T13:31+00:00,pubblicata,,"Ismaël Koné, Fedde Leysen"
-558469,17.0,2027-01-03 14:00:00+00:00,Udinese,Atalanta,0.2276,0.2413,0.5311,1.13,1.83,2026-12-21T13:31+00:00,pubblicata,"Keinan Davis, Alessandro Zanoli","Marco Carnesecchi, Franck Kessié"
-558470,17.0,2027-01-03 14:00:00+00:00,Como,Lecce,0.7323,0.1921,0.0757,2.04,0.51,2026-12-21T13:31+00:00,pubblicata,Moise Kean,"Ivan Ilić, Medon Berisha, Santiago Pierotti"
-558472,17.0,2027-01-03 17:00:00+00:00,Parma,Napoli,0.1683,0.2928,0.5389,0.65,1.37,2026-12-21T13:31+00:00,pubblicata,,Alessandro Buongiorno
-558477,17.0,2027-01-03 19:45:00+00:00,Bologna,Juventus,0.2951,0.288,0.4169,1.08,1.33,2026-12-21T13:31+00:00,pubblicata,"Lewis Ferguson, Emil Holm",Khéphren Thuram
+558473,17.0,2027-01-02 11:30:00+00:00,Cagliari,Genoa,0.3492,0.3225,0.3283,1.03,0.99,2026-12-22T12:58+00:00,pubblicata,Joseph Liteta,Lorenzo Colombo
+558474,17.0,2027-01-02 14:00:00+00:00,Torino,Venezia,0.5371,0.2724,0.1905,1.53,0.8,2026-12-22T12:58+00:00,pubblicata,,Bartol Franjic
+558478,17.0,2027-01-02 14:00:00+00:00,Fiorentina,Lazio,0.2334,0.2473,0.5193,1.12,1.76,2026-12-22T12:58+00:00,pubblicata,Víctor Valdepeñas,
+558471,17.0,2027-01-02 17:00:00+00:00,Roma,Frosinone,0.7143,0.1473,0.1384,3.18,1.44,2026-12-22T12:58+00:00,pubblicata,"Wesley, Nahuel Molina",
+558475,17.0,2027-01-02 19:45:00+00:00,Monza,Milan,0.1859,0.2182,0.5958,1.09,2.08,2026-12-22T12:58+00:00,pubblicata,,"Alexis Saelemaekers, Adrien Rabiot"
+558476,17.0,2027-01-03 11:30:00+00:00,Inter,Sassuolo,0.8071,0.1164,0.0765,3.36,1.05,2026-12-22T12:58+00:00,pubblicata,,"Ismaël Koné, Fedde Leysen"
+558469,17.0,2027-01-03 14:00:00+00:00,Udinese,Atalanta,0.2328,0.2427,0.5245,1.14,1.81,2026-12-22T12:58+00:00,pubblicata,"Keinan Davis, Alessandro Zanoli","Marco Carnesecchi, Franck Kessié"
+558470,17.0,2027-01-03 14:00:00+00:00,Como,Lecce,0.7359,0.1892,0.0749,2.07,0.51,2026-12-22T12:58+00:00,pubblicata,Moise Kean,"Ivan Ilić, Medon Berisha, Santiago Pierotti"
+558472,17.0,2027-01-03 17:00:00+00:00,Parma,Napoli,0.1579,0.2799,0.5622,0.65,1.46,2026-12-22T12:58+00:00,pubblicata,,Alessandro Buongiorno
+558477,17.0,2027-01-03 19:45:00+00:00,Bologna,Juventus,0.2809,0.2856,0.4335,1.05,1.37,2026-12-22T12:58+00:00,pubblicata,"Lewis Ferguson, Emil Holm",Khéphren Thuram
 -4,,2026-08-22 00:00:00+00:00,Udinese,Como,0.2239,0.2691,0.5069,0.95,1.55,2026-08-21,ricostruita,,
 -3,,2026-08-22 00:00:00+00:00,Parma,Cagliari,0.3454,0.3151,0.3395,1.06,1.04,2026-08-21,ricostruita,,
 -2,,2026-08-22 00:00:00+00:00,Inter,Monza,0.8937,0.0783,0.028,3.45,0.56,2026-08-21,ricostruita,,
