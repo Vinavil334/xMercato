@@ -23,37 +23,33 @@ uv sync --extra dev
 uv run streamlit run app/streamlit_app.py
 ```
 
-Si apre su una pagina iniziale; il menu in alto raccoglie le pagine in quattro sezioni:
+La pagina iniziale mostra cento campionati simulati, uno per quadrato, e porta alle altre:
 
-- **Campionato**: Classifica simulata (Serie A, Premier League, Liga, Bundesliga, Ligue 1), Previsioni della prossima giornata (con i titolari
-  indisponibili) e loro verifica.
-- **Mercato**: Mercato live (operazioni ufficiali valutate), Fabbisogni e candidati, Report squadra (anche come immagine), Simulatore, Sottovalutati.
-- **Giocatori**: scheda di un giocatore, Trova il sostituto, Confronto sul radar, Osservati (lista nel link, novità della
-  settimana).
-- **Giochi**: Fantacalcio (formazione della giornata, migliori per ruolo, prezzi d'asta), Fai il DS (budget, mosse, una stagione intera), Indovina il giocatore, Squadra a budget.
+- **Campionato**: la classifica finale prevista (Serie A, Premier League, Liga, Bundesliga, Ligue 1),
+  la corsa giorno per giorno e "e se finisse così?", dove si fissa il risultato di una partita;
+- **Partite**: la prossima giornata, chi può segnare, e il pronostico di una partita qualsiasi;
+- **Mercato**: che cosa manca a ogni squadra, chi può arrivare e, a finestra aperta, le operazioni;
+- **Giocatori**: valore, stagioni, previsioni, chi gioca come lui, confronto, i più sottovalutati;
+- **Fantacalcio**: la formazione, i consigli della giornata, i prezzi d'asta;
+- **Fai il DS**: un budget, qualche mossa e una stagione intera;
+- **Come funziona**: i metodi e quante volte ci prendono.
 
-Nella classifica si può:
+La simulazione con un risultato fissato usa gli stessi numeri casuali di quella di base: le differenze
+mostrate non sono rumore. Gli indirizzi delle pagine di prima portano a quella nuova.
 
-- scegliere fino a che data usare i risultati, per rivedere il campionato com'era in quel momento;
-- rendere una squadra più o meno forte (gol fatti e gol subiti) e vedere come cambiano punti attesi e
-  probabilità di scudetto, prime quattro e retrocessione;
-- fissare il risultato di una partita ancora da giocare.
-
-Scenario e simulazione di base usano gli stessi numeri casuali: cambiano solo le partite toccate dalle
-modifiche, quindi le differenze mostrate non sono rumore.
-
-L'app scarica la stagione in corso da football-data.co.uk; se non ci riesce usa la stagione 2025/26
-inclusa nella repo.
+L'app scarica la stagione in corso da football-data.co.uk; se non ci riesce usa le partite
+già verificate in `previsioni/` e lo dice.
 
 ### Lo stile
 
-La grafica parte dalla maglia da calcio: ogni sezione ha i suoi colori e le pagine che parlano di un
-club vestono i suoi, col numero sulla schiena che dice qualcosa (punti attesi, ruolo che manca,
-probabilità). Colori piatti, angoli vivi, un solo carattere stretto per titoli e cifre.
+Il modulo è il quadrato: un campionato, una squadra, un decimo. Il colore appartiene solo ai club, tutto
+il resto è inchiostro su fondo grigio. I nomi delle squadre sono larghi quanto le loro probabilità, e
+le partite sono bandiere tagliate in tre dai pronostici.
 
-- `src/xmercato/kits.py`: i colori di club e sezioni e il disegno delle maglie (niente stemmi o sponsor);
-- `src/xmercato/app_style.py`: testata, tabellone, partite, classifica e campo;
-- `.streamlit/config.toml`: caratteri e colori dei componenti di Streamlit, chiari e scuri.
+- `src/xmercato/site/clubs.py`: i colori dei club e le loro bandiere (niente stemmi o sponsor);
+- `src/xmercato/site/ui.py` e `style.css`: gli elementi delle pagine;
+- `src/xmercato/site/data.py`: che cosa leggono le pagine;
+- `src/xmercato/i18n_en.py`: i testi in inglese; `.streamlit/config.toml`: i componenti di Streamlit.
 
 ## Da riga di comando
 
@@ -100,7 +96,7 @@ stagioni precedenti il modello recupera più di metà della distanza dai bookmak
 ## Il mercato
 
 La pagina **Mercato** dell'app mostra, per ogni squadra, dove la rosa è più debole (anche in base a
-come stanno rendendo reparti e attaccanti in questa stagione), la rosa completa con gli infortunati (modificabili dall'app) e i candidati per ogni ruolo, ordinati per probabilità che il club li prenda a gennaio 2027. Sulle finestre 2023–2025 il
+come stanno rendendo reparti e attaccanti in questa stagione), la rosa completa con gli infortunati e i candidati per ogni ruolo, ordinati per probabilità che il club li prenda a gennaio 2027. Sulle finestre 2023–2025 il
 43% degli acquisti veri era tra i primi 50 candidati del suo ruolo (su circa 1.200). Come funziona e
 cosa non fa: [docs/STUDIO.md](docs/STUDIO.md#versione-di-gennaio-2027-fase-g).
 

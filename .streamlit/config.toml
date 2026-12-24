@@ -1,42 +1,23 @@
 [theme]
-font = "Sofia Sans:https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700;800&display=swap, sans-serif"
-headingFont = "Sofia Sans Extra Condensed:https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap, sans-serif"
-headingFontSizes = ["3.4rem", "2.4rem", "2.1rem"]
-headingFontWeights = [900, 800, 800]
+base = "light"
+font = "Instrument Sans, sans-serif"
+headingFont = "Anybody, sans-serif"
 baseRadius = "none"
 buttonRadius = "none"
-showSidebarBorder = true
 showWidgetBorder = true
-chartCategoricalColors = ["#2f6bff", "#e5341d", "#1a9e9e", "#c08400", "#c2337a", "#7a7a7a"]
-
-[theme.light]
-primaryColor = "#0b50d8"
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f1f1f1"
-textColor = "#111111"
-linkColor = "#0b50d8"
-borderColor = "#8f8f8f"
-dataframeBorderColor = "#d9d9d9"
-dataframeHeaderBackgroundColor = "#f1f1f1"
-chartSequentialColors = ["#e6edfd", "#c8d8fb", "#a9c2f9", "#84a7f5", "#5f8cf0", "#356ee4", "#0b50d8", "#0943b5", "#083792", "#062a73"]
-
-[theme.light.sidebar]
-backgroundColor = "#f1f1f1"
+primaryColor = "#0d0f12"
+backgroundColor = "#dde1e4"
 secondaryBackgroundColor = "#ffffff"
+textColor = "#0d0f12"
+linkColor = "#0d0f12"
+borderColor = "#0d0f12"
 
-[theme.dark]
-primaryColor = "#7da5ff"
-backgroundColor = "#151515"
-secondaryBackgroundColor = "#242424"
-textColor = "#f5f5f5"
-linkColor = "#9dbbff"
-borderColor = "#6a6a6a"
-dataframeBorderColor = "#3a3a3a"
-dataframeHeaderBackgroundColor = "#242424"
+[server]
+enableStaticServing = true
 
-[theme.dark.sidebar]
-backgroundColor = "#1e1e1e"
-secondaryBackgroundColor = "#2c2c2c"
+[client]
+toolbarMode = "viewer"
+showErrorDetails = "none"
 
 [browser]
 gatherUsageStats = false

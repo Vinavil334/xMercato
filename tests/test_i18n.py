@@ -7,8 +7,8 @@ from pathlib import Path
 
 from xmercato.i18n_en import EN
 
-APP = Path(__file__).resolve().parents[1] / "app"
-TRANSLATED = sorted(p.name for p in APP.glob("*.py"))
+ROOT = Path(__file__).resolve().parents[1]
+TRANSLATED = [*ROOT.glob("app/*.py"), *ROOT.glob("src/xmercato/site/*.py")]
 PLACEHOLDER = re.compile(r"{\w*}")
 
 
@@ -33,13 +33,7 @@ def test_translations_keep_their_placeholders():
 
 
 def test_every_text_on_the_translated_pages_has_an_english_version():
-    missing = {
-        text
-        for name in TRANSLATED
-        if (APP / name).exists()
-        for text in _literals(APP / name)
-        if text not in EN
-    }
+    missing = {text for path in TRANSLATED for text in _literals(path) if text not in EN}
     assert not missing
 
 
@@ -47,10 +41,10 @@ def test_t_falls_back_to_italian_and_fills_placeholders(monkeypatch):
     from xmercato import i18n
 
     monkeypatch.setattr(i18n, "english", lambda: True)
-    assert i18n.t("Risultati al {data}", data="14/12") == "Results up to 14/12"
+    assert i18n.t("Risultati fino al {data}.", data="14/12") == "Results up to 14/12."
     assert i18n.t("Testo senza traduzione") == "Testo senza traduzione"
     monkeypatch.setattr(i18n, "english", lambda: False)
-    assert i18n.t("Risultati al {data}", data="14/12") == "Risultati al 14/12"
+    assert i18n.t("Risultati fino al {data}.", data="14/12") == "Risultati fino al 14/12."
 
 
 def test_english_ordinals(monkeypatch):

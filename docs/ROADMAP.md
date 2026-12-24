@@ -42,7 +42,7 @@ Tre livelli, ognuno utile da solo e costruito sul precedente.
 
 | Livello | Cosa fa l'utente | Cosa serve | Quando |
 |---|---|---|---|
-| **1. "E se" sulla classifica** | Sceglie la data di partenza, alza o abbassa la forza di una squadra, fissa il risultato di una partita; le probabilità di scudetto, prime quattro e retrocessione si aggiornano | Solo il modello che c'è già, più l'app | **Fatto** (`app/streamlit_app.py`), da pubblicare |
+| **1. "E se" sulla classifica** | Fissa il risultato di una partita; le probabilità di scudetto, prime quattro e retrocessione si aggiornano | Solo il modello che c'è già, più l'app | **Fatto** (`app/streamlit_app.py`), da pubblicare |
 | **2. "E se" sul mercato** | Aggiunge o toglie giocatori da una rosa; la forza della squadra si ricalcola dalle proiezioni e la classifica cambia | Fasi 1 e 2: il legame tra rosa e forza della squadra è il pezzo mancante | Primavera 2027 |
 | **3. Lega tra amici** | Ognuno gestisce un club con un budget; mercato a turni; la stagione viene simulata giornata per giornata | Livello 2, più login, database e un'interfaccia vera (vedi [ARCHITETTURA.md](ARCHITETTURA.md#evoluzione)) | Dopo l'estate 2027 |
 

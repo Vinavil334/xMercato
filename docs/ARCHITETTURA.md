@@ -68,7 +68,7 @@ src/xmercato/
 ├── sim/          # season (fatto), con scenari "e se"
 ├── samples/      # una stagione completa per test ed esempi
 └── cli.py        # xmercato simulate ...          (fatto)
-app/              # Streamlit: simulatore di livello 1 (fatto)
+app/              # Streamlit: una pagina per file, gli elementi grafici sono in xmercato/site
 rose/             # rose compilate a mano, un CSV per stagione (formato e controllo: xmercato.rose)
 tests/            # ogni modello ha un test su dati sintetici a parametri noti
 docs/             # questi documenti

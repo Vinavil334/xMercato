@@ -41,5 +41,4 @@ select = ["E", "F", "I", "UP", "B"]
 
 [tool.ruff.lint.per-file-ignores]
 "app/*" = ["E501"]  # long user-facing Italian strings
-"src/xmercato/kits.py" = ["E501"]  # inline SVG
-"src/xmercato/app_style.py" = ["E501"]  # CSS and markup
+"src/xmercato/site/*" = ["E501"]  # markup and user-facing Italian strings
