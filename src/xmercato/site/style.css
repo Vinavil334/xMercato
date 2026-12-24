@@ -43,7 +43,7 @@
 
 /* Type */
 .x-h1 {
-  font-family: var(--display); font-weight: 800; font-stretch: 100%; letter-spacing: -0.035em; line-height: 0.95;
+  font-family: var(--display); font-weight: 800; font-stretch: 100%; letter-spacing: -0.035em; line-height: 1.04;
   font-size: clamp(2.35rem, 7.2cqi, 7rem); margin: 0; padding: 0; text-wrap: balance; color: inherit;
 }
 .x-h2 {
