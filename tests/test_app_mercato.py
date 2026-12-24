@@ -1,100 +1,103 @@
-"""Smoke tests for the market page."""
+"""Smoke tests of the market page."""
 
+import re
 from pathlib import Path
 
 import pandas as pd
 import pytest
 
 pytest.importorskip("streamlit")
+import streamlit as st  # noqa: E402
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
+from xmercato.recommend import careers  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
-MAIN = str(ROOT / "app" / "streamlit_app.py")
-PAGE = str(ROOT / "app" / "mercato.py")
+MARKET, PAGE = ROOT / "mercato", str(ROOT / "app" / "squadre.py")
+TAG = careers.latest_tag(MARKET)
+pytestmark = pytest.mark.skipif(TAG is None, reason="no market files")
 
 
-@pytest.fixture
-def page():
-    at = AppTest.from_file(PAGE, default_timeout=60).run()
+def _open(club: str | None = None) -> AppTest:
+    at = AppTest.from_file(PAGE, default_timeout=60)
+    if club:
+        at.query_params["squadra"] = club
+    at.run()
     assert not at.exception
     return at
 
 
-def _tables(page):
-    """The page's tables by their first column: needs, editor, squad, candidates."""
-    return {tuple(d.value.columns[:2]): d.value for d in page.dataframe}
+def _html(at: AppTest) -> str:
+    return " ".join(h.proto.body for h in at.get("html"))
 
 
-def test_needs_squad_and_candidates(page):
-    tables = _tables(page)
-    needs = tables[("Urgenza", "Perché")]
-    squad = tables[("Giocatore", "Ruolo")]
-    candidates = tables[("Giocatore", "Probabilità")]
-    assert len(needs) == 8  # one row per slot
-    assert len(squad) > 20 and set(squad["Stato"]) <= {
-        "disponibile",
-        "infortunato",
-        "fuori per la finestra",
-    }
-    assert 0 < len(candidates) <= 15
-    assert candidates["Probabilità"].is_monotonic_decreasing
-
-
-def test_an_added_injury_changes_the_needs(page):
-    key = "assenze_gennaio_2027"
-    before = _tables(page)[("Urgenza", "Perché")]
-    absences = page.session_state[key]
-    extra = pd.DataFrame(
-        [{"club": "Atalanta", "giocatore": "Marco Carnesecchi", "problema": "test",
-          "rientro": "marzo", "rientro_stimato": pd.Timestamp("2027-03-15"), "fonte": "x",
-          "aggiornato": pd.Timestamp("2026-11-19")}]
-    )  # fmt: skip
-    page.session_state[key] = pd.concat([absences, extra], ignore_index=True)
-    page.run()
-    assert not page.exception
-    after = _tables(page)[("Urgenza", "Perché")]
-    assert "Marco Carnesecchi" in after.loc["Portiere", "Perché"]
-    assert after.loc["Portiere", "Urgenza"] > before.loc["Portiere", "Urgenza"]
-    assert page.info  # "Elenco modificato"
-
-
-def test_other_club_and_slot(page):
-    page.selectbox(key="club").set_value("Napoli").run()
-    assert not page.exception
-    slot_box = page.selectbox(key="slot_Napoli")
-    last = slot_box.options[-1]
-    slot_box.select_index(len(slot_box.options) - 1).run()
-    assert not page.exception
-    assert page.selectbox(key="slot_Napoli").options[-1] == last
-
-
-def test_filters_can_empty_the_list(page):
-    page.slider(key="max_age").set_value(17).run()
-    assert not page.exception
-    assert any(i.value.startswith("Nessun candidato") for i in page.info)
-
-
-def test_navigation_to_the_market_page():
-    at = AppTest.from_file(MAIN, default_timeout=60).run()
-    at.switch_page("mercato.py").run()
+def test_choosing_a_club_shows_its_needs_and_names():
+    at = _open()
+    assert 'class="x-needs"' not in _html(at)
+    at.selectbox[0].set_value("Napoli").run()
     assert not at.exception
-    club = at.selectbox(key="club").value  # the header is about the chosen club
-    header = next(e.proto.body for e in at.get("html") if "xm-title" in e.proto.body)
-    assert f'xm-title">{club}<' in header
+    needs = _html(at).split('class="x-needs"', 1)[1]
+    chances = [float(x.replace(",", ".")) for x in re.findall(r"<em>([\d,]+)%", needs)]
+    assert 3 < len(chances) <= 12 and chances[:4] == sorted(chances[:4], reverse=True)
 
 
-def test_injured_players_are_listed(page):
+def test_every_club_opens():
+    for club in pd.read_csv(MARKET / f"rosa_{TAG}.csv")["club"].unique():
+        assert 'class="x-needs"' in _html(_open(club)), club
+
+
+def test_every_role_and_a_spending_limit():
+    at = _open("Juventus")
+    role = at.selectbox[1]
+    assert len(role.options) == 8
+    role.set_value("POR").run()
+    assert not at.exception
+    at.slider[0].set_value(1.0).run()
+    assert not at.exception
+
+
+def test_injured_players_are_listed():
     if pd.Timestamp.today() > pd.Timestamp("2027-02-15"):
         pytest.skip("Locatelli's expected return has passed")
-    page.selectbox(key="club").set_value("Juventus").run()
-    editor = _tables(page)[("Giocatore", "Problema")]
-    assert "Manuel Locatelli" in set(editor["Giocatore"])
-    squad = _tables(page)[("Giocatore", "Ruolo")].set_index("Giocatore")
-    assert squad.loc["Manuel Locatelli", "Stato"] == "fuori per la finestra"
+    row = next(r for r in _html(_open("Juventus")).split("<tr") if "Manuel Locatelli" in r)
+    assert "rientro" in row
 
 
-def test_every_club_has_its_priorities(page):
-    frames = [f.value for f in page.dataframe]
-    overview = next(f for f in frames if "Priorità 1" in f.columns)
-    assert len(overview) == 20
-    assert overview["Urgenza 1"].is_monotonic_decreasing
+def test_deals_appear_once_there_are_some():
+    path = MARKET / f"operazioni_{TAG}.csv"
+    before = path.read_bytes() if path.exists() else None
+    clubs = pd.read_csv(MARKET / f"rosa_{TAG}.csv")["club"].unique()
+    pd.DataFrame(
+        {
+            "data": ["2027-01-05", "2027-01-08"],
+            "giocatore": ["Uno", "Due"],
+            "tm_id": [None, None],
+            "da": ["Chelsea", clubs[0]],
+            "a": [clubs[1], "Al-Hilal"],
+            "tipo": ["definitivo", "prestito"],
+            "costo_mln": [20.0, None],
+            "valore_mln": [18.0, 25.0],
+            "premio": [0.11, None],
+            "prezzo": ["prezzo giusto", ""],
+            "eta": [24.0, 29.0],
+            "slot": ["ATT", "CC"],
+            "posizione": ["Attaccante", "Centrocampista"],
+            "ruolo_previsto": ["titolare", "titolare"],
+            "buon_acquisto": [0.4, None],
+            "fascia_riuscita": ["media", ""],
+            "punti_a": [1.2, 0.0],
+            "punti_da": [0.0, -0.8],
+            "giudizio": ["Alza l'undici.", "Perde punti."],
+            "fonte": ["", ""],
+        }
+    ).to_csv(path, index=False)
+    try:
+        st.cache_data.clear()
+        assert "Le ultime operazioni" in _html(_open())
+        assert "Le operazioni fatte" in _html(_open(clubs[1]))
+    finally:
+        if before is None:
+            path.unlink()
+        else:
+            path.write_bytes(before)
+        st.cache_data.clear()

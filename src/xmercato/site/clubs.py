@@ -1,30 +1,25 @@
-"""The shirts: colours of each club and section, and the drawings that use them.
+"""The colours of the clubs, and the flags drawn with them.
 
-The look of the site is built on football shirts. Each section of the site has its own kit
-and every club its own, so a page about a club wears the club's colours. Plain colours and
-patterns only: no crests, sponsors or manufacturers' marks.
+On the site colour belongs to the clubs: page, text and controls are neutral, so a coloured
+shape always means a team. Plain colours and patterns only: no crests, sponsors or
+manufacturers' marks.
 """
 
 from __future__ import annotations
 
-from base64 import b64encode
 from dataclasses import dataclass
-from functools import cache
-from html import escape
 
-INK, PAPER = "#111111", "#ffffff"
+INK, PAPER = "#0d0f12", "#ffffff"
 
 
 @dataclass(frozen=True)
 class Kit:
-    """``base`` and ``trim`` colours, ``pattern`` of the fabric, ``letters`` of the number.
-
-    ``field`` is the flat colour behind the shirt in a page header.
-    """
+    """``base`` and ``trim`` colours, ``pattern`` of the flag, ``field`` the flat colour used
+    where text has to be read (``base`` if empty)."""
 
     base: str
     trim: str
-    pattern: str = "solid"  # solid, stripes, halves, hoops
+    pattern: str = "solid"  # solid, stripes, halves
     letters: str = PAPER
     field: str = ""
 
@@ -161,18 +156,6 @@ CLUBS: dict[str, Kit] = {
 }
 UNKNOWN = Kit("#8a8a8a", "#ffffff")
 
-# Each section of the site: its colour field, its shirt and the number on its back.
-SECTIONS: dict[str, tuple[Kit, str]] = {
-    "Campionato": (Kit("#ffffff", "#0b50d8", letters="#0b50d8", field="#0b50d8"), "1"),
-    "Mercato": (Kit("#ffc61a", INK, letters=INK, field="#d92b14"), "9"),
-    "Giocatori": (Kit("#111111", "#ffc61a", letters="#ffc61a", field="#ffc61a"), "10"),
-    "Giochi": (Kit("#ff9dbb", INK, "stripes", field="#ff9dbb"), "12"),  # the crowd
-}
-# The traditional shirt number of each position.
-SLOT_NUMBER = {
-    "POR": "1", "TD": "2", "TS": "3", "DC": "5", "ALI": "7", "CC": "8", "ATT": "9", "TRQ": "10",
-}  # fmt: skip
-
 
 def kit(club: str | None) -> Kit:
     return CLUBS.get(club or "", UNKNOWN)
@@ -195,98 +178,48 @@ def text_on(color: str) -> str:
     return PAPER if 1.05 / (light + 0.05) >= (light + 0.05) / 0.0561 else INK
 
 
+def distance(x: str, y: str) -> float:
+    """How far apart two colours are; under about 110 they look alike side by side."""
+    return sum((a - b) ** 2 for a, b in zip(rgb(x), rgb(y), strict=True)) ** 0.5
+
+
 def pair(home: str, away: str) -> tuple[str, str]:
     """One flat colour for each side of a match, never two that look alike."""
 
     def options(k: Kit) -> list[str]:
         return [c for c in (k.base, k.trim, k.ground) if luminance(c) < 0.85] or [INK]
 
-    def far(x: str, y: str) -> float:
-        return sum((a - b) ** 2 for a, b in zip(rgb(x), rgb(y), strict=True)) ** 0.5
-
     first = options(kit(home))[0]
     others = [*options(kit(away)), "#8a8a8a"]
-    return first, next((c for c in others if far(first, c) > 110), others[-1])
+    return first, next((c for c in others if distance(first, c) > 110), others[-1])
 
 
-BODY = (
-    "M104 20 Q150 46 196 20 L246 42 L294 112 L246 142 L230 120 L232 302 Q150 314 68 302 "
-    "L70 120 L54 142 L6 112 L54 42 Z"
-)
-
-
-def _fabric(k: Kit) -> str:
-    fill = f'<rect width="300" height="320" fill="{k.base}"/>'
-    if k.pattern == "stripes":
-        fill += "".join(
-            f'<rect x="{x}" width="27" height="320" fill="{k.trim}"/>' for x in range(0, 300, 54)
-        )
-    elif k.pattern == "halves":
-        fill += f'<rect x="150" width="150" height="320" fill="{k.trim}"/>'
-    elif k.pattern == "hoops":
-        fill += "".join(
-            f'<rect y="{y}" width="300" height="32" fill="{k.trim}"/>' for y in range(32, 320, 64)
-        )
-    return fill
-
-
-def _img(svg: str, css: str, alt: str = "") -> str:
-    """An SVG as an ``<img>``: Streamlit strips inline SVG from ``st.html``."""
-    code = b64encode(svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1).encode())
-    return (
-        f'<img class="{css}" alt="{escape(alt)}" src="data:image/svg+xml;base64,{code.decode()}">'
-    )
-
-
-def shirt(k: Kit, name: str = "", number: str = "") -> str:
-    """The back of a shirt, cut out like a sticker, with ``name`` and ``number`` on it."""
-    svg = (
-        f'<svg viewBox="-8 4 316 320"><defs><clipPath id="b"><path d="{BODY}"/></clipPath></defs>'
-        f'<path d="{BODY}" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/>'
-        f'<g clip-path="url(#b)">{_fabric(k)}'
-        f'<path d="M0 86 L60 158 L30 170 L-20 120Z M300 86 L240 158 L270 170 L320 120Z" fill="{k.trim}"/>'
-        '<path d="M70 120 Q92 210 70 320 L40 320 V120Z M230 120 Q214 210 226 320 L260 320 V120Z '
-        'M150 262 Q190 286 232 268 V320 H120Z" fill="#000" opacity=".14"/></g>'
-        f'<path d="M104 20 Q150 46 196 20" fill="none" stroke="{k.trim}" stroke-width="11"/>'
-        f'<path d="{BODY}" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg>'
-    )
-    # On two-colour fabric the letters get an outline in whichever colour contrasts with them.
-    outline = "transparent"
-    if k.pattern != "solid":
-        light = luminance(k.letters) > 0.18
-        outline = min((k.base, k.trim, INK), key=luminance) if light else PAPER
-    size = min(11.5, 100 / max(len(name), 1))  # in hundredths of the shirt's width
-    style = f"color:{k.letters};--xm-edge:{outline}"
-    return (
-        f'<div class="xm-shirt" style="{style}">{_img(svg, "xm-cloth")}'
-        f'<span class="xm-name" style="font-size:{size:.1f}cqw">{escape(name)}</span>'
-        f'<span class="xm-number{" long" if len(number) > 2 else ""}">{escape(number)}</span></div>'
-    )
-
-
-@cache
-def mini(club: str) -> str:
-    """A thumbnail shirt, used next to the club's name in lists."""
+def flag(club: str | None) -> str:
+    """CSS ``background`` of a club's square: hard-edged bands of its two colours."""
     k = kit(club)
     if k.pattern == "stripes":
-        extra = "".join(f'<path d="M{x} 3v19h2.4V3z" fill="{k.trim}"/>' for x in (6, 10.8, 15.6))
-    elif k.pattern == "halves":
-        extra = f'<path d="M12 4v18h6V9l3 1 2-4-6-4z" fill="{k.trim}"/>'
-    else:
-        extra = f'<path d="M8 2q4 3 8 0l-1.5 4h-5z" fill="{k.trim}"/>'
-    edge = "M8 2q4 3 8 0l5 2.5 2 4.5-4 2-1-1v12H6V10l-1 1-4-2 2-4.5z"
-    return _img(
-        f'<svg viewBox="0 0 24 24"><path d="{edge}" fill="{k.base}"/>{extra}'
-        f'<path d="{edge}" fill="none" stroke="#777" stroke-width=".9"/></svg>',
-        "xm-mini",
-    )
+        return (
+            f"linear-gradient(90deg,{k.base} 0 25%,{k.trim} 25% 50%,{k.base} 50% 75%,{k.trim} 75%)"
+        )
+    if k.pattern == "halves":
+        return f"linear-gradient(90deg,{k.base} 50%,{k.trim} 50%)"
+    return f"linear-gradient(90deg,{k.base} 75%,{k.trim} 75%)"
 
 
-def plain(k: Kit) -> str:
-    """A small shirt for the pitch drawing, with room for a number."""
-    return _img(
-        f'<svg viewBox="-8 4 316 320"><path d="{BODY}" fill="{k.base}" stroke="#fff" '
-        f'stroke-width="16"/><path d="M104 20 Q150 46 196 20" fill="none" stroke="{k.trim}" '
-        'stroke-width="24"/></svg>',
-        "xm-cloth",
-    )
+def solid(club: str | None) -> str:
+    """One flat colour for a club, dark enough to show on the light page."""
+    k = kit(club)
+    return next((c for c in (k.base, k.trim, k.ground) if luminance(c) < 0.35), INK)
+
+
+# How Italian names each Serie A club in a sentence ("l'Inter", "il Milan", "la Roma").
+_THE = {
+    "l’": {"Atalanta", "Empoli", "Inter", "Udinese"},
+    "la ": {"Cremonese", "Fiorentina", "Juventus", "Lazio", "Roma", "Salernitana", "Sampdoria"},
+    "lo ": {"Spezia"},
+}
+
+
+def the(club: str) -> str:
+    """The club with its Italian article."""
+    return next((a for a, names in _THE.items() if club in names), "il ") + club

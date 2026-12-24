@@ -121,26 +121,11 @@ link alla notizia e la data dell'aggiornamento):
 | `rientro_stimato` | La nostra lettura in data: "dicembre" = 15/12, "seconda metà di dicembre" = 22/12, "fine dicembre" = 31/12, "fine dicembre o inizio gennaio" = 5/1, "gennaio" = 20/1, "febbraio" = 15/2, "primavera" = 31/3, "stagione compromessa" = 31/5, "nel 2027" = 31/1; un giocatore in dubbio o da valutare per la giornata in arrivo rientra il giorno dopo la sua fine (il martedì); vuota se la notizia non dà tempi |
 | `fonte`, `aggiornato` | Link alla notizia e data |
 
-**Modificarlo dall'app.** Nella pagina Mercato, scheda *Rosa e infortuni*, si possono aggiungere,
-cambiare ed eliminare le righe di ogni squadra: fabbisogni e candidati si ricalcolano subito. Le
-modifiche restano nella sessione del browser; con "Scarica l'elenco" si ottiene il file aggiornato.
-Per salvarle per tutti direttamente dall'app servono, nei *Secrets* dell'app su Streamlit Community
-Cloud (Settings → Secrets):
-
-```toml
-[github]
-token = "github_pat_..."   # token fine-grained, solo questo repository, permesso Contents: read and write
-password = "..."           # chi la conosce può salvare; l'app è pubblica
-```
-
-Il salvataggio diventa un commit in `main`; il workflow **Aggiorna mercato** riparte da solo e l'app
-si aggiorna in qualche minuto.
-
 Effetti: chi rientra dopo la chiusura della finestra non conta nella rosa (manca un giocatore nel suo
 ruolo e il titolare diventa il successivo); chi è infortunato oggi non viene giudicato sui gol e gli
 assist. Le righe con il rientro già passato vengono ignorate. Tra i candidati, chi gioca in
 Serie A ed è fuori oltre la finestra viene tolto dalla lista. Il file **non si aggiorna da solo**: va
-rinnovato prima della finestra (dall'app o chiedendolo a Claude), e l'app mostra la data.
+rinnovato prima della finestra, modificandolo qui o chiedendolo a Claude.
 
 Il workflow **Aggiorna mercato** gira ogni martedì e a ogni modifica di rose, infortuni o codice del
 mercato in `main`: scarica risultati, tabelle Transfermarkt e, se
@@ -324,13 +309,13 @@ per difensori e centrocampisti. Serve il secret `API_FOOTBALL_KEY`.
 - **A ogni aggiornamento del mercato** `xmercato mercato settimana` scrive la fotografia della
   settimana in `mercato/osservati_settimane.csv` (una riga per giocatore e settimana, la più
   recente della settimana vince): indisponibilità e rientro, partite e gol+assist degli attaccanti
-  di Serie A, probabilità d'acquisto più alta e squadre interessate. La pagina *Osservati* confronta
-  le ultime due settimane. Le prime tre (23/11, 30/11, 07/12) sono state ricostruite dai file
+  di Serie A, probabilità d'acquisto più alta e squadre interessate. Per ora l'app non lo
+  mostra: serve a non perdere lo storico. Le prime tre (23/11, 30/11, 07/12) sono state ricostruite dai file
   dello storico git di quelle date.
 - **Ogni sera durante il mercato invernale** (2 gennaio – 2 febbraio) un'attività programmata di
   Claude legge i riepiloghi dei trasferimenti ufficiali e aggiunge le operazioni nuove a
   `rose/mercato_gennaio_2027.csv`, con una PR. L'unione fa ripartire il mercato, che valuta ogni
-  operazione nella pagina *Mercato live* (vedi sotto).
+  operazione nella pagina *Mercato* (vedi sotto).
 
 ## Mercato live
 

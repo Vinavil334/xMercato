@@ -29,30 +29,3 @@ def reliability(probs: np.ndarray, outcome: pd.Series, edges: list[float] = EDGE
         previsto=("p", "mean"), accaduto=("y", "mean"), n=("y", "size")
     )
     return out.reset_index(drop=True)
-
-
-def by_matchday(games: pd.DataFrame) -> pd.DataFrame:
-    """Share of right calls (most likely outcome) per week, model and bookmakers, cumulated."""
-    when = pd.to_datetime(games["utc"], utc=True).dt.tz_convert(None)
-    week = when.dt.to_period("W-MON").dt.end_time.dt.normalize()
-    books = games[["p_home_book", "p_draw_book", "p_away_book"]].to_numpy(dtype=float)
-    pick = np.array(["1", "X", "2"])
-    book_pick = np.where(
-        np.isnan(books).any(axis=1), "", pick[np.nan_to_num(books, nan=-1).argmax(axis=1)]
-    )
-    frame = pd.DataFrame(
-        {
-            "settimana": week,
-            "modello": (games["previsto"] == games["esito"]).to_numpy(dtype=float),
-            "bookmaker": np.where(book_pick == "", np.nan, book_pick == games["esito"]),
-        }
-    )
-    sums = frame.groupby("settimana")[["modello", "bookmaker"]].agg(["sum", "count"]).cumsum()
-    return pd.DataFrame(
-        {
-            "settimana": sums.index,
-            "modello": (sums[("modello", "sum")] / sums[("modello", "count")]).to_numpy(),
-            "bookmaker": (sums[("bookmaker", "sum")] / sums[("bookmaker", "count")]).to_numpy(),
-            "partite": sums[("modello", "count")].to_numpy(),
-        }
-    )

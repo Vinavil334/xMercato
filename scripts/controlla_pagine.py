@@ -2,7 +2,7 @@
 
 Usage: python scripts/controlla_pagine.py http://localhost:8501 out_folder
 
-For each page, on a desktop and a phone screen: waits for the page header, then checks
+For each page, on a desktop and a phone screen: waits for the footer, then checks
 that Streamlit shows no exception box, saves a screenshot and the load time. Exit code 1
 if any page fails. Needs the ``playwright`` package and its Chromium.
 """
@@ -10,6 +10,7 @@ if any page fails. Needs the ``playwright`` package and its Chromium.
 from __future__ import annotations
 
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -20,22 +21,16 @@ PAGES = [
     "",
     "classifica",
     "classifica?campionato=premier",
-    "mercato-live",
+    "partite",
     "mercato",
-    "report?squadra=Juventus",
-    "simulatore",
+    "mercato?squadra=Juventus",
     "giocatori",
-    "sottovalutati",
-    "osservati",
-    "confronto",
-    "sostituto",
-    "sostituto?id=406625",
-    "previsioni",
-    "quanto-ci-azzecca",
+    "giocatori?id=406625",
     "fantacalcio",
     "fai-il-ds",
-    "indovina",
-    "squadra-a-budget",
+    "metodo",
+    "sostituto?id=406625",  # an old address, which moves to giocatori
+    "?lang=en",
 ]
 SCREENS = {"desktop": {"width": 1400, "height": 1000}, "telefono": {"width": 390, "height": 844}}
 SETTLE_MS = 4000
@@ -49,11 +44,11 @@ def main(base: str, out: Path) -> int:
         for screen, size in SCREENS.items():
             page = browser.new_page(viewport=size)
             for path in PAGES:
-                name = (path.split("?")[0] or "inizio") + f"_{screen}"
+                name = re.sub(r"\W+", "-", path or "inizio").strip("-") + f"_{screen}"
                 start = time.time()
                 try:
                     page.goto(f"{base}/{path}", timeout=120_000)
-                    page.wait_for_selector(".xm-hero", timeout=120_000)
+                    page.wait_for_selector(".x-foot", timeout=120_000)
                     page.wait_for_timeout(SETTLE_MS)
                     errors = page.locator('[data-testid="stException"]').count()
                 except Exception as error:  # noqa: BLE001 (report and go on)

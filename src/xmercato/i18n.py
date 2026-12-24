@@ -50,50 +50,19 @@ def t(text: str, **values) -> str:
     return _ordinals(out.format(**values)) if values else out
 
 
-def _changed() -> None:
-    choice = st.session_state.get("lang_choice") or "it"
-    st.session_state[KEY] = choice
-    if choice == "it":
+def _change(to: str) -> None:
+    st.session_state[KEY] = to
+    if to == "it":
         st.query_params.pop(KEY, None)
     else:
-        st.query_params[KEY] = choice
+        st.query_params[KEY] = to
 
 
 def switch() -> None:
-    """The IT / EN control, over the header of every page."""
+    """The button to the other language."""
     current = lang()
     if current != "it":
         st.query_params[KEY] = current
-    right = st.container(key="xm_lang")
-    right.segmented_control(
-        "Lingua",
-        list(LANGS),
-        format_func=LANGS.get,
-        default=current,
-        key="lang_choice",
-        on_change=_changed,
-        label_visibility="collapsed",
-    )
-
-
-def italian_only() -> None:
-    """Note shown in English on the pages that are not translated yet."""
-    if english():
-        st.caption(":material/translate: This page is only available in Italian for now.")
-
-
-def tr_frame(frame):
-    """The table with its column names translated (index name too)."""
-    if not english():
-        return frame
-    out = frame.rename(columns=lambda c: t(c) if isinstance(c, str) else c)
-    if isinstance(out.index.name, str):
-        out.index.name = t(out.index.name)
-    return out
-
-
-def tr_config(config: dict) -> dict:
-    """A ``column_config`` keyed by translated column names, as ``tr_frame`` gives them."""
-    return (
-        {t(k) if isinstance(k, str) else k: v for k, v in config.items()} if english() else config
-    )
+    other = next(k for k in LANGS if k != current)
+    names = {"it": "Leggi in italiano", "en": "Read in English"}
+    st.button(LANGS[other], key="lang_choice", on_click=_change, args=(other,), help=names[other])
