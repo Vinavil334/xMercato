@@ -19,7 +19,7 @@ from xmercato.i18n import t, tr_config, tr_frame
 
 PATH = Path(__file__).resolve().parents[1] / "previsioni" / "verifica.csv"
 MODEL, BOOK = "Modello", "Bookmaker"
-COLORS = {MODEL: app_style.ACCENTS["bene"], BOOK: "#64748b"}
+COLORS = {MODEL: app_style.PALETTE[0], BOOK: app_style.REFERENCE}
 KINDS = {
     "Tutte": None,
     "Solo pubblicate": "pubblicata",

@@ -60,11 +60,11 @@ def _changed() -> None:
 
 
 def switch() -> None:
-    """The IT / EN control, top right of every page."""
+    """The IT / EN control, over the header of every page."""
     current = lang()
     if current != "it":
         st.query_params[KEY] = current
-    right = st.container(horizontal=True, horizontal_alignment="right")
+    right = st.container(key="xm_lang")
     right.segmented_control(
         "Lingua",
         list(LANGS),

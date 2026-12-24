@@ -59,6 +59,8 @@ if week is None or week.points is None:
 odds = fanta.scorers(week.points)
 games = week.games
 round_no = int(games["giornata"].iloc[0])
+top = odds.head(3)
+best = top.iloc[0]
 app_style.hero(
     t("Chi segna nella prossima giornata"),
     t(
@@ -67,9 +69,13 @@ app_style.hero(
     ),
     kicker=t("xMercato · Marcatori"),
     chips=[t("Giornata {n}", n=round_no), t("{n} partite", n=len(games))],
+    club=best["club"],
+    name=str(best["giocatore"]).split()[-1],
+    number=f"{100 * best['p_gol']:.0f}",
+    note=t("Il più probabile, con la sua percentuale"),
+    wear=False,
 )
 
-top = odds.head(3)
 app_style.cards(
     [
         (

@@ -45,12 +45,15 @@ def strengths_for(code: str) -> tuple[poisson.TeamStrengths, pd.Timestamp, int]:
 def grid_chart(scores: pd.DataFrame, home: str, away: str) -> alt.Chart:
     shown = scores[(scores["casa"] <= SHOWN_GOALS) & (scores["trasferta"] <= SHOWN_GOALS)]
     shown = shown.assign(pct=100 * shown["probabilita"])
+    dark = getattr(st.context.theme, "type", "light") == "dark"
+    ramp = app_style.RAMP_DARK[:4] if dark else app_style.RAMP[:4]
+    peak = shown["pct"].max()
     base = alt.Chart(shown).encode(
         x=alt.X("trasferta:O", title=t("Gol {team}", team=away), axis=alt.Axis(labelAngle=0)),
         y=alt.Y("casa:O", title=t("Gol {team}", team=home)),
     )
-    cells = base.mark_rect(cornerRadius=4, stroke="white", strokeWidth=2).encode(
-        color=alt.Color("pct:Q", scale=alt.Scale(scheme="greens"), legend=None),
+    cells = base.mark_rect().encode(
+        color=alt.Color("pct:Q", scale=alt.Scale(range=ramp, domainMin=0), legend=None),
         tooltip=[
             alt.Tooltip("casa:O", title=home),
             alt.Tooltip("trasferta:O", title=away),
@@ -59,7 +62,11 @@ def grid_chart(scores: pd.DataFrame, home: str, away: str) -> alt.Chart:
     )
     text = base.mark_text(fontSize=12).encode(
         text=alt.Text("pct:Q", format=".0f"),
-        color=alt.condition("datum.pct > 8", alt.value("white"), alt.value("#334155")),
+        color=alt.condition(
+            f"datum.pct > {0.55 * peak:.2f}",
+            alt.value("#111111" if dark else "white"),
+            alt.value("white" if dark else "#111111"),
+        ),
     )
     return (cells + text).properties(height=300)
 
@@ -117,17 +124,21 @@ with header:
             t("Risultati al {data}", data=f"{last_result:%d/%m/%Y}"),
             t("Gol attesi {x} – {y}", x=f"{result.gol_casa:.1f}", y=f"{result.gol_trasferta:.1f}"),
         ],
+        club=max((result.p_home, home), (result.p_away, away))[1],
+        number=f"{100 * max(result.p_home, result.p_away):.0f}",
+        note=t("La più probabile, con la sua percentuale"),
+        wear=False,
     )
 app_style.cards(
     [
-        (t("1 · vince {team}", team=home), f"{result.p_home:.0%}", "", "bene"),
+        (t("1 · vince {team}", team=home), f"{result.p_home:.0%}", "", "neutro"),
         (t("X · pareggio"), f"{result.p_draw:.0%}", "", "neutro"),
-        (t("2 · vince {team}", team=away), f"{result.p_away:.0%}", "", "male"),
+        (t("2 · vince {team}", team=away), f"{result.p_away:.0%}", "", "neutro"),
         (
             t("Più di 2,5 gol"),
             f"{result.over_25:.0%}",
             t("Segnano entrambe: {p}", p=f"{result.both_score:.0%}"),
-            "#7c3aed",
+            "attenzione",
         ),
     ]
 )

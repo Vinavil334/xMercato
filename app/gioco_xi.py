@@ -48,6 +48,7 @@ app_style.hero(
         "rendimento. Chi trova le occasioni vince."
     ),
     kicker=t("xMercato · Gioco"),
+    number="11",
 )
 tag = watchlist.latest_tag(FOLDER)
 players, parts = load(tag, pd.Timestamp.today().date().isoformat())

@@ -299,7 +299,13 @@ def test_package_is_reloaded_when_its_sources_change(tmp_path, monkeypatch):
     monkeypatch.setattr(sys, "_xmercato_stamp", None, raising=False)
     import xmercato.share_card  # noqa: F401
 
+    # Later tests patch the modules imported so far: put them back at the end.
+    loaded = {n: m for n, m in sys.modules.items() if n.split(".")[0] == "xmercato"}
+    for name, module in loaded.items():
+        monkeypatch.setitem(sys.modules, name, module)
+    monkeypatch.setitem(sys.modules, "streamlit_app", sys.modules.get("streamlit_app", main_app))
     assert main_app.fresh_package() and "xmercato.share_card" not in sys.modules
+    assert "streamlit_app" not in sys.modules  # it holds the old package
     import xmercato.share_card  # noqa: F401, F811
 
     assert not main_app.fresh_package() and "xmercato.share_card" in sys.modules

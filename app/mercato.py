@@ -19,6 +19,7 @@ import streamlit as st
 from xmercato import app_style, publish
 from xmercato.i18n import t
 from xmercato.ingest.football_data_org import ATTRIBUTION
+from xmercato.kits import SLOT_NUMBER
 from xmercato.recommend import availability, careers, market
 from xmercato.recommend.slots import LABELS as SLOT_LABELS
 
@@ -407,22 +408,6 @@ if key not in st.session_state:
     st.session_state[key] = read_absences(str(path) if path else None)
 original = read_absences(str(path) if path else None)
 
-with hero_box:
-    chips = [t("Finestra di {x}", x=f"{window_label(tag)}"), t("Apre il {x}", x=f"{day(opens)}")]
-    if info.get("indisponibili_al"):
-        chips.append(t("Infortuni al {x}", x=f"{day(info['indisponibili_al'])}"))
-    if info.get("risultati_al"):
-        chips.append(t("Risultati al {x}", x=f"{day(info['risultati_al'])}"))
-    app_style.hero(
-        t("Mercato"),
-        t(
-            "Dove la rosa di ogni squadra è più debole e quali giocatori potrebbero coprire il buco, "
-            "tenendo conto di rendimento, età, contratti e infortuni."
-        ),
-        kicker=t("xMercato · Serie A"),
-        chips=chips,
-    )
-
 club = st.selectbox(t("Squadra"), sorted(parts.squad["club"].unique()), key="club")
 squad_club = parts.squad[parts.squad["club"] == club]
 club_cards = st.container()
@@ -446,11 +431,33 @@ with tab_squad:
 needs, squad = compute_needs(tag, window, opens, st.session_state[key], today.isoformat())
 club_needs = needs[needs["club"] == club].sort_values("rango")
 
+top_need = club_needs.iloc[0] if len(club_needs) else None
+with hero_box:
+    chips = [t("Finestra di {x}", x=f"{window_label(tag)}"), t("Apre il {x}", x=f"{day(opens)}")]
+    if info.get("indisponibili_al"):
+        chips.append(t("Infortuni al {x}", x=f"{day(info['indisponibili_al'])}"))
+    if info.get("risultati_al"):
+        chips.append(t("Risultati al {x}", x=f"{day(info['risultati_al'])}"))
+    app_style.hero(
+        club,
+        t(
+            "Dove la rosa di ogni squadra è più debole e quali giocatori potrebbero coprire il buco, "
+            "tenendo conto di rendimento, età, contratti e infortuni."
+        ),
+        kicker=t("xMercato · Serie A"),
+        chips=chips,
+        club=club,
+        name=club,
+        number=SLOT_NUMBER.get(top_need["slot"], "") if top_need is not None else "",
+        note=t("Cosa manca: {x}", x=LABELS.get(top_need["slot"], top_need["slot"]))
+        if top_need is not None
+        else "",
+    )
+
 with club_cards:
     mine = squad[squad["club"] == club]
     hurt = st.session_state[key][st.session_state[key]["club"] == club]
     hurt = hurt[hurt["rientro_stimato"].isna() | (hurt["rientro_stimato"] > today)]
-    top_need = club_needs.iloc[0] if len(club_needs) else None
     app_style.cards(
         [
             (
@@ -496,7 +503,13 @@ with tab_squad:
 
 with tab_needs:
     st.subheader(t("Dove la rosa è più debole · {x}", x=f"{window_label(tag)}"))
-    needs_table(club_needs)
+    drawing, numbers = st.columns([1, 2], gap="medium")
+    with drawing:
+        app_style.pitch(
+            club, dict(zip(club_needs["slot"], club_needs["punteggio"], strict=True)), LABELS
+        )
+    with numbers:
+        needs_table(club_needs)
     notes = []
     if info.get("risultati_al"):
         notes.append(

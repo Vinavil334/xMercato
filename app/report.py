@@ -113,14 +113,7 @@ def report(data: dict, club: str) -> dict:
 
 
 app_style.inject()
-app_style.hero(
-    t("Report di squadra"),
-    t(
-        "Una squadra in una pagina: come sta andando, dove ha bisogno di rinforzi e chi prendere. "
-        "Si scarica come immagine da condividere."
-    ),
-    kicker=t("xMercato · Report"),
-)
+top = st.container()
 try:
     tag = watchlist.latest_tag(FOLDER)
 except FileNotFoundError:
@@ -133,6 +126,18 @@ club = st.selectbox(t("Squadra"), clubs, index=clubs.index(wanted) if wanted in 
 st.query_params["squadra"] = club
 
 rep = report(data, club)
+with top:
+    app_style.hero(
+        t("Report di squadra"),
+        t(
+            "Una squadra in una pagina: come sta andando, dove ha bisogno di rinforzi e chi prendere. "
+            "Si scarica come immagine da condividere."
+        ),
+        kicker=t("xMercato · Report"),
+        club=club,
+        number="".join(c for c in rep["stats"][0][1] if c.isdigit()),
+        note=rep["stats"][0][0],
+    )
 app_style.cards([(label, value, "", "neutro") for label, value in rep["stats"]])
 window, year = tag.rsplit("_", 1)
 info = data["info"]

@@ -3,6 +3,16 @@
 # ruff: noqa: E501
 
 EN: dict[str, str] = {
+    "Tutti i numeri, ordinabili": "All the numbers, sortable",
+    "{team}: favorita, con i punti attesi": "{team}: favourites, with their expected points",
+    "Barra: punti di oggi in pieno, punti attesi in chiaro": "Bar: today's points solid, expected points faded",
+    "{x} – {y} gol": "{x} – {y} goals",
+    "Senza {nomi}": "Missing {nomi}",
+    "Dati aggiornati dopo ogni giornata": "Data refreshed after every matchday",
+    "Il numero è quello classico del ruolo": "The number is the position's traditional one",
+    "La più probabile, con la sua percentuale": "The likelier winner, with its percentage",
+    "Il più probabile, con la sua percentuale": "The likeliest scorer, with his percentage",
+    "Cosa manca: {x}": "What's missing: {x}",
     # Navigation and home
     "Inizio": "Home",
     "Campionato": "League",

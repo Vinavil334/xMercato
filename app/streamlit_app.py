@@ -28,7 +28,9 @@ def fresh_package() -> bool:
     stamp = max((p.stat().st_mtime for p in files), default=0.0)
     if getattr(sys, "_xmercato_stamp", None) == stamp:
         return False
-    for name in [n for n in sys.modules if n == "xmercato" or n.startswith("xmercato.")]:
+    # ``streamlit_app`` too: some pages import it as a module, which holds the old package.
+    stale = {"xmercato", "streamlit_app"} - {__name__}
+    for name in [n for n in sys.modules if n in stale or n.startswith("xmercato.")]:
         del sys.modules[name]
     sys._xmercato_stamp = stamp
     return True
@@ -116,30 +118,37 @@ def upcoming(
     )
 
 
+def show_matches(games: pd.DataFrame, when: pd.Series) -> None:
+    """The matches with their 1X2 split, expected goals and missing starters."""
+    rows = []
+    for (_, g), kickoff in zip(games.iterrows(), when, strict=True):
+        missing = [
+            f"{g[side]}: {g[column]}"
+            for side, column in (("home", "assenti_casa"), ("away", "assenti_trasferta"))
+            if isinstance(g.get(column), str) and g[column]
+        ]
+        rows.append(
+            {
+                "when": kickoff,
+                "home": g["home"],
+                "away": g["away"],
+                "odds": (g["p_home"], g["p_draw"], g["p_away"]),
+                "goals": t(
+                    "{x} – {y} gol", x=f"{g['gol_casa']:.1f}", y=f"{g['gol_trasferta']:.1f}"
+                ),
+                "out": t("Senza {nomi}", nomi=" · ".join(missing)) if missing else "",
+            }
+        )
+    app_style.matches(rows)
+
+
 def show_upcoming(games: pd.DataFrame) -> None:
     """Next matches of a league other than Serie A, computed in the page."""
     if games.empty:
         return
-    table = pd.DataFrame(
-        {
-            "Quando": (
-                games["date"].dt.strftime("%d/%m") + " " + games["time"].fillna("")
-            ).str.strip(),
-            "Partita": games["home"] + " – " + games["away"],
-            "1": 100 * games["p_home"],
-            "X": 100 * games["p_draw"],
-            "2": 100 * games["p_away"],
-            "Gol attesi": games["gol_casa"].map("{:.1f}".format)
-            + " – "
-            + games["gol_trasferta"].map("{:.1f}".format),
-        }
-    )
-    share = {
-        c: st.column_config.ProgressColumn(format="%.0f%%", min_value=0, max_value=100)
-        for c in ("1", "X", "2")
-    }
+    when = (games["date"].dt.strftime("%d/%m") + " " + games["time"].fillna("")).str.strip()
     st.subheader(t("Prossime partite"))
-    st.dataframe(tr_frame(table), hide_index=True, width="stretch", column_config=share)
+    show_matches(games, when)
     st.caption(
         t(
             "Probabilità calcolate qui con la stessa forza delle squadre usata per la classifica. "
@@ -362,6 +371,39 @@ def show_table(summary: pd.DataFrame, title: str = "Scudetto", relegated: int = 
     )
 
 
+def show_league(summary: pd.DataFrame, title: str, relegated: int) -> None:
+    """The league table as drawn on the page; ``show_table`` has the sortable version."""
+    zones = {1: "champions", 2: "champions", 3: "champions", 4: "champions"}
+    zones |= {5: "europa", 6: "conference"}
+    app_style.league(
+        [
+            {
+                "team": team,
+                "played": int(row["played"]),
+                "points": int(row["points"]),
+                "expected": float(row["exp_points"]),
+                "odds": (row["p_title"], row["p_top4"], row["p_relegation"]),
+                "zone": "giu" if k > len(summary) - relegated else zones.get(k, ""),
+            }
+            for k, (team, row) in enumerate(summary.iterrows(), start=1)
+        ],
+        {
+            "team": t("Squadra"),
+            "played": t("PG"),
+            "points": t("Punti"),
+            "expected": t("Punti attesi"),
+            "odds": [t(title), t("Prime 4"), t("Retrocessione")],
+        },
+        [
+            ("champions", t("Champions League")),
+            ("europa", t("Europa League (5°)")),
+            ("conference", t("Conference League (6°)")),
+            ("giu", t("Retrocessione")),
+            ("", t("Barra: punti di oggi in pieno, punti attesi in chiaro")),
+        ],
+    )
+
+
 def show_changes(summary: pd.DataFrame, baseline: pd.DataFrame) -> None:
     base = baseline.reindex(summary.index)
     delta = pd.DataFrame(
@@ -418,10 +460,10 @@ def position_heatmap(table: pd.DataFrame) -> alt.Chart:
     long = long[long["Probabilità"] >= 0.001]  # cells that would show as 0.0% stay empty
 
     dark = getattr(st.context.theme, "type", "light") == "dark"
-    ramp = app_style.GREEN_RAMP_DARK if dark else app_style.GREEN_RAMP
+    ramp = app_style.RAMP_DARK if dark else app_style.RAMP
     return (
         alt.Chart(long)
-        .mark_rect(cornerRadius=2)
+        .mark_rect()
         .encode(
             x=alt.X(
                 "Posizione:O",
@@ -460,7 +502,8 @@ def position_heatmap(table: pd.DataFrame) -> alt.Chart:
 def headline(
     summary: pd.DataFrame, played: int, todo: int, as_of: date, league: str = "Serie A"
 ) -> None:
-    """Hero and stat cards at the top of the page."""
+    """Hero and stat cards at the top of the page: the shirt is the favourite's."""
+    first = summary["p_title"].idxmax()
     app_style.hero(
         t("Simulatore della classifica"),
         t(
@@ -474,9 +517,13 @@ def headline(
             t("{n} partite giocate", n=played),
             t("{n} da simulare", n=todo),
         ],
+        club=first,
+        number=f"{summary.loc[first, 'exp_points']:.0f}",
+        note=t("{team}: favorita, con i punti attesi", team=first),
+        wear=False,
     )
     by_title = summary.sort_values("p_title", ascending=False)
-    first, second = by_title.index[0], by_title.index[1]
+    second = by_title.index.drop(first)[0]
     # The Champions League race: the team whose top-four odds are closest to a coin toss.
     race = (summary["p_top4"] - 0.5).abs().idxmin()
     danger = summary["p_relegation"].idxmax()
@@ -689,7 +736,10 @@ def classifica() -> None:
         show_upcoming(upcoming(*args[:5], soon))
 
     st.subheader(t("Classifica finale prevista"))
-    show_table(summary, "Scudetto" if italy else "Titolo", relegated)
+    title = "Scudetto" if italy else "Titolo"
+    show_league(summary, title, relegated)
+    with st.expander(t("Tutti i numeri, ordinabili")):
+        show_table(summary, title, relegated)
 
     if season_start == live_start and italy:
         show_races()
@@ -769,7 +819,7 @@ def show_races() -> None:
     if data.empty:
         return
     percent = field != "punti_attesi"
-    palette = ["#0e8a5a", "#3b82c4", "#d08a17", "#c2413b", "#7c3aed", "#475569"]
+    palette = app_style.PALETTE
     chart = (
         alt.Chart(data)
         .mark_line(strokeWidth=2, point=alt.OverlayMarkDef(size=40, filled=True))
@@ -804,45 +854,25 @@ def show_races() -> None:
     )
 
 
-def show_next_round() -> None:
-    """1X2 of the next matchday, as saved every morning by the "Previsioni" workflow."""
+def next_round() -> pd.DataFrame:
+    """The matches still to play of the round saved by the "Previsioni" workflow."""
     path = PREDICTIONS / "prossima_giornata.csv"
     if not path.exists():
-        return
+        return pd.DataFrame()
     games = pd.read_csv(path)
     kickoff = pd.to_datetime(games["utc"], utc=True)
-    games = games[kickoff > pd.Timestamp.now(tz="UTC") - pd.Timedelta(hours=3)]
+    return games[kickoff > pd.Timestamp.now(tz="UTC") - pd.Timedelta(hours=3)]
+
+
+def show_next_round(titled: bool = True) -> None:
+    """1X2 of the next matchday, as saved every morning by the "Previsioni" workflow."""
+    games = next_round()
     if games.empty:
         return
     when = pd.to_datetime(games["utc"], utc=True).dt.tz_convert("Europe/Rome")
-    table = pd.DataFrame(
-        {
-            "Quando": when.dt.strftime("%d/%m %H:%M").to_numpy(),
-            "Partita": (games["home"] + " – " + games["away"]).to_numpy(),
-            "1": 100 * games["p_home"].to_numpy(),
-            "X": 100 * games["p_draw"].to_numpy(),
-            "2": 100 * games["p_away"].to_numpy(),
-            "Gol attesi": (
-                games["gol_casa"].map("{:.1f}".format)
-                + " – "
-                + games["gol_trasferta"].map("{:.1f}".format)
-            ).to_numpy(),
-        }
-    )
-    if "assenti_casa" in games:
-        home = games["assenti_casa"].fillna("").astype(str)
-        away = games["assenti_trasferta"].fillna("").astype(str)
-        table["Titolari assenti"] = [
-            " · ".join(f"{team}: {o}" for team, o in ((h_t, h), (a_t, a)) if o)
-            for h_t, h, a_t, a in zip(games["home"], home, games["away"], away, strict=True)
-        ]
-    share = {
-        c: st.column_config.ProgressColumn(format="%.0f%%", min_value=0, max_value=100)
-        for c in ("1", "X", "2")
-    }
-    share["Titolari assenti"] = st.column_config.TextColumn(width="large")
-    st.subheader(t("Prossima giornata · {n}ª", n=int(games["giornata"].iloc[0])))
-    st.dataframe(tr_frame(table), hide_index=True, width="stretch", column_config=tr_config(share))
+    title = t("Prossima giornata · {n}ª", n=int(games["giornata"].iloc[0]))
+    (st.subheader if titled else app_style.heading)(title)
+    show_matches(games, when.dt.strftime("%d/%m %H:%M"))
     st.caption(
         t(
             "Probabilità del modello della classifica, aggiornate ogni mattina con i risultati "
@@ -950,43 +980,89 @@ SECTIONS = {
 }
 
 
+def latest_table() -> pd.DataFrame:
+    """The last daily snapshot of the simulated table, by club."""
+    path = PREDICTIONS / "classifica_prevista.csv"
+    if not path.exists():
+        return pd.DataFrame()
+    history = pd.read_csv(path)
+    return history[history["data"] == history["data"].max()].set_index("squadra")
+
+
 def home(pages: dict[str, list[st.Page]]) -> None:
     app_style.inject()
+    now = latest_table()
+    chips, shirt = [], {}
+    info = sorted(MARKET.glob("info_*.json"))
+    if info:
+        data = json.loads(info[-1].read_text())
+        if data.get("risultati_al"):
+            chips.append(
+                t("Risultati al {data}", data=f"{pd.Timestamp(data['risultati_al']):%d/%m/%Y}")
+            )
+            chips.append(t("Dati aggiornati dopo ogni giornata"))
+    if len(now):
+        first = now["p_scudetto"].idxmax()
+        shirt = {
+            "club": first,
+            "number": f"{now.loc[first, 'punti_attesi']:.0f}",
+            "note": t("{team}: favorita, con i punti attesi", team=first),
+        }
     app_style.hero(
         t("Il mercato della Serie A, con i numeri"),
         t(
             "Classifica simulata, fabbisogni di ogni squadra, candidati e giochi: tutto da dati "
             "pubblici e modelli verificati sul passato. Scegli da dove partire."
         ),
-        kicker="xMercato",
+        kicker="Serie A",
+        chips=chips,
+        wear=False,
+        **shirt,
     )
-    info = sorted(MARKET.glob("info_*.json"))
-    if info:
-        data = json.loads(info[-1].read_text())
-        if data.get("risultati_al"):
-            st.caption(
-                t(
-                    "Risultati aggiornati al {data}; i dati si aggiornano da soli dopo ogni "
-                    "giornata.",
-                    data=f"{pd.Timestamp(data['risultati_al']):%d/%m/%Y}",
-                )
-            )
-    names = list(SECTIONS)
-    for row in (names[:2], names[2:]):
-        for col, name in zip(st.columns(len(row)), row, strict=True):
-            box = col.container(border=True)
-            box.subheader(t(name))
-            box.caption(t(SECTIONS[name][0]))
-            for p in pages[name]:
-                box.page_link(p, label=p.title, icon=p.icon)
+    if len(now):
+        second = now["p_scudetto"].drop(first).idxmax()
+        race = (now["p_champions"] - 0.5).abs().idxmin()
+        danger = now["p_retrocessione"].idxmax()
+        app_style.cards(
+            [
+                (
+                    t("Favorita per lo scudetto"),
+                    f"{first} · {now.loc[first, 'p_scudetto']:.0%}",
+                    t("poi {team} al {p}", team=second, p=f"{now.loc[second, 'p_scudetto']:.0%}"),
+                    "bene",
+                ),
+                (
+                    t("In bilico per la Champions"),
+                    f"{race} · {now.loc[race, 'p_champions']:.0%}",
+                    t("probabilità di chiudere tra le prime quattro"),
+                    "neutro",
+                ),
+                (
+                    t("Più a rischio"),
+                    f"{danger} · {now.loc[danger, 'p_retrocessione']:.0%}",
+                    t("probabilità di retrocedere"),
+                    "male",
+                ),
+            ]
+        )
+    for col, name in zip(st.columns(len(SECTIONS), gap="small"), SECTIONS, strict=True):
+        box = col.container(key=f"xm_sec_{name.lower()}")
+        box.subheader(t(name), anchor=False)
+        box.caption(t(SECTIONS[name][0]))
+        for p in pages[name]:
+            box.page_link(p, label=p.title)
+    show_next_round(titled=False)
 
 
 def main() -> None:
-    st.set_page_config(page_title="xMercato", page_icon="⚽", layout="wide")
+    st.set_page_config(page_title="xMercato", page_icon=app_style.ICON, layout="wide")
+    st.logo(app_style.LOGO, size="large")
     i18n.switch()
     pages = {name: [page(*spec) for spec in specs] for name, (_, specs) in SECTIONS.items()}
     start = st.Page(lambda: home(pages), title=t("Inizio"), icon=":material/home:", default=True)
     current = st.navigation({"": [start], **{t(k): v for k, v in pages.items()}}, position="top")
+    here = {p.url_path: name for name, group in pages.items() for p in group}
+    app_style.set_section(here.get(current.url_path, "Campionato"))
     if current.url_path not in TRANSLATED:
         i18n.italian_only()
     current.run()
