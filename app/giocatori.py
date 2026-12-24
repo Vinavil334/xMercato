@@ -63,7 +63,7 @@ def bargains(tag: str) -> None:
                     ui.esc(ui.slot(r.slot)),
                     ui.money(r.valore),
                     f"<b>{ui.money(r.valore_equo)}</b>",
-                    ui.ten(r.quota_minuti),
+                    ui.meter(r.quota_minuti),
                 ]
                 for r in rows.head(20).itertuples()
             ],
@@ -231,9 +231,9 @@ def one_player(tag: str, everyone: pd.DataFrame, record: pd.DataFrame, tm_id: in
                 [
                     [
                         ui.who(r.giocatore, f"{r.club}, " + t("{n} anni", n=f"{r.eta:.0f}"), r.club, r.tm_id),
-                        f"{ui.ten(r.somiglianza / 100)}",
+                        f"{ui.meter(r.somiglianza / 100)}",
                         ui.money(r.valore),
-                        ui.ten(r.quota_minuti),
+                        ui.meter(r.quota_minuti),
                     ]
                     for r in alike.itertuples()
                 ],

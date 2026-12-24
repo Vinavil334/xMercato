@@ -155,15 +155,12 @@ first = base["pos_1"].idxmax()
 with top:
     ui.show(
         ui.head(
+            t("Come finisce la {campionato}", campionato=name),
             t(
-                "{squadra}, {n} volte su 100",
+                "Favorita per il titolo: {squadra}, {p}. Le barre mostrano in quali posizioni può "
+                "chiudere ogni squadra, in {volte} simulazioni delle {n} partite che mancano.",
                 squadra=first,
-                n=f"{100 * base.at[first, 'pos_1']:.0f}",
-            ),
-            t(
-                "Abbiamo giocato {volte} volte le {n} partite che mancano. Più scuro è il quadrato, "
-                "più spesso la squadra chiude in quella posizione. I nomi sono larghi quanto i punti "
-                "che ci aspettiamo.",
+                p=ui.pct(base.at[first, "pos_1"]),
                 volte=ui.num(data.N_SIMS),
                 n=len(todo),
             ),

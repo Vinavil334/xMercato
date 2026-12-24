@@ -56,15 +56,11 @@ def deal_rows(table: pd.DataFrame, clubs: set[str]) -> str:
 def all_clubs(tag: str) -> None:
     """The way in: the clubs, and the deals once there are some."""
     needs = data.read("fabbisogni", tag)
-    first = needs.sort_values("rango").drop_duplicates("club").sort_values("club")
-    lines = {r.club: t("Cerca: {ruolo}", ruolo=ui.slot(r.slot).lower()) for r in first.itertuples()}
     opens = pd.Timestamp(data.info(tag).get("apertura", "2027-01-02"))
-    lead = t(
-        "Per ogni squadra: i ruoli scoperti e i giocatori che è più probabile vedere arrivare."
-    )
+    lead = t("Il ruolo in cui è più scoperta e il nome più probabile per gennaio.")
     if opens > pd.Timestamp.today():
         lead += " " + t("La finestra apre il {data}.", data=ui.day(opens))
-    ui.show(ui.head(t("Che cosa manca a ogni squadra"), lead) + ui.club_grid(lines))
+    ui.show(ui.head(t("Che cosa manca a ogni squadra"), lead) + ui.teams(data.first_needs(tag)))
     done = data.read("operazioni", tag)
     if done.empty:
         return
@@ -101,13 +97,6 @@ def detail(row: pd.Series) -> str:
     return ", ".join(
         x for x in (where(str(row["club_attuale"])), age, ui.money(row["valore_mln"])) if x
     )
-
-
-def candidates(tag: str, club: str) -> pd.DataFrame:
-    """The club's list, without who is out beyond today."""
-    rows = data.read("candidati", tag)
-    rows = rows[rows["club"] == club].sort_values(["slot", "rango"])
-    return rows[~rows["giocatore"].isin(data.still_out(tag)["giocatore"])]
 
 
 def needs_columns(needs: pd.DataFrame, names: pd.DataFrame) -> str:
@@ -171,7 +160,7 @@ def one_club(tag: str, club: str) -> None:
     needs = needs[needs["club"] == club].sort_values("rango")
     squad = data.read("rosa", tag)
     squad = squad[squad["club"] == club]
-    names, out = candidates(tag, club), data.still_out(tag, club)
+    names, out = data.candidates(tag, club), data.still_out(tag, club)
     now = data.today_table()
     stats = []
     if club in now.index:
@@ -230,7 +219,7 @@ def one_club(tag: str, club: str) -> None:
                                r["club_attuale"], r["tm_id"]),
                         f"<b>{ui.num(100 * r['probabilita'], 1)}%</b>",
                         ui.money(r["valore_mln"]),
-                        ui.ten(r["minuti_quota"]),
+                        ui.meter(r["minuti_quota"]),
                         f"{r['gol']:.0f} + {r['assist']:.0f}",
                         *([ui.num(r["punti_in_piu"], 1, sign=True)] if helps else []),
                     ]

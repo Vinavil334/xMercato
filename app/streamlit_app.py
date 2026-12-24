@@ -42,7 +42,7 @@ import streamlit as st  # noqa: E402
 
 from xmercato import i18n  # noqa: E402
 from xmercato.i18n import t  # noqa: E402
-from xmercato.site import clubs, data, ui  # noqa: E402
+from xmercato.site import data, ui  # noqa: E402
 
 PAGES = {
     "classifica": ("classifica.py", "Campionato"),
@@ -70,51 +70,31 @@ MOVED = {
 }
 
 
-def needs_by_club(tag: str) -> dict[str, str]:
-    """What each club looks for first, in a few words."""
-    needs = data.read("fabbisogni", tag)
-    first = needs.sort_values("rango").drop_duplicates("club").sort_values("club")
-    return {r.club: t("Cerca: {ruolo}", ruolo=ui.slot(r.slot).lower()) for r in first.itertuples()}
-
-
 def home() -> None:
     now, tag = data.today_table(), data.market_tag()
     if len(now):
-        won = ui.hundredths(now["p_scudetto"])
-        club, n = won.index[0], int(won.iloc[0])
-        name = club if i18n.english() else clubs.the(club)
+        until = (
+            data.info(tag).get("risultati_al", now["data"].iloc[0]) if tag else now["data"].iloc[0]
+        )
         ui.show(
             ui.head(
+                t("Chi vince lo scudetto?"),
                 t(
-                    "Cento campionati. {squadra} ne vince {n}.",
-                    squadra=name[0].upper() + name[1:],
-                    n=n,
-                )
+                    "Le probabilità di oggi, calcolate giocando migliaia di volte le partite che "
+                    "mancano. Risultati fino al {data}.",
+                    data=ui.day(until),
+                ),
             )
-            + ui.hundred(now["p_scudetto"])
-            + '<p class="x-lead" style="padding-top:1.6rem">'
-            + ui.esc(
-                t(
-                    "Ogni quadrato è questa Serie A giocata fino in fondo dal nostro modello, a "
-                    "partire dai risultati veri fino al {data}, con i colori di chi la vince.",
-                    data=ui.day(
-                        data.info(tag).get("risultati_al", now["data"].iloc[0])
-                        if tag
-                        else now["data"].iloc[0]
-                    ),
-                )
-            )
-            + " "
-            + ui.link("classifica", ui.esc(t("Guarda tutta la classifica")))
-            + "</p>"
+            + ui.race(now["p_scudetto"])
+            + f'<p class="x-lead x-more">{ui.link("classifica", ui.esc(t("Guarda tutta la classifica")))}</p>'
         )
     if tag:
         ui.show(
             ui.section(
                 t("Scegli la tua squadra"),
-                t("Dove è scoperta e chi potrebbe arrivare a gennaio."),
+                t("Il ruolo in cui è più scoperta e il nome più probabile per gennaio."),
             )
-            + ui.club_grid(needs_by_club(tag))
+            + ui.teams(data.first_needs(tag))
         )
         games = data.week(tag).games
         if len(games):

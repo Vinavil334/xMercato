@@ -1,8 +1,7 @@
 """The pieces the pages are made of: HTML for what Streamlit has no element for.
 
-The module of the design is the square: a season, a club, a tenth of a share. Colour is only
-ever a club's (see ``clubs``); everything else is ink on a neutral page. The width of the
-display type carries data too: a club's name is as wide as its chances.
+Colour is only ever a club's (see ``clubs``); everything else is ink on a neutral page. Type
+does the drawing: names and figures fill the space their numbers earn.
 
 Functions named after a piece return HTML; ``show`` puts it on the page. Text that comes from
 data goes through ``esc``.
@@ -14,7 +13,6 @@ from functools import cache
 from html import escape as esc
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 import streamlit as st
 from PIL import ImageFont
@@ -162,17 +160,14 @@ def foot() -> None:
 
 
 def flag(club: str | None) -> str:
-    return f'<i class="x-flag" style="background:{clubs.flag(club)}"></i>'
+    """The club's two colours, as a slim mark next to its name."""
+    k = clubs.kit(club)
+    return f'<i class="x-flag" style="--a:{k.base};--b:{k.trim}"></i>'
 
 
 def _colors(club: str | None) -> str:
     ground = clubs.kit(club).ground
     return f"--c:{ground};--on:{clubs.text_on(ground)};--flag:{clubs.flag(club)}"
-
-
-def stretch(share: float) -> str:
-    """Type as wide as ``share`` (0 to 1) says."""
-    return f"font-stretch:{NARROW + (WIDE - NARROW) * min(max(share, 0), 1):.0f}%"
 
 
 @cache
@@ -216,63 +211,73 @@ def facts(items: list[tuple[str, str, str]]) -> str:
     return f'<dl class="x-facts" style="--k:{len(items)}">{body}</dl>'
 
 
-def hundredths(shares: pd.Series, n: int = 100) -> pd.Series:
-    """``shares`` (adding up to about 1) as whole numbers adding up to ``n``, largest first."""
-    exact = shares / shares.sum() * n
-    whole = np.floor(exact).astype(int)
-    rest = (exact - whole).sort_values(ascending=False, kind="stable").index[: n - whole.sum()]
-    whole[rest] += 1
-    return whole[whole > 0].sort_values(ascending=False, kind="stable")
+def _poster(shares: list[float], names: list[str], tall: float, least: float) -> list[str]:
+    """CSS sizes of the bands of ``race``: heights add up to about ``tall`` hundredths of the
+    page's width, none under ``least``, and each line of type fills its band."""
+    room, out = 89, []
+    for share, name in zip(shares, names, strict=True):
+        height = max(share * tall, least)
+        type_size = height * 0.94
+        figure = f"{100 * share:.0f}%"
+        for width in range(WIDE, NARROW - 1, -2):
+            line = _advance(name, width) + _advance(figure, width) + 0.35
+            if line * type_size <= room:
+                break
+        size = min(type_size, room / line)
+        out.append(f"{height:.2f};{size:.2f};{width}%")
+    return out
 
 
-def champion_size(club: str, n: int, share: float) -> str:
-    """Larger for who wins more, and never wider than a phone's line."""
-    width = NARROW + (WIDE - NARROW) * share
-    line = _advance(f"{club} {n}", round(width)) + 1.5  # with the flag and its gap
-    return f"min({1.15 + 2.1 * share**0.6:.2f}rem, {88 / line:.1f}cqi)"
+def _apart(names: list[str]) -> list[str]:
+    """A flat colour for each club, never two alike one above the other."""
+    out: list[str] = []
+    for club in names:
+        k = clubs.kit(club)
+        options = [c for c in (k.base, k.ground, k.trim) if clubs.luminance(c) < 0.85]
+        far = (c for c in options if not out or clubs.distance(c, out[-1]) > 110)
+        out.append(next(far, options[0]))
+    return out
 
 
-def hundred(shares: pd.Series) -> str:
-    """A hundred seasons as squares, each in the colours of the club that wins it."""
-    won = hundredths(shares)
-    order = np.random.default_rng(11).permutation(100) * 9
-    squares, k = "", 0
-    for club, n in won.items():
-        for _ in range(n):
-            style = f"background:{clubs.flag(club)};--i:{order[k]}"
-            squares += link("mercato", "", f"c{list(won.index).index(club)}", style, squadra=club)
-            k += 1
-    names = "".join(
+def race(shares: pd.Series) -> str:
+    """Who wins the title, as a poster: a band for each club, as tall as its chances."""
+    shares = (shares / shares.sum()).sort_values(ascending=False)
+    shown = shares[shares >= 0.02]
+    names, odds = list(shown.index), [float(p) for p in shown]
+    wide, tall = _poster(odds, names, 44, 4.6), _poster(odds, names, 118, 12)
+    bands = ""
+    for club, p, color, a, b in zip(names, odds, _apart(names), wide, tall, strict=True):
+        sizes = zip(("h", "s", "w", "mh", "ms", "mw"), [*a.split(";"), *b.split(";")], strict=True)
+        style = f"--c:{color};--on:{clubs.text_on(color)};" + ";".join(
+            f"--{k}:{v}" for k, v in sizes
+        )
+        bands += link(
+            "mercato", f"<b>{esc(club)}</b><b>{100 * p:.0f}%</b>", style=style, squadra=club
+        )
+    return f'<div class="x-race x-bleed">{bands}</div>'
+
+
+def teams(rows: list[tuple[str, str, str]]) -> str:
+    """The clubs as a list to choose from: (club, role it lacks, likeliest name)."""
+    body = "".join(
         link(
             "mercato",
-            f"{flag(club)}{esc(club)} <b>{n}</b>",
-            f"c{i}",
-            f"{stretch(n / won.iloc[0])};font-size:{champion_size(club, n, n / won.iloc[0])}",
+            f"{flag(club)}<b>{esc(club)}</b><span>{esc(role)}<small>{esc(name)}</small></span>",
+            style=_colors(club),
             squadra=club,
         )
-        for i, (club, n) in enumerate(won.items())
+        for club, role, name in rows
     )
-    dim = "".join(
-        f".x-season:has(.c{i}:hover) a:not(.c{i}){{opacity:.16}}" for i in range(len(won))
-    )
-    return (
-        f'<style>{dim}</style><div class="x-season"><div class="x-hundred x-bleed">{squares}</div>'
-        f'<div class="x-champs">{names}</div></div>'
-    )
+    return f'<div class="x-teams" style="--rows:{-(-len(rows) // 2)}">{body}</div>'
 
 
-def club_grid(lines: dict[str, str]) -> str:
-    """The clubs as coloured blocks, each with one line under its name."""
+def bars(rows: list[tuple[str, float]]) -> str:
+    """Shares compared, one bar each; the first is ours."""
     return (
-        '<div class="x-clubs">'
+        '<div class="x-bars">'
         + "".join(
-            link(
-                "mercato",
-                f"<b>{esc(club)}</b><span>{esc(line)}</span>",
-                style=_colors(club),
-                squadra=club,
-            )
-            for club, line in lines.items()
+            f'<div><span>{esc(label)}</span><i style="--p:{p:.3f}"></i><b>{pct(p)}</b></div>'
+            for label, p in rows
         )
         + "</div>"
     )
@@ -309,16 +314,17 @@ def games(rows: list[dict]) -> str:
     return f'<div class="x-games">{"".join(game(r) for r in rows)}</div>'
 
 
-def ten(share: float, club: str | None = None) -> str:
-    """A share as ten squares, the last one filled in part."""
+def meter(share: float) -> str:
+    """A share as a small bar."""
     share = 0 if pd.isna(share) else min(max(share, 0), 1)
-    color = f"--c:{clubs.solid(club)}" if club else ""
-    cells = "".join(f'<i style="--f:{min(max(share * 10 - k, 0), 1):.2f}"></i>' for k in range(10))
-    return f'<span class="x-ten" style="{color}" role="img" aria-label="{share:.0%}">{cells}</span>'
+    return (
+        f'<span class="x-meter" role="img" aria-label="{share:.0%}">'
+        f'<i style="width:{share:.0%}"></i></span>'
+    )
 
 
 def who(name: str, small: str = "", club: str | None = None, tm_id: float | None = None) -> str:
-    """A player in a table: name (linked to his page), a line under it, his club's square."""
+    """A player in a table: name (linked to his page), a line under it, his club's mark."""
     text = f"<b>{esc(name)}</b>"
     if tm_id is not None and pd.notna(tm_id) and tm_id > 0:
         text = link("giocatori", text, id=int(tm_id))
@@ -365,7 +371,8 @@ def league(
     body = ""
     for k, (club, row) in enumerate(table.iterrows()):
         name = f"{flag(club)}<span>{esc(club)}</span>"
-        wide = stretch((row["exp_points"] - low) / max(high - low, 1))
+        share = (row["exp_points"] - low) / max(high - low, 1)
+        wide = f"font-stretch:{NARROW + (WIDE - NARROW) * share:.0f}%"
         name = (
             link("mercato", name, "t", wide, squadra=club)
             if linked
@@ -377,7 +384,7 @@ def league(
             if abs(d) >= 0.05:
                 moved = f' <span class="x-up">({num(d, 1, sign=True)})</span>'
         cells = "".join(
-            f'<i style="--p:{p**0.6:.3f}" class="{"cut" if q + 1 in cuts else ""}"'
+            f'<i style="--p:{p**0.5:.3f}" class="{"cut" if q + 1 in cuts else ""}"'
             f' title="{place(q + 1)}: {pct(p)}"></i>'
             for q, p in enumerate(places[k])
         )

@@ -23,7 +23,7 @@ uv sync --extra dev
 uv run streamlit run app/streamlit_app.py
 ```
 
-La pagina iniziale mostra cento campionati simulati, uno per quadrato, e porta alle altre:
+La pagina iniziale mostra chi può vincere lo scudetto e porta alle altre:
 
 - **Campionato**: la classifica finale prevista (Serie A, Premier League, Liga, Bundesliga, Ligue 1),
   la corsa giorno per giorno e "e se finisse così?", dove si fissa il risultato di una partita;
@@ -42,9 +42,9 @@ già verificate in `previsioni/` e lo dice.
 
 ### Lo stile
 
-Il modulo è il quadrato: un campionato, una squadra, un decimo. Il colore appartiene solo ai club, tutto
-il resto è inchiostro su fondo grigio. I nomi delle squadre sono larghi quanto le loro probabilità, e
-le partite sono bandiere tagliate in tre dai pronostici.
+Disegnano i caratteri: nomi e cifre riempiono lo spazio che i numeri assegnano loro. Il colore appartiene
+solo ai club, tutto il resto è inchiostro su fondo grigio. La corsa scudetto è un manifesto a fasce alte
+quanto le probabilità, le partite sono barre divise in tre dai pronostici.
 
 - `src/xmercato/site/clubs.py`: i colori dei club e le loro bandiere (niente stemmi o sponsor);
 - `src/xmercato/site/ui.py` e `style.css`: gli elementi delle pagine;

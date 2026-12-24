@@ -268,6 +268,25 @@ def still_out(tag: str, club: str | None = None) -> pd.DataFrame:
     return rows[rows["club"] == club] if club else rows
 
 
+def candidates(tag: str, club: str | None = None) -> pd.DataFrame:
+    """Who could join, club by club, without who is out beyond today."""
+    rows = read("candidati", tag)
+    rows = rows[rows["club"] == club] if club else rows
+    rows = rows.sort_values(["club", "slot", "rango"])
+    return rows[~rows["giocatore"].isin(still_out(tag)["giocatore"])]
+
+
+def first_needs(tag: str) -> list[tuple[str, str, str]]:
+    """For every club, the role it lacks most and the likeliest name for it."""
+    needs = read("fabbisogni", tag).sort_values("rango").drop_duplicates("club")
+    names = candidates(tag).drop_duplicates(["club", "slot"]).set_index(["club", "slot"])
+    who = names["giocatore"].to_dict()
+    return [
+        (r.club, ui.slot(r.slot), who.get((r.club, r.slot), ""))
+        for r in needs.sort_values("club").itertuples()
+    ]
+
+
 def why(need: pd.Series) -> str:
     """One or two plain sentences on why a club needs a player in a position."""
     out = []

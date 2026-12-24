@@ -30,7 +30,7 @@ def players(rows: pd.DataFrame, usual: bool = False) -> str:
             [
                 ui.who(r.giocatore, r.club, r.club, r.tm_id),
                 ui.esc(opponent(r.avversario)),
-                ui.ten(r.p_gioca),
+                ui.meter(r.p_gioca),
                 f"<b>{ui.num(r.fantapunti, 1)}</b>",
                 *([ui.num(r.differenza, 1, sign=True)] if usual else []),
             ]

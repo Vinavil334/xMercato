@@ -13,42 +13,46 @@ CODE = "https://github.com/Vinavil334/xMercato"
 
 
 def record(games: pd.DataFrame) -> str:
-    """Every match of the season as a square: full when the likeliest outcome came true."""
-    right = (games["previsto"] == games["esito"]).to_numpy()
+    """How often the likeliest outcome came true, next to two yardsticks."""
+    right = float((games["previsto"] == games["esito"]).mean())
     books = games.dropna(subset=["p_home_book"])
     pick = books[["p_home_book", "p_draw_book", "p_away_book"]].to_numpy().argmax(axis=1)
     book = float((np.array(["1", "X", "2"])[pick] == books["esito"]).mean())
-    squares = "".join(
-        f'<i class="{"y" if ok else ""}" title="{ui.esc(g.home)} – {ui.esc(g.away)} '
-        f'{g.home_goals:.0f}–{g.away_goals:.0f}"></i>'
-        for ok, g in zip(right, games.itertuples(), strict=True)
-    )
-    return ui.head(
-        t("Ci prendiamo {n} volte su 100", n=f"{100 * right.mean():.0f}"),
-        t(
-            "Ogni quadrato è una partita di questa Serie A: pieno se è uscito l'esito che davamo "
-            "più probabile. Con lo stesso metro i bookmaker arrivano a {n}.",
-            n=f"{100 * book:.0f}",
-        ),
-    ) + f'<div class="x-hits">{squares}</div>' + ui.note(
-        t(
-            "{n} partite. Quelle giocate prima del 14 dicembre 2026 sono state ricalcolate dopo, "
-            "usando solo i risultati che si conoscevano allora.",
-            n=len(games),
+    return (
+        ui.head(
+            t("Quanto ci prendiamo"),
+            t(
+                "Quante partite di questa Serie A sono finite con l'esito che davamo più probabile, "
+                "a confronto con i bookmaker e con chi dice sempre che vince la squadra di casa."
+            ),
         )
-    )  # fmt: skip
+        + ui.bars(
+            [
+                ("xMercato", right),
+                (t("Bookmaker"), book),
+                (t("Sempre la squadra di casa"), float((games["esito"] == "1").mean())),
+            ]
+        )
+        + ui.note(
+            t(
+                "{n} partite. Quelle giocate prima del 14 dicembre 2026 sono state ricalcolate dopo, "
+                "usando solo i risultati che si conoscevano allora.",
+                n=len(games),
+            )
+        )
+    )
 
 
 def honest(games: pd.DataFrame) -> str:
     """When the model says 60%, how often it happens."""
     rows = calibration.reliability(games[["p_home", "p_draw", "p_away"]].to_numpy(), games["esito"])
     return ui.section(
-        t("Quando diciamo 60, succede 60 volte?"),
+        t("Quando diciamo 60%, succede davvero?"),
         t("Le probabilità di 1, X e 2 date finora, raggruppate, e quante volte si sono avverate."),
     ) + ui.table(
         [(t("Dicevamo"), ""), (t("È successo"), ""), ("", "wide"), (t("Previsioni"), "n")],
         [
-            [ui.pct(r.previsto), f"<b>{ui.pct(r.accaduto)}</b>", ui.ten(r.accaduto), str(r.n)]
+            [ui.pct(r.previsto), f"<b>{ui.pct(r.accaduto)}</b>", ui.meter(r.accaduto), str(r.n)]
             for r in rows.itertuples()
         ],
     )

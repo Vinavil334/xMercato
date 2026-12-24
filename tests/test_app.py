@@ -77,14 +77,14 @@ def _points(at: AppTest) -> dict[str, float]:
     return {club: float(points) for club, points in rows}
 
 
-def test_home_shows_a_hundred_seasons_and_every_club():
+def test_home_shows_the_title_race_and_every_club():
     at = _open("streamlit_app.py")
     html = _html(at)
     if (ROOT / "previsioni" / "classifica_prevista.csv").exists():
-        squares = html.split("x-hundred", 1)[1].split("</div>")[0]
-        assert squares.count("<a ") == 100
+        odds = [int(x) for x in re.findall(r"<b>(\d+)%</b>", html.split('class="x-race', 1)[1])]
+        assert odds == sorted(odds, reverse=True) and 80 <= sum(odds) <= 102
     if TAG:
-        assert html.split('class="x-clubs"', 1)[1].split("</div>")[0].count("<a ") == 20
+        assert html.split('class="x-teams"', 1)[1].split("</div>")[0].count("<a ") == 20
     assert "x-foot" in html
 
 
@@ -123,10 +123,9 @@ def test_table_and_a_result_decided_by_the_visitor(season):
 
 
 def test_home_and_league_page_agree(season):
-    first = re.search(r"([\w ]+), (\d+) volte su 100", _text(_open("classifica.py")))
-    home = _html(_open("streamlit_app.py")).split("x-champs", 1)[1]
-    club, wins = re.search(r">([^<>]+) <b>(\d+)</b>", home).groups()
-    assert first[1].strip() == club and abs(int(first[2]) - int(wins)) <= 1
+    league = re.search(r"Favorita per il titolo: ([\w ]+), (\d+%)", _text(_open("classifica.py")))
+    home = _html(_open("streamlit_app.py")).split('class="x-race', 1)[1]
+    assert league.groups() == re.search(r"<b>([^<]+)</b><b>(\d+%)</b>", home).groups()
 
 
 def test_says_when_the_results_may_be_old():
@@ -153,9 +152,9 @@ def test_method_page_counts_the_hits():
     if not (ROOT / "previsioni" / "verifica.csv").exists():
         pytest.skip("no verified matches")
     games = pd.read_csv(ROOT / "previsioni" / "verifica.csv", dtype=str)
-    hits = _html(_open("metodo.py")).split('class="x-hits"', 1)[1].split("</div>")[0]
-    assert hits.count("<i") == len(games)
-    assert hits.count('"y"') == (games["esito"] == games["previsto"]).sum()
+    right = (games["esito"] == games["previsto"]).mean()
+    bars = _html(_open("metodo.py")).split('class="x-bars"', 1)[1]
+    assert re.search(r"<b>(\d+)%</b>", bars)[1] == f"{100 * right:.0f}"
 
 
 @pytest.mark.skipif(TAG is None, reason="no market files")

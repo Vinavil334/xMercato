@@ -1,7 +1,7 @@
-"""The colours of the clubs, drawn as square flags.
+"""The colours of the clubs, and the flags drawn with them.
 
 On the site colour belongs to the clubs: page, text and controls are neutral, so a coloured
-square always means a team. Plain colours and patterns only: no crests, sponsors or
+shape always means a team. Plain colours and patterns only: no crests, sponsors or
 manufacturers' marks.
 """
 
@@ -178,18 +178,20 @@ def text_on(color: str) -> str:
     return PAPER if 1.05 / (light + 0.05) >= (light + 0.05) / 0.0561 else INK
 
 
+def distance(x: str, y: str) -> float:
+    """How far apart two colours are; under about 110 they look alike side by side."""
+    return sum((a - b) ** 2 for a, b in zip(rgb(x), rgb(y), strict=True)) ** 0.5
+
+
 def pair(home: str, away: str) -> tuple[str, str]:
     """One flat colour for each side of a match, never two that look alike."""
 
     def options(k: Kit) -> list[str]:
         return [c for c in (k.base, k.trim, k.ground) if luminance(c) < 0.85] or [INK]
 
-    def far(x: str, y: str) -> float:
-        return sum((a - b) ** 2 for a, b in zip(rgb(x), rgb(y), strict=True)) ** 0.5
-
     first = options(kit(home))[0]
     others = [*options(kit(away)), "#8a8a8a"]
-    return first, next((c for c in others if far(first, c) > 110), others[-1])
+    return first, next((c for c in others if distance(first, c) > 110), others[-1])
 
 
 def flag(club: str | None) -> str:

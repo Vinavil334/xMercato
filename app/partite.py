@@ -38,13 +38,13 @@ def next_round() -> None:
     top = scorers.iloc[0]
     ui.show(
         ui.head(
-            t("{n}ª giornata, partita per partita", n=int(week.games["giornata"].iloc[0])),
+            t("{n}ª giornata", n=int(week.games["giornata"].iloc[0])),
             t(
-                "Quante volte su 100 vince la squadra di casa, finisce pari o vince quella ospite. "
-                "Il giocatore più vicino al gol è {nome}, {club}: segna {n} volte su 100.",
+                "Le probabilità di vittoria in casa, pareggio e vittoria fuori. Chi ha più possibilità "
+                "di segnare è {nome}, {club}: {p}.",
                 nome=top["giocatore"],
                 club=top["club"],
-                n=f"{100 * top['p_gol']:.0f}",
+                p=ui.pct(top["p_gol"]),
             ),
         )
         + ui.games(
@@ -102,8 +102,8 @@ def any_match() -> None:
         ui.games([{"home": home, "away": away, "odds": (odds.p_home, odds.p_draw, odds.p_away)}])
         + ui.facts(
             [
-                (t("Il risultato più probabile") if not k else "", f"{r.casa}–{r.trasferta}",
-                 t("{n} volte su 100", n=f"{100 * r.probabilita:.0f}"))
+                (t("Il risultato più probabile") if not k else t("Poi"), f"{r.casa}–{r.trasferta}",
+                 t("{p} di probabilità", p=ui.pct(r.probabilita)))
                 for k, r in enumerate(match_odds.most_likely(odds, 4).itertuples())
             ]
         )
