@@ -37,14 +37,7 @@ def money(v: float) -> str:
 
 
 app_style.inject()
-app_style.hero(
-    t("Fai il DS"),
-    t(
-        "Sei il direttore sportivo: hai un budget, puoi vendere e comprare, poi si gioca un'intera "
-        "stagione con la tua squadra. Riesci a centrare l'obiettivo?"
-    ),
-    kicker=t("xMercato · Gioco"),
-)
+top = st.container()
 try:
     tag = watchlist.latest_tag(FOLDER)
 except FileNotFoundError:
@@ -58,6 +51,17 @@ mapping = squad_prior.map_some(set(squad["club"]), set(strengths.teams))
 clubs = sorted(c for c in squad["club"].unique() if mapping.get(c) in strengths.teams)
 
 club = st.selectbox(t("La tua squadra"), clubs, key="ds_club")
+with top:
+    app_style.hero(
+        t("Fai il DS"),
+        t(
+            "Sei il direttore sportivo: hai un budget, puoi vendere e comprare, poi si gioca un'intera "
+            "stagione con la tua squadra. Riesci a centrare l'obiettivo?"
+        ),
+        kicker=t("xMercato · Gioco"),
+        club=club,
+        number="DS",
+    )
 mine = squad[squad["club"] == club].sort_values("valore", ascending=False)
 start_budget = ds.budget(mine["valore"].sum())
 
@@ -157,6 +161,8 @@ app_style.hero(
     t("{title}: {pos}° con {pts} punti", title=title, pos=pos, pts=pts),
     line,
     kicker=t("La tua stagione"),
+    club=me,
+    number=str(pos),
 )
 exp_after = ds.expected_position(outcome.odds_after, me)
 app_style.cards(

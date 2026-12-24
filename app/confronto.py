@@ -15,7 +15,7 @@ from xmercato.recommend import careers
 from xmercato.recommend.slots import LABELS, SLOTS
 
 FOLDER = Path(__file__).resolve().parents[1] / "mercato"
-COLORS = ["#0e8a5a", "#3b82c4", "#d08a17"]  # checked for colour blindness, with a table view
+COLORS = app_style.PALETTE[:3]  # checked for colour blindness, with a table view
 RINGS = (25, 50, 75, 100)
 
 
@@ -70,13 +70,13 @@ def radar(long: pd.DataFrame, names: dict[int, str]) -> alt.LayerChart:
     )
     rings = (
         alt.Chart(grid)
-        .mark_line(color="#cbd5e1", strokeWidth=1)
+        .mark_line(color="#8a8a8a55", strokeWidth=1)
         .encode(**xy, detail="ring:N", order="ordine:Q")
     )
     lines = (
-        alt.Chart(spokes).mark_line(color="#cbd5e1", strokeWidth=1).encode(**xy, detail="asse:N")
+        alt.Chart(spokes).mark_line(color="#8a8a8a55", strokeWidth=1).encode(**xy, detail="asse:N")
     )
-    text = alt.Chart(labels).mark_text(fontSize=12, color="#475569").encode(**xy, text="asse:N")
+    text = alt.Chart(labels).mark_text(fontSize=12, color="#8a8a8a").encode(**xy, text="asse:N")
     areas = (
         alt.Chart(poly)
         .mark_line(filled=True, fillOpacity=0.1, strokeOpacity=0)

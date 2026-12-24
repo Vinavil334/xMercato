@@ -37,6 +37,8 @@ app_style.hero(
         "5 al primo indizio, poi 3, 2 e 1."
     ),
     kicker=t("xMercato · Gioco"),
+    name="",
+    number="?",
 )
 tag = careers.latest_tag(FOLDER)
 if tag is None:

@@ -78,7 +78,9 @@ def test_navigation_to_the_market_page():
     at = AppTest.from_file(MAIN, default_timeout=60).run()
     at.switch_page("mercato.py").run()
     assert not at.exception
-    assert any("xm-title" in e.proto.body and ">Mercato<" in e.proto.body for e in at.get("html"))
+    club = at.selectbox(key="club").value  # the header is about the chosen club
+    header = next(e.proto.body for e in at.get("html") if "xm-title" in e.proto.body)
+    assert f'xm-title">{club}<' in header
 
 
 def test_injured_players_are_listed(page):

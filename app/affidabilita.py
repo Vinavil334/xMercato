@@ -14,7 +14,7 @@ from xmercato.i18n import t
 
 PATH = Path(__file__).resolve().parents[1] / "previsioni" / "verifica.csv"
 MODEL, BOOK = "Modello", "Bookmaker"
-COLORS = {MODEL: app_style.ACCENTS["bene"], BOOK: "#64748b"}
+COLORS = {MODEL: app_style.PALETTE[0], BOOK: app_style.REFERENCE}
 STUDY = "https://github.com/Vinavil334/xMercato/blob/main/docs/STUDIO.md"
 
 # Back-tests in docs/STUDIO.md: what each model predicts, on which period, against what.
@@ -63,7 +63,7 @@ def calibration_chart(games: pd.DataFrame) -> alt.LayerChart:
     )
     diagonal = (
         alt.Chart(pd.DataFrame({"x": [0, 100], "y": [0, 100]}))
-        .mark_line(strokeDash=[4, 4], color="#94a3b8", strokeWidth=1)
+        .mark_line(strokeDash=[4, 4], color=app_style.REFERENCE, strokeWidth=1)
         .encode(x="x:Q", y="y:Q")
     )
     base = alt.Chart(data).encode(

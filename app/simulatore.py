@@ -77,14 +77,7 @@ def money(value: float) -> str:
 
 
 app_style.inject()
-app_style.hero(
-    t("Simulatore di mercato"),
-    t(
-        "Scegli una squadra, togli e aggiungi giocatori: vedi come cambiano i fabbisogni ruolo per "
-        "ruolo, il valore dell'undici, i gol attesi e la classifica finale prevista."
-    ),
-    kicker=t("xMercato · E se…"),
-)
+top = st.container()
 tags = sorted(
     (p.stem.removeprefix("carriere_") for p in FOLDER.glob("carriere_*.csv")),
     key=lambda i: (i.split("_")[-1], i.startswith("estate")),
@@ -102,6 +95,17 @@ window = info.get("finestra", tag.rsplit("_", 1)[0])
 opens = pd.Timestamp(info.get("apertura", f"{tag.rsplit('_', 1)[1]}-01-02"))
 
 club = st.selectbox(t("Squadra"), sorted(squad["club"].unique()), key="sim_club")
+with top:
+    app_style.hero(
+        t("Simulatore di mercato"),
+        t(
+            "Scegli una squadra, togli e aggiungi giocatori: vedi come cambiano i fabbisogni ruolo per "
+            "ruolo, il valore dell'undici, i gol attesi e la classifica finale prevista."
+        ),
+        kicker=t("xMercato · E se…"),
+        club=club,
+        number="?",
+    )
 mine = squad[squad["club"] == club].sort_values(["slot", "valore"], ascending=[True, False])
 left, right = st.columns(2)
 sold = left.multiselect(

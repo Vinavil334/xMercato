@@ -45,6 +45,16 @@ modifiche, quindi le differenze mostrate non sono rumore.
 L'app scarica la stagione in corso da football-data.co.uk; se non ci riesce usa la stagione 2025/26
 inclusa nella repo.
 
+### Lo stile
+
+La grafica parte dalla maglia da calcio: ogni sezione ha i suoi colori e le pagine che parlano di un
+club vestono i suoi, col numero sulla schiena che dice qualcosa (punti attesi, ruolo che manca,
+probabilità). Colori piatti, angoli vivi, un solo carattere stretto per titoli e cifre.
+
+- `src/xmercato/kits.py`: i colori di club e sezioni e il disegno delle maglie (niente stemmi o sponsor);
+- `src/xmercato/app_style.py`: testata, tabellone, partite, classifica e campo;
+- `.streamlit/config.toml`: caratteri e colori dei componenti di Streamlit, chiari e scuri.
+
 ## Da riga di comando
 
 ```bash

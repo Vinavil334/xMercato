@@ -19,13 +19,14 @@ import streamlit as st
 
 from xmercato import app_style, share_card
 from xmercato.i18n import t, tr_config, tr_frame
+from xmercato.kits import SLOT_NUMBER
 from xmercato.models import aging
 from xmercato.recommend import careers
 from xmercato.recommend.slots import LABELS
 
 FOLDER = Path(__file__).resolve().parents[1] / "mercato"
 TM_URL = "https://www.transfermarkt.it/-/profil/spieler/{}"
-GREEN = app_style.ACCENTS["bene"]
+BLUE = app_style.PALETTE[0]
 KEY = "giocatore_id"
 
 
@@ -51,18 +52,18 @@ def small_chart(seasons: pd.DataFrame, field: str, title: str, fmt: str, kind: s
         ],
     )
     if kind == "bar":
-        mark = base.mark_bar(color=GREEN, cornerRadiusTopLeft=4, cornerRadiusTopRight=4, size=26)
+        mark = base.mark_bar(color=BLUE, size=26)
     else:
-        mark = base.mark_line(color=GREEN, strokeWidth=2) + base.mark_point(
-            color=GREEN, filled=True, size=70
+        mark = base.mark_line(color=BLUE, strokeWidth=2) + base.mark_point(
+            color=BLUE, filled=True, size=70
         )
     return mark.properties(title=alt.Title(t(title), anchor="start", fontSize=14), height=200)
 
 
 @st.cache_data(max_entries=200)
-def share_image(name, club, chips, stats, seasons_json) -> bytes:
+def share_image(name, club, chips, stats, seasons_json, number) -> bytes:
     seasons = pd.read_json(io.StringIO(seasons_json))
-    return share_card.player_card(name, club, list(chips), list(stats), seasons)
+    return share_card.player_card(name, club, list(chips), list(stats), seasons, number)
 
 
 def slugify(text: str) -> str:
@@ -85,6 +86,7 @@ def open_similar() -> None:
 
 
 app_style.inject()
+top = st.container()
 tag = careers.latest_tag(FOLDER)
 if tag is None:
     st.error(
@@ -111,14 +113,15 @@ tm_id = st.selectbox(
     placeholder=t("Scrivi un nome: rose di Serie A e candidati del mercato"),
 )
 if tm_id is None:
-    app_style.hero(
-        t("Scheda giocatore"),
-        t(
-            "Minuti, gol e assist, valore stagione per stagione, la proiezione per la Serie A e i "
-            "giocatori più simili per ruolo, età, valore e rendimento."
-        ),
-        kicker=t("xMercato · Giocatori"),
-    )
+    with top:
+        app_style.hero(
+            t("Scheda giocatore"),
+            t(
+                "Minuti, gol e assist, valore stagione per stagione, la proiezione per la Serie A e i "
+                "giocatori più simili per ruolo, età, valore e rendimento."
+            ),
+            kicker=t("xMercato · Giocatori"),
+        )
     st.stop()
 st.query_params["id"] = str(tm_id)
 
@@ -132,7 +135,17 @@ chips = [
 expiry = str(me["scadenza"])[:4] if pd.notna(me["scadenza"]) else ""
 if expiry:
     chips.append(t("contratto fino al {anno}", anno=expiry))
-app_style.hero(me["giocatore"], str(me["club"]), kicker=t("xMercato · Giocatori"), chips=chips)
+with top:
+    app_style.hero(
+        me["giocatore"],
+        str(me["club"]),
+        kicker=t("xMercato · Giocatori"),
+        chips=chips,
+        club=me["club"],
+        name=str(me["giocatore"]).split()[-1],
+        number=SLOT_NUMBER.get(me["slot"], ""),
+        note=t("Il numero è quello classico del ruolo"),
+    )
 
 last = seasons.iloc[-1] if len(seasons) else None
 card_items = (
@@ -200,6 +213,7 @@ else:
             me["giocatore"], str(me["club"]), tuple(chips),
             tuple((label, value) for label, value, _, _ in card_items),
             seasons[["stagione", "quota_minuti", "valore_fine"]].to_json(),
+            SLOT_NUMBER.get(me["slot"], ""),
         ),
         file_name=f"xmercato-{slugify(me['giocatore'])}.png",
         mime="image/png",
