@@ -26,7 +26,7 @@ from xmercato.site import ui
 ROOT = Path(__file__).resolve().parents[3]
 MARKET, PREDICTIONS = ROOT / "mercato", ROOT / "previsioni"
 FOLDERS = ("mercato", "previsioni", "rose", "difesa")
-MODEL = "gol"  # goals of this season and the two before
+MODEL = "quote"  # goals and past odds of this season and the two before
 SAMPLE_START = 2025  # the season bundled with the app
 SEED, N_SIMS = 2026, 10_000
 _seen_version: list[float] = []
@@ -68,7 +68,7 @@ def season_start(today: date | None = None) -> int:
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def _download(start: int, code: str) -> pd.DataFrame:
-    return football_data.load_results(football_data.league_url(code, start))
+    return football_data.load_matches(football_data.league_url(code, start))
 
 
 @st.cache_data(ttl=300, show_spinner=False)

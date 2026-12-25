@@ -24,7 +24,9 @@ Stato verificato il **16 novembre 2026**. Le fonti gratuite di dati calcistici c
 | [football-data.co.uk](https://www.football-data.co.uk/italym.php) | Risultati, tiri, corner, cartellini e **quote dei bookmaker** per partita | Serie A dal 1993/94 | CSV diretto (`.../mmz4281/2526/I1.csv`) | Attiva. Copia di pubblico dominio su [datasets/football-datasets](https://github.com/datasets/football-datasets) (lì il file 2026/27 non c'era ancora al momento della verifica) |
 | [worldfootballR_data](https://github.com/JaseZiv/worldfootballR_data) | Archivio FBref Big 5 per giocatore-stagione; **mappa FBref ↔ Transfermarkt** (15.440 giocatori); tiri Understat | Stagioni complete 2009/10–2021/22, xG dal 2017/18 (verificato sulla tabella "standard": 38.008 righe) | File `.rds` e CSV su GitHub (in Python: `pyreadr`) | **Archiviato**, non più mantenuto. Solo storico |
 | Snapshot FBref su Kaggle | Statistiche avanzate Big 5 per le stagioni 2023/24 e successive, fino a gennaio 2026 | Varia per autore | Kaggle | Congelati. Licenza e qualità da controllare caso per caso |
-| [ClubElo](http://clubelo.com) | Rating Elo storici dei club europei | Europa | API CSV | Non verificata in questa sessione |
+| [ClubElo](http://clubelo.com) | Rating Elo storici dei club europei | Europa | API CSV | Provata il 25/12/2026 dalla copia in Club-Football-Match-Data: aiuta poco e solo in Serie A, non usata |
+| [Club-Football-Match-Data](https://github.com/xgabora/Club-Football-Match-Data-2000-2025) | Risultati, tiri, quote pre-partita ed Elo in un solo file | 27 paesi, dal 2000 | CSV su GitHub | Usata solo per le prove. Al 25/12/2026 arrivava a inizio settembre 2026: non basta per ogni giornata |
+| [openfootball](https://github.com/openfootball) | Calendari e risultati, coppe europee comprese | Molti campionati | Testo su GitHub | Provata per la stanchezza da coppe: nessun effetto chiaro, non usata |
 
 ## Fonti secondarie
 
@@ -56,7 +58,7 @@ pubblica la tabella come artefatto.
 
 | Pezzo | Fonte | Copertura |
 |---|---|---|
-| Risultati e quote 1X2 | football-data.co.uk. Quote di chiusura Pinnacle (`PSC*`) quando ci sono, altrimenti la media di chiusura del mercato (`AvgC*`) | Tutte le stagioni, compresa quella in corso |
+| Risultati e quote 1X2 (le quote passate entrano nel modello) | football-data.co.uk. Quote di chiusura Pinnacle (`PSC*`) quando ci sono, altrimenti la media di chiusura del mercato (`AvgC*`) | Tutte le stagioni, compresa quella in corso |
 | xG per partita | Somma degli xG dei tiri nell'archivio Understat di [worldfootballR_data](https://github.com/JaseZiv/worldfootballR_data) (`understat_shots/serie_a_shot_data.rds`, letto con il pacchetto `rdata`: `uv sync --extra storico`) | Complete dal 2014/15 al 2023/24; 181 partite su 380 nel 2024/25; niente dopo |
 
 I nomi delle squadre delle due fonti vengono allineati (`src/xmercato/ingest/teams.py`); le partite si

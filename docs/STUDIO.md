@@ -332,6 +332,48 @@ modello e bookmaker stanno tra il 53 e il 55%. Per le previsioni di ogni giorno,
 formazioni di questa stagione non sono nei dati, l'undici è quello più probabile dalle rose
 della pagina Mercato (valori Transfermarkt), ricostruito con lo stesso calcolo del simulatore.
 
+#### Quote delle partite già giocate (25/12/2026)
+
+Un gol decide una partita, quindi il risultato dice poco su quanto valgono due squadre. Le quote della
+stessa partita dicono molto di più: riassumono formazioni, infortuni e stato di forma. Il modello ora
+impara anche da quelle (`models/market.py`): le quote di ogni partita **già giocata** diventano gol
+attesi, e il bersaglio della stima è 0,9 × gol attesi dalle quote + 0,1 × gol veri. Le quote della
+partita da prevedere non entrano mai. Dato che le quote sono meno rumorose dei gol, il modello può
+dimenticare prima (metà peso ogni 45 giorni invece di 270) e fidarsi di più dei dati (shrinkage 0,3
+invece di 4). Se meno dell'80% delle partite ha le quote, torna da solo al modello dei gol.
+
+Impostazioni scelte sul 2015–2019, poi verificate sul 2020–2025 (workflow *Verifica previsioni*, quote
+di chiusura di football-data.co.uk):
+
+| Serie A 2020–2025, 2.280 partite | Log loss | Punti finali: errore dall'inizio | dalla giornata 10 | dalla 19 | dalla 28 |
+|---|---|---|---|---|---|
+| Quote della partita stessa | **0,9624** | | | | |
+| Gol + quote passate + valore dell'undici (**prossima giornata**) | 0,9678 | | | | |
+| Gol + quote passate (**classifica**) | 0,9688 | **8,2** | **5,7** | **4,5** | **3,0** |
+| Solo gol + valore dell'undici (usato prima per la prossima giornata) | 0,9810 | | | | |
+| Solo gol (usato prima per la classifica) | 0,9832 | 8,9 | 6,4 | 4,7 | 3,1 |
+
+Le quote passate recuperano circa il **70%** della distanza dai bookmaker e migliorano tutte e sei le
+stagioni. L'esito più probabile si avvera nel 54,1% delle partite (bookmaker 54,5%, solo gol 53,3%). Il
+peso del valore dell'undici resta 0,4, il migliore anche con le quote; uno shrinkage di 1 invece di 0,3
+sarebbe appena meglio con il valore dell'undici (0,9674) ma peggio senza, quindi ne usiamo uno solo.
+
+Con le stesse impostazioni migliorano anche gli altri quattro campionati del sito (log loss guadagnato
+per partita, 2020–2025): Ligue 1 0,015 ± 0,003, Bundesliga 0,013 ± 0,003, Premier League 0,012 ± 0,003,
+Liga 0,011 ± 0,002. Qui e nelle prove sotto le quote sono quelle pre-partita di Bet365, dall'archivio
+[Club-Football-Match-Data](https://github.com/xgabora/Club-Football-Match-Data-2000-2025).
+
+Altre fonti provate insieme a questa, e lasciate fuori:
+
+| Fonte | Esito |
+|---|---|
+| Elo di ClubElo come punto di partenza | Altri 0,002 in Serie A, ma niente in Premier League, Bundesliga e Ligue 1; e aggiunge un sito da cui dipendere |
+| Tiri in porta (football-data.co.uk) | 0,001 in meno da soli sul 2015–2019, niente insieme alle quote |
+| Partite di coppa europea nei quattro giorni prima (openfootball) | Gol fatti −6% ± 4%, subiti +6% ± 6%: non distinguibile dal caso |
+
+Il modello dei soli gol resta dove serve un metro indipendente dai bookmaker: il rendimento dei reparti
+nei fabbisogni e la stima di quanto pesano le assenze.
+
 #### Infortuni nella classifica
 
 Il modello stima la forza delle squadre dai risultati: un'assenza pesa solo quando si vede nei
@@ -383,7 +425,7 @@ nell'app (si può spegnere) perché è il modo corretto di tenerne conto, non pe
 |---|---|---|---|
 | **Notizie e voci di mercato** | Contesto nell'app ("se ne parla"), e un segnale di "intensità delle voci" per la plausibilità | Gratis con feed RSS e GDELT; l'estrazione con un LLM può richiedere una API a pagamento | Si salvano solo titolo, link, data ed entità riconosciute, mai il testo. Sotto-progetto carino: **affidabilità delle fonti**, cioè quante voci di ciascuna testata si sono avverate |
 | Infortuni | Migliora il modello dei minuti | Gratis (storico in `salimt/football-datasets`) | Storico fermo a ottobre 2025 |
-| Quote dei bookmaker | Riferimento per la classifica, eventuale media con il modello | Gratis (football-data.co.uk) | Già previste per la valutazione |
+| Quote dei bookmaker | Riferimento per la classifica; quelle passate sono nel modello | Gratis (football-data.co.uk) | Fatto il 25/12/2026 |
 | Attributi EA FC | Informazione di partenza per chi non ha xG | Gratis (Kaggle) | Valutazioni soggettive |
 | Fantacalcio | Le proiezioni A diventano un aiuto per l'asta | Gratis | Buon gancio per gli amici |
 | Statistiche extra Big 5 | Colma il buco principale | API-Football a pagamento (da 19 USD/mese) | Primo candidato se si decide di spendere |
@@ -405,6 +447,7 @@ Registro delle scelte, con la data. Si cambia idea aggiungendo una riga, non can
 | 16/11/2026 | **Acquisti di gennaio** | Stessa definizione, valutata sulla stagione e mezza disponibile |
 | 16/11/2026 | **Simulatore interattivo** | Previsto, in tre livelli crescenti (vedi [ROADMAP.md](ROADMAP.md#simulatore-interattivo)) |
 | 19/11/2026 | **Infortuni nella classifica** | Valore dell'undici titolare con i coefficienti stimati dalle quote dei bookmaker; effetto piccolo (al massimo qualche decimo di punto) e nessun miglioramento misurabile delle previsioni. Attivo nell'app, spegnibile |
+| 25/12/2026 | **Quote passate nel modello** | Classifica e previsioni imparano dai gol e dalle quote delle partite già giocate, mai da quelle della partita da prevedere: così il confronto con i bookmaker resta onesto |
 | 18/11/2026 | **Rendimento nei fabbisogni** | Reparti dai risultati (automatico) e attaccanti dai marcatori di football-data.org (con chiave gratuita). Fantacalcio.it e FBref esclusi: i loro termini vietano estrazione automatica e strumenti pubblici. Aggiornamento automatico ogni martedì |
 | 18/11/2026 | **Mercato di gennaio** | Fabbisogni come lettura della rosa (la verifica mostra che non prevedono gli acquisti); candidati ordinati per probabilità che il club li prenda, con il ruolo previsto. La probabilità di buon acquisto arriva con le fasi 2-4 |
 | 17/11/2026 | **Modello della classifica** | Due stagioni precedenti, metà peso ogni 270 giorni, neopromosse sotto la media, solo gol. Gli xG non migliorano in modo misurabile e non hanno una fonte aggiornata: restano nel backtest, fuori dall'app |

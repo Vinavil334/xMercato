@@ -11,10 +11,10 @@ from xmercato.models import forecast, poisson, squad_prior
 def strengths(season_start: int, squad: pd.DataFrame, usage: pd.DataFrame) -> poisson.TeamStrengths:
     """Fitted from football-data.co.uk, starting from the eleven's value; offline, from the
     season bundled with the app."""
-    config = forecast.GOALS
+    config = forecast.MARKET
     try:
         years = range(season_start - config.history_seasons, season_start + 1)
-        seasons = {y: football_data.load_results(football_data.serie_a_url(y)) for y in years}
+        seasons = {y: football_data.load_matches(football_data.serie_a_url(y)) for y in years}
     except Exception:  # noqa: BLE001 (network down: play on the bundled season)
         sample = football_data.load_results(football_data.SAMPLE_SEASON)
         season_start = int(sample["date"].min().year)

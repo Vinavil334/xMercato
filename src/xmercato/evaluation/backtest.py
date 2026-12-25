@@ -15,8 +15,8 @@ from collections.abc import Iterable
 import numpy as np
 import pandas as pd
 
-from xmercato.models import poisson, squad_prior
-from xmercato.models.forecast import BASELINE, GOALS, XG_MIX, ModelConfig, fit_as_of
+from xmercato.models import market, poisson, squad_prior
+from xmercato.models.forecast import BASELINE, GOALS, MARKET, XG_MIX, ModelConfig, fit_as_of
 from xmercato.sim import season as season_sim
 
 
@@ -165,11 +165,12 @@ def naive_table_errors(
 def run(
     history: pd.DataFrame,
     seasons: Iterable[int],
-    configs: Iterable[ModelConfig] = (BASELINE, GOALS, XG_MIX),
+    configs: Iterable[ModelConfig] = (BASELINE, GOALS, XG_MIX, MARKET),
     n_sims: int = 2000,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Match-level scores and final-table errors for each model, plus the benchmarks."""
     seasons, configs = list(seasons), list(configs)
+    history = market.with_rates(history, MARKET.rho)
     preds = [predict_season(history, s, c) for s in seasons for c in configs]
     preds.append(bookmaker_probabilities(history[history["season"].isin(seasons)]))
     scored = score(pd.concat(preds, ignore_index=True))

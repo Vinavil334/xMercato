@@ -16,12 +16,12 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-from scipy.optimize import least_squares
 
 from xmercato.evaluation import backtest
 from xmercato.ingest import teams as team_names
 from xmercato.models import forecast, poisson
 from xmercato.models.lineups import Effect
+from xmercato.models.market import implied_rates
 
 
 def deltas(elevens: pd.DataFrame, window: int = 10) -> pd.DataFrame:
@@ -33,19 +33,6 @@ def deltas(elevens: pd.DataFrame, window: int = 10) -> pd.DataFrame:
         lambda s: s.shift(1).rolling(window, min_periods=3).median()
     )
     return e.assign(delta=e["log_value"] - usual).dropna(subset=["delta"])
-
-
-def implied_rates(p_home: np.ndarray, p_away: np.ndarray) -> np.ndarray:
-    """Poisson means (home, away) whose home-win and away-win chances match the odds."""
-    out = np.empty((len(p_home), 2))
-    for k, (ph, pa) in enumerate(zip(p_home, p_away, strict=True)):
-
-        def gap(x: np.ndarray, ph: float = ph, pa: float = pa) -> list[float]:
-            p = poisson.outcome_probabilities(np.exp(x[:1]), np.exp(x[1:]))[0]
-            return [p[0] - ph, p[2] - pa]
-
-        out[k] = np.exp(least_squares(gap, [0.3, 0.1]).x)
-    return out
 
 
 def matched_games(
