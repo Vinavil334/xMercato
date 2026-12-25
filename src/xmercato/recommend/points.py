@@ -66,7 +66,7 @@ def club_slopes(history: pd.DataFrame, season_start: int) -> tuple[pd.Series, in
     current = history[history["season"] == season_start]
     teams = sorted(set(current["home"]) | set(current["away"]))
     as_of = current["date"].max() + pd.Timedelta(days=1)
-    strengths = forecast.fit_as_of(history, season_start, as_of, forecast.GOALS, teams)
+    strengths = forecast.fit_as_of(history, season_start, as_of, forecast.MARKET, teams)
     todo = season.remaining_fixtures(current, teams)
     if todo.empty:
         todo = season.remaining_fixtures(current.iloc[:0], teams)

@@ -2,8 +2,9 @@
 
 The plain fit in :mod:`xmercato.models.poisson` only sees what it is given. Here we decide
 *what* it sees: how many past seasons, how much older matches count (time decay), goals or
-expected goals (xG), and where newly promoted teams start. The settings in ``GOALS`` and
-``XG_MIX`` were chosen by the backtest in :mod:`xmercato.evaluation.backtest`.
+expected goals (xG) or what the bookmakers expected, and where newly promoted teams start.
+The settings in ``GOALS``, ``XG_MIX`` and ``MARKET`` were chosen by the backtest in
+:mod:`xmercato.evaluation.backtest`.
 """
 
 from __future__ import annotations
@@ -11,9 +12,10 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
 
+import numpy as np
 import pandas as pd
 
-from xmercato.models import poisson, squad_prior
+from xmercato.models import market, poisson, squad_prior
 
 
 @dataclass(frozen=True)
@@ -25,6 +27,7 @@ class ModelConfig:
     half_life_days: float | None = None  # None: all matches weigh the same
     shrinkage: float = 2.0
     xg_share: float = 0.0  # 0: fit on goals, 1: on xG, in between: a mix
+    market_share: float = 0.0  # weight of the bookmakers' expected goals of past matches
     promoted_prior: tuple[float, float] | None = None  # (attack, defence) of new teams
     rho: float = 0.0  # Dixon-Coles low-score correction, estimated once on past seasons
     value_prior: float = 0.0  # 0: shrink to the average; >0: to the eleven's value (squad_prior)
@@ -46,7 +49,13 @@ GOALS = ModelConfig(
     value_prior=0.4,
 )
 XG_MIX = GOALS.with_(name="storico, gol + xG", xg_share=0.5)
-CONFIGS = {"base": BASELINE, "gol": GOALS, "xg": XG_MIX}
+# Goals and the odds of the matches already played (models/market.py). Odds are much less
+# noisy than goals, so recent matches can count more and the pull to the average less.
+MARKET = GOALS.with_(
+    name="storico, gol + quote", market_share=0.9, half_life_days=45, shrinkage=0.3
+)
+CONFIGS = {"base": BASELINE, "gol": GOALS, "xg": XG_MIX, "quote": MARKET}
+MIN_ODDS_COVERAGE = 0.8  # below this weighted share of matches with odds, goals only
 
 
 def stack(seasons: Mapping[int, pd.DataFrame]) -> pd.DataFrame:
@@ -65,6 +74,24 @@ def targets(matches: pd.DataFrame, xg_share: float) -> pd.DataFrame:
         t_home=xg_share * hx + (1 - xg_share) * matches["home_goals"],
         t_away=xg_share * ax + (1 - xg_share) * matches["away_goals"],
     )
+
+
+def add_market(matches: pd.DataFrame, share: float) -> pd.DataFrame:
+    """Mix the bookmakers' expected goals into the targets, where a match has odds."""
+    matches = market.with_rates(matches, GOALS.rho)
+    out = {}
+    for side in ("home", "away"):
+        own = matches[f"t_{side}"]
+        out[f"t_{side}"] = share * matches[f"market_{side}"].fillna(own) + (1 - share) * own
+    return matches.assign(**out)
+
+
+def odds_coverage(matches: pd.DataFrame, as_of: pd.Timestamp, half_life_days: float) -> float:
+    """Share of ``matches`` with odds, each weighted as in the fit."""
+    if matches.empty or not set(market.ODDS) <= set(matches.columns):
+        return 0.0
+    weights = poisson.decay_weights(matches["date"], as_of, half_life_days)
+    return float(np.average(matches[market.ODDS].notna().all(axis=1), weights=weights))
 
 
 def promoted_teams(history: pd.DataFrame, season: int) -> set[str]:
@@ -90,7 +117,8 @@ def fit_as_of(
 
     Uses ``season`` and the ``config.history_seasons`` before it. Teams of earlier
     seasons enter the fit (their matches tell us about the others) but are left out
-    of the result.
+    of the result. If too few matches have odds, a ``market_share`` model gives way to the
+    goals one: its short memory only makes sense with the odds.
     """
     teams = sorted(set(teams))
     window = history[
@@ -98,7 +126,15 @@ def fit_as_of(
         & (history["season"] <= season)
         & (history["season"] >= season - config.history_seasons)
     ]
+    if config.market_share:
+        coverage = odds_coverage(window, as_of, config.half_life_days or GOALS.half_life_days)
+        if coverage < MIN_ODDS_COVERAGE:
+            config = GOALS.with_(
+                history_seasons=config.history_seasons, value_prior=config.value_prior
+            )
     window = targets(window, config.xg_share)
+    if config.market_share:
+        window = add_market(window, config.market_share)
     everyone = sorted(set(teams) | set(window["home"]) | set(window["away"]))
     weights = (
         poisson.decay_weights(window["date"], as_of, config.half_life_days)

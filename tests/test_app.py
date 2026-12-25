@@ -36,6 +36,7 @@ def _no_network(monkeypatch):
     stamp = max(p.stat().st_mtime for p in package.rglob("*.py"))
     monkeypatch.setattr(sys, "_xmercato_stamp", stamp, raising=False)
     monkeypatch.setattr(football_data, "load_results", _offline)
+    monkeypatch.setattr(football_data, "load_matches", _offline)
     st.cache_data.clear()
 
 
@@ -49,7 +50,7 @@ def season(monkeypatch):
         asked.append(str(source))
         return half.copy()
 
-    monkeypatch.setattr(football_data, "load_results", fake)
+    monkeypatch.setattr(football_data, "load_matches", fake)
     return asked
 
 

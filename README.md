@@ -80,10 +80,11 @@ un modello di Poisson penalizzato, poi simulazione Monte Carlo delle partite rim
 decide la differenza reti, non gli scontri diretti come nel regolamento della Serie A.
 
 Con lo storico (`xmercato storico`, vedi [docs/DATI.md](docs/DATI.md#storico-per-la-classifica)) il
-modello usa anche le due stagioni precedenti, come fa l'app:
+modello usa anche le due stagioni precedenti; `quote` aggiunge le quote delle partite già giocate, come
+fa l'app:
 
 ```bash
-uv run xmercato simulate --storico data/storico/serie_a.csv --modello gol
+uv run xmercato simulate --storico data/storico/serie_a.csv --modello quote
 # Quanto avrebbero previsto bene i modelli sulle stagioni 2020-2025, contro le quote dei bookmaker
 uv run xmercato backtest --da 2020 --a 2025
 # Quanto pesa un undici titolare più debole, misurato sulle quote dei bookmaker
@@ -91,7 +92,7 @@ uv run xmercato formazioni
 ```
 
 Risultati del backtest in [docs/STUDIO.md](docs/STUDIO.md#verifica-sul-passato-backtest): con le
-stagioni precedenti il modello recupera più di metà della distanza dai bookmaker.
+stagioni precedenti e le quote delle partite già giocate il modello arriva vicino ai bookmaker.
 
 ## Il mercato
 

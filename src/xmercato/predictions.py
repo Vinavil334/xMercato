@@ -1,10 +1,11 @@
 """1X2 probabilities of the next Serie A matchday, and the record of past predictions.
 
 Every day a workflow fits the league-table model (two previous seasons, Dixon-Coles) on the
-results so far and predicts the matches of the next matchday. Predictions are kept in an
-archive: a match's row is updated until kick-off, then frozen, so the archive holds what the
-model said *before* each match. Once the result is in, it is scored against the outcome and
-against the bookmakers' closing odds of the same match.
+results and odds of the matches played so far and predicts the next matchday, whose own odds
+are never used. Predictions are kept in an archive: a match's row is updated until kick-off,
+then frozen, so the archive holds what the model said *before* each match. Once the result
+is in, it is scored against the outcome and against the bookmakers' closing odds of the same
+match.
 """
 
 from __future__ import annotations
@@ -14,7 +15,7 @@ import pandas as pd
 
 from xmercato.evaluation import backtest
 from xmercato.ingest import teams as team_names
-from xmercato.models import forecast, lineups, poisson
+from xmercato.models import forecast, lineups, market, poisson
 
 COLUMNS = [
     "match_id", "giornata", "utc", "home", "away", "p_home", "p_draw", "p_away",
@@ -41,7 +42,7 @@ def predict(
     season: int,
     fixtures: pd.DataFrame,
     now: pd.Timestamp,
-    config: forecast.ModelConfig = forecast.GOALS,
+    config: forecast.ModelConfig = forecast.MARKET,
     values: pd.Series | None = None,
     absent: pd.DataFrame | None = None,
     effect: lineups.Effect = lineups.BOOKMAKERS,
@@ -115,7 +116,7 @@ def backfill(
     history: pd.DataFrame,
     season: int,
     before: pd.Timestamp,
-    config: forecast.ModelConfig = forecast.GOALS,
+    config: forecast.ModelConfig = forecast.MARKET,
 ) -> pd.DataFrame:
     """Predictions rebuilt for the matches of ``season`` played before ``before``.
 
@@ -123,6 +124,7 @@ def backfill(
     would have done; rows are marked "ricostruita" so they are never passed off as
     predictions published at the time.
     """
+    history = market.with_rates(history, config.rho)
     if before.tzinfo is not None:
         before = before.tz_convert(None)
     matches = history[(history["season"] == season) & (history["date"] < before)]

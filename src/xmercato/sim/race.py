@@ -1,6 +1,6 @@
 """The title, European and relegation races, simulated every day and kept as a history.
 
-Each snapshot fits the league-table model (``forecast.GOALS``) on the results before a day
+Each snapshot fits the league-table model (``forecast.MARKET``) on the results before a day
 and simulates the rest of the season. The daily workflow appends one snapshot per day to
 ``previsioni/classifica_prevista.csv``; the first time it also rebuilds one per week of the
 season so far, from the results known then.
@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from xmercato.models import forecast
+from xmercato.models import forecast, market
 from xmercato.sim import season
 
 ZONES = {
@@ -51,7 +51,7 @@ def snapshot(history: pd.DataFrame, season_start: int, day: pd.Timestamp) -> pd.
     current = history[history["season"] == season_start]
     teams = sorted(set(current["home"]) | set(current["away"]))
     played = current[current["date"] < day].reset_index(drop=True)
-    strengths = forecast.fit_as_of(history, season_start, day, forecast.GOALS, teams)
+    strengths = forecast.fit_as_of(history, season_start, day, forecast.MARKET, teams)
     table = season.simulate(strengths, played, n_sims=N_SIMS, seed=SEED)
     return zones(table).assign(data=day.date().isoformat())[COLUMNS]
 
@@ -74,6 +74,7 @@ def update(
         weekly = pd.date_range(first + pd.Timedelta(days=1), today, freq="W-TUE")
         days = [*weekly[weekly < today], today]
         existing = pd.DataFrame(columns=COLUMNS)
+    history = market.with_rates(history, forecast.MARKET.rho)  # once for every day
     fresh = [snapshot(history, season_start, d) for d in days]
     keep = existing[~existing["data"].isin({d.date().isoformat() for d in days})]
     frames = [f for f in [keep, *fresh] if len(f)]

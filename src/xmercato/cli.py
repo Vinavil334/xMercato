@@ -57,6 +57,7 @@ from xmercato.models import (
     squad_prior,
     value,
 )
+from xmercato.models import market as odds_market
 from xmercato.recommend import availability, careers, deals, defense, market, points, watchlist
 from xmercato.recommend import candidates as candidates_mod
 from xmercato.recommend import data as market_data
@@ -578,10 +579,15 @@ def _backtest_rosa(args: argparse.Namespace) -> None:
     values = squad_prior.team_values(elevens, names, past)
     print(f"Undici con valore: {len(values)}, dal {values['date'].min():%Y-%m-%d}")
     betas = [float(b) for b in args.beta.split(",")]
-    plain = forecast.GOALS.with_(value_prior=0.0)
+    base = forecast.CONFIGS[args.modello]
+    pulls = [float(s) for s in args.shrinkage.split(",")] if args.shrinkage else [base.shrinkage]
+    plain = base.with_(value_prior=0.0)
     configs = [plain] + [
-        forecast.GOALS.with_(name=f"gol + rosa {b:g}", value_prior=b) for b in betas
+        base.with_(name=f"{args.modello} + rosa {b:g}, shrinkage {s:g}", value_prior=b, shrinkage=s)
+        for b in betas
+        for s in pulls
     ]
+    past = odds_market.with_rates(past, base.rho)
 
     def run(seasons: range) -> pd.DataFrame:
         preds = [backtest.predict_season(past, s, c, values) for s in seasons for c in configs]
@@ -996,7 +1002,7 @@ def main(argv: list[str] | None = None) -> None:
     sim.add_argument("--stagione", type=int, help="Season start year (with --storico)")
     sim.add_argument(
         "--modello", choices=sorted(forecast.CONFIGS), default="base",
-        help="base: this season only; gol/xg: past seasons too (need --storico)",
+        help="base: this season only; gol/xg/quote: past seasons too (need --storico)",
     )  # fmt: skip
     sim.add_argument("--as-of", help="Only use matches up to this date (YYYY-MM-DD), for backtests")
     sim.add_argument("--n-sims", type=int, default=10_000)
@@ -1089,7 +1095,10 @@ def main(argv: list[str] | None = None) -> None:
     bt.add_argument("--da", type=int, default=2020, help="First season to test")
     bt.add_argument("--a", type=int, default=2025, help="Last season to test")
     bt.add_argument(
-        "--modelli", nargs="+", choices=sorted(forecast.CONFIGS), default=["base", "gol", "xg"]
+        "--modelli",
+        nargs="+",
+        choices=sorted(forecast.CONFIGS),
+        default=["base", "gol", "xg", "quote"],
     )
     bt.add_argument("--n-sims", type=int, default=2000)
     bt.add_argument("--out", help="Folder for per-match and per-table details")
@@ -1102,6 +1111,8 @@ def main(argv: list[str] | None = None) -> None:
         "--rosa",
         help="Folder of `xmercato mercato dati`: tries the prior from the elevens' value",
     )
+    bt.add_argument("--modello", choices=["gol", "quote"], default="quote", help="With --rosa")
+    bt.add_argument("--shrinkage", help="Values tried with --rosa (default: the model's)")
     bt.add_argument("--beta", default="0.1,0.2,0.3,0.4,0.6", help="Values tried with --rosa")
     bt.add_argument("--scelta-da", type=int, default=2015)
     bt.add_argument("--scelta-a", type=int, default=2019)

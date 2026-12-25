@@ -63,9 +63,10 @@ def method() -> str:
         (
             t("La classifica"),
             t(
-                "Dai gol di questa stagione e delle due precedenti stimiamo quanto ogni squadra "
-                "attacca e difende. Le partite recenti contano di più. Poi giochiamo 10.000 volte "
-                "quelle che mancano, senza chi è infortunato finché non rientra."
+                "Dai gol e dalle quote delle partite già giocate, in questa stagione e nelle due "
+                "precedenti, stimiamo quanto ogni squadra attacca e difende. Le partite recenti "
+                "contano di più. Le quote della partita da prevedere non le usiamo. Poi giochiamo "
+                "10.000 volte quelle che mancano, senza chi è infortunato finché non rientra."
             ),
         ),
         (
