@@ -120,7 +120,7 @@ link alla notizia e la data dell'aggiornamento):
 |---|---|
 | `club`, `giocatore` | Come nelle rose; un nome che non si trova nelle rose blocca il calcolo, per non perdere un'assenza per un refuso |
 | `problema`, `rientro` | In breve, con parole nostre, e il rientro come lo dà la notizia |
-| `rientro_stimato` | La nostra lettura in data: "dicembre" = 15/12, "seconda metà di dicembre" = 22/12, "fine dicembre" = 31/12, "fine dicembre o inizio gennaio" = 5/1, "gennaio" = 20/1, "febbraio" = 15/2, "primavera" = 31/3, "stagione compromessa" = 31/5, "nel 2027" = 31/1; un giocatore in dubbio o da valutare per la giornata in arrivo rientra il giorno dopo la sua fine (il martedì); vuota se la notizia non dà tempi |
+| `rientro_stimato` | La nostra lettura in data: "dicembre" = 15/12, "seconda metà di dicembre" = 22/12, "fine dicembre" = 31/12, "fine dicembre o inizio gennaio" = 5/1, "gennaio" = 20/1, "febbraio" = 15/2, "primavera" = 31/3, "stagione compromessa" = 31/5, "nel 2027" = 31/1; "prima metà di gennaio" = 10/1, "fine gennaio o inizio febbraio" = 1/2, "fine febbraio o inizio marzo" = 1/3; un giocatore in dubbio o da valutare per la giornata in arrivo (o "alla ripresa" dopo una sosta) rientra il giorno dopo la sua ultima partita; vuota se la notizia non dà tempi |
 | `fonte`, `aggiornato` | Link alla notizia e data |
 
 Effetti: chi rientra dopo la chiusura della finestra non conta nella rosa (manca un giocatore nel suo
