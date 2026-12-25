@@ -4746,13 +4746,13 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,75411,Carlo Pinsoglio,Juventus,,,,,,,0
 2026-12-21,80894,Lukasz Skorupski,Bologna,,,,,0.0028,Frosinone,2
 2026-12-21,81512,Christian Kabasele,Udinese,,,,,,,0
-2026-12-21,86784,Ricardo Rodríguez,Torino,tendine dei flessori,2026-12-22,,,,,0
+2026-12-21,86784,Ricardo Rodríguez,Torino,tendine dei flessori,2027-01-04,,,,,0
 2026-12-21,88595,Mauro Vigorito,Como,,,,,,,0
-2026-12-21,88755,Kevin De Bruyne,Napoli,colpo alla caviglia,2026-12-22,13.0,6.0,0.0034,Torino,9
+2026-12-21,88755,Kevin De Bruyne,Napoli,contusione e distorsione alla caviglia,2027-01-04,13.0,6.0,0.0034,Torino,9
 2026-12-21,94005,Sead Kolasinac,Atalanta,,,,,0.0043,Cagliari,1
 2026-12-21,94529,Stephan El Shaarawy,Genoa,,,,0.0,0.0031,Sassuolo,7
 2026-12-21,95424,Kyle Walker,Burnley FC,,,,,0.0016,Frosinone,1
-2026-12-21,96254,Pietro Terracciano,Milan,problema alla spalla,2026-12-22,,,0.002,Lecce,1
+2026-12-21,96254,Pietro Terracciano,Milan,problema alla spalla,2027-01-20,,,0.002,Lecce,1
 2026-12-21,96341,Romelu Lukaku,ha lasciato Napoli,,,,,0.0034,Cagliari,2
 2026-12-21,105521,Ciro Immobile,ha lasciato Bologna,,,,,0.0023,Frosinone,4
 2026-12-21,110923,Mattia Perin,ha lasciato Juventus,,,,,0.0055,Frosinone,12
@@ -4760,7 +4760,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,121985,Juan Jesus,Venezia,,,,,,,0
 2026-12-21,122153,Paul Pogba,AS Monaco,,,,,0.0021,Torino,1
 2026-12-21,124555,Cristiano Biraghi,Torino,,,,,0.0031,Frosinone,1
-2026-12-21,126414,Hakan Çalhanoğlu,Inter,muscolare (flessori),2026-12-22,,,,,0
+2026-12-21,126414,Hakan Çalhanoğlu,Inter,muscolare (flessori),2027-01-04,,,,,0
 2026-12-21,128223,Álvaro Morata,ha lasciato Como,,,,,0.0035,Cagliari,1
 2026-12-21,128969,Mathew Ryan,Levante UD,,,,,0.0014,Frosinone,3
 2026-12-21,129674,Jeremy Toljan,Levante UD,,,,,0.0017,Frosinone,1
@@ -4781,10 +4781,10 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,165895,Matteo Politano,Napoli,,,,,0.0076,Cagliari,15
 2026-12-21,167491,Stefano Sabelli,Genoa,,,,,0.0042,Venezia,2
 2026-12-21,167727,Andrea Belotti,ha lasciato Cagliari,,,,,0.0034,Frosinone,2
-2026-12-21,169880,Giovanni Di Lorenzo,Napoli,,,,,0.0074,Torino,19
+2026-12-21,169880,Giovanni Di Lorenzo,Napoli,problema fisico,servono altri esami,,,0.0074,Torino,19
 2026-12-21,173859,Davide Zappacosta,Atalanta,,,,,0.0075,Cagliari,14
 2026-12-21,177843,Domenico Berardi,Sassuolo,,,14.0,3.0,0.0066,Monza,18
-2026-12-21,181136,Piotr Zielinski,Inter,problema al piede,2026-12-22,,,0.0038,Lazio,1
+2026-12-21,181136,Piotr Zielinski,Inter,problema al piede,2027-01-04,,,0.0038,Lazio,1
 2026-12-21,181382,Abdoulaye Touré,Le Havre AC,,,,,0.0021,Parma,2
 2026-12-21,181778,Emerson,Olympique Marseille,,,,,0.0021,Genoa,3
 2026-12-21,182712,João Cancelo,Al-Hilal Saudi Football Club,,,,,0.0016,Como,2
@@ -4810,7 +4810,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,199248,Bryan Cristante,Roma,,,,,0.0073,Sassuolo,8
 2026-12-21,199733,Danilo Cataldi,Lazio,,,,,0.0063,Monza,3
 2026-12-21,199976,Marco Sportiello,Atalanta,,,,,0.0034,Frosinone,2
-2026-12-21,202886,Ruben Loftus-Cheek,Milan,muscolare (flessore),2026-12-22,,,0.0044,Bologna,1
+2026-12-21,202886,Ruben Loftus-Cheek,Milan,,,,,0.0044,Bologna,1
 2026-12-21,205938,Mario Pašalić,Atalanta,,,,,0.0053,Cagliari,5
 2026-12-21,205940,Marko Pjaca,FC Twente Enschede,,,,,0.0019,Frosinone,1
 2026-12-21,206050,Paulo Dybala,Roma,,,,0.0,0.0032,Genoa,6
@@ -4839,7 +4839,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,238537,Wladimiro Falcone,Lecce,,,,,0.0061,Frosinone,18
 2026-12-21,238752,Keita Baldé,Monza,,,,0.0,,,0
 2026-12-21,238993,Simone Scuffet,Pisa Sporting Club,,,,,0.003,Frosinone,3
-2026-12-21,239802,Adam Marusic,Lazio,muscolare (ricaduta),2026-12-22,,,,,0
+2026-12-21,239802,Adam Marusic,Lazio,,,,,,,0
 2026-12-21,239962,Denis Vavro,VfL Wolfsburg,,,,,0.0024,Sassuolo,1
 2026-12-21,240414,Alex Meret,Napoli,frattura a una vertebra,2027-01-25,,,0.0084,Torino,19
 2026-12-21,241527,Federico Bonazzoli,US Cremonese,,,,,0.0068,Lecce,11
@@ -4861,7 +4861,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,256267,Vedat Muriqi,RCD Mallorca,,,,,0.0024,Cagliari,3
 2026-12-21,256339,Emil Audero,US Cremonese,,,,,0.0042,Lecce,16
 2026-12-21,256361,Daniele Verde,Fatih Karagümrük,,,,,0.002,Frosinone,1
-2026-12-21,256448,Gianluca Mancini,Roma,legamenti della caviglia,2027-01-31,,,0.0083,Milan,9
+2026-12-21,256448,Gianluca Mancini,Roma,legamenti della caviglia,2026-12-27,,,0.0083,Milan,9
 2026-12-21,256678,Filippo Romagna,ha lasciato Sassuolo,,,,,0.0052,Frosinone,1
 2026-12-21,257462,Luka Jović,Athlitiki Enosi Konstantinoupoleos,,,,,0.0025,Udinese,13
 2026-12-21,257474,Vanja Milinković-Savić,Napoli,,,,,0.004,Torino,15
@@ -4873,7 +4873,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,262523,Davide Calabria,Panathinaikos Athlitikos Omilos,,,,,0.0038,Monza,14
 2026-12-21,262939,Johan Mojica,RCD Mallorca,,,,,0.0013,Frosinone,1
 2026-12-21,265078,Patrick Cutrone,Monza,,,,0.0,0.0068,Venezia,11
-2026-12-21,265088,Manuel Locatelli,Juventus,operato al menisco,2027-02-15,,,0.011,Fiorentina,11
+2026-12-21,265088,Manuel Locatelli,Juventus,operato al menisco,2027-03-01,,,0.011,Fiorentina,11
 2026-12-21,268429,Sandi Lovrić,Udinese,,,,,,,0
 2026-12-21,272812,Kingsley Ehizibue,Genoa,,,,,,,0
 2026-12-21,273132,Robin Gosens,ha lasciato Fiorentina,,,,,0.0039,Lecce,13
@@ -4883,33 +4883,33 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,279823,Stefano Moreo,Pisa Sporting Club,,,,,0.0034,Frosinone,2
 2026-12-21,280387,Vincent Sierro,Parma,,,,,,,0
 2026-12-21,281769,Mario Hermoso,Roma,,,,,,,0
-2026-12-21,281989,Luis Milla,Como,muscolare,2026-12-22,,,,,0
-2026-12-21,282144,Marin Pongracic,Fiorentina,muscolare (bicipite femorale),2026-12-31,,,0.0047,Bologna,5
-2026-12-21,282169,Marin Šverko,Venezia,problemi all'anca,2026-12-22,,,,,0
+2026-12-21,281989,Luis Milla,Como,,,,,,,0
+2026-12-21,282144,Marin Pongracic,Fiorentina,muscolare (bicipite femorale),2027-01-04,,,0.0047,Bologna,5
+2026-12-21,282169,Marin Šverko,Venezia,problemi all'anca,2027-01-04,,,,,0
 2026-12-21,282388,Giovanni Simeone,Torino,,,16.0,4.0,0.0041,Napoli,3
 2026-12-21,282810,Carles Pérez,Aris Thessalonikis,,,,,0.0018,Frosinone,2
 2026-12-21,283735,Mattia Zaccagni,Lazio,,,14.0,12.0,0.0061,Monza,18
 2026-12-21,284730,Manuel Akanji,Inter,,,,,,,0
 2026-12-21,285845,Ainsley Maitland-Niles,Olympique Lyon,,,,,0.0039,Sassuolo,19
 2026-12-21,286047,Guglielmo Vicario,Juventus,,,,,0.0073,Atalanta,16
-2026-12-21,286297,Lorenzo Pellegrini,Roma,muscolare (semitendinoso),2027-01-10,,0.0,0.0069,Genoa,19
+2026-12-21,286297,Lorenzo Pellegrini,Roma,muscolare (semitendinoso),2027-01-04,,0.0,0.0069,Genoa,19
 2026-12-21,286415,Pau López,Real Betis Balompié,,,,,0.0013,Frosinone,6
 2026-12-21,287579,Sofyan Amrabat,Fenerbahce,,,,,0.0023,Napoli,1
 2026-12-21,287700,Mohamed Fares,Lazio,,,,,,,0
-2026-12-21,289446,Yerry Mina,Cagliari,muscolare (quadricipite),2026-12-22,,,,,0
+2026-12-21,289446,Yerry Mina,Cagliari,nuovo problema muscolare,in attesa di esami,,,,,0
 2026-12-21,290017,Hassane Kamara,Udinese,,,,,0.0026,Torino,1
 2026-12-21,290537,Jean Butez,Como,,,,,0.005,Cagliari,18
 2026-12-21,290862,Maxime Lopez,Paris FC,,,,,0.0038,Sassuolo,13
 2026-12-21,293169,Josip Brekalo,Real Oviedo,,,,,0.0017,Frosinone,1
 2026-12-21,293194,Borna Sosa,Crystal Palace,,,,,0.0021,Lecce,5
-2026-12-21,293200,Nikola Vlašić,Torino,,,,,0.0062,Napoli,4
-2026-12-21,294808,Franck Kessié,Atalanta,"muscolare (flessore), accertamenti in corso",da definire,,,,,0
+2026-12-21,293200,Nikola Vlašić,Torino,botta,2027-01-04,,,0.0062,Napoli,4
+2026-12-21,294808,Franck Kessié,Atalanta,,,,,,,0
 2026-12-21,295183,Răzvan Marin,Athlitiki Enosi Konstantinoupoleos,,,,,0.0022,Cagliari,1
 2026-12-21,296422,Fodé Ballo-Touré,FC Metz,,,,,0.0019,Frosinone,3
 2026-12-21,298583,Eray Cömert,Torino,,,,,,,0
 2026-12-21,298635,Grigoris Kastanos,Hellas Verona,,,,,0.0023,Lecce,3
 2026-12-21,298976,Borja Mayoral,Getafe CF,,,,,0.0021,Cagliari,1
-2026-12-21,300532,Pontus Almqvist,Parma,,,,,0.0038,Venezia,3
+2026-12-21,300532,Pontus Almqvist,Parma,problema fisico,in attesa di esami,,,0.0038,Venezia,3
 2026-12-21,301235,Giacomo Calò,Frosinone,,,,,,,0
 2026-12-21,301238,Michele Di Gregorio,ha lasciato Juventus,,,,,0.0112,Fiorentina,20
 2026-12-21,303219,Jeff Chabot,VfB Stuttgart,,,,,0.0029,Atalanta,1
@@ -4918,14 +4918,14 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,304144,Alen Sherri,Cagliari,,,,,,,0
 2026-12-21,305947,Albert Gudmundsson,Lazio,,,10.0,1.0,0.006,Juventus,16
 2026-12-21,307800,Lion Lauberbach,Venezia,,,,0.0,,,0
-2026-12-21,308279,Rolando Mandragora,Torino,,,,,0.0087,Juventus,16
+2026-12-21,308279,Rolando Mandragora,Torino,problema fisico,da definire dopo gli esami,,,0.0087,Juventus,16
 2026-12-21,311178,Georgios Kyriakopoulos,Panathinaikos Athlitikos Omilos,,,,,0.0017,Monza,3
 2026-12-21,312773,Daniele Sommariva,Genoa,,,,,,,0
 2026-12-21,314678,Brahim Díaz,Real Madrid,,,,,0.0026,Roma,7
 2026-12-21,314944,Ricardo Mangas,Monza,,,,,,,0
 2026-12-21,315121,Justin Bijlow,Genoa,,,,,0.0058,Venezia,19
 2026-12-21,315779,Christian Pulisic,Milan,,,16.0,8.0,0.005,Roma,10
-2026-12-21,315853,Alessandro Bastoni,Inter,muscolare (quadricipite),2026-12-22,,,0.006,Roma,2
+2026-12-21,315853,Alessandro Bastoni,Inter,,,,,0.006,Roma,2
 2026-12-21,315858,Gianluigi Donnarumma,Manchester City,,,,,0.009,Inter,15
 2026-12-21,315865,Andrea Pinamonti,Lazio,,,14.0,3.0,0.0101,Como,17
 2026-12-21,315867,Gianluca Scamacca,Atalanta,,,14.0,2.0,0.0085,Milan,15
@@ -4934,7 +4934,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,317057,Adrian Semper,Pisa Sporting Club,,,,,0.0037,Monza,8
 2026-12-21,318077,Lucas Torreira,Galatasaray,,,,,0.0022,Napoli,1
 2026-12-21,318470,Matvey Safonov,Paris Saint-Germain,,,,,0.0015,Roma,3
-2026-12-21,318528,Marcus Thuram,Inter,muscolare,2026-12-22,16.0,13.0,0.0035,Roma,2
+2026-12-21,318528,Marcus Thuram,Inter,,,16.0,13.0,0.0035,Roma,2
 2026-12-21,318707,Karlo Letica,Football Club Lausanne-Sport,,,,,0.0013,Frosinone,2
 2026-12-21,321528,Denzel Dumfries,ha lasciato Inter,,,,,0.0037,Atalanta,9
 2026-12-21,322305,Jean-Victor Makengo,FC Lorient,,,,,0.0052,Udinese,18
@@ -4947,7 +4947,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,325924,Ahmed Touba,Panathinaikos Athlitikos Omilos,,,,,0.0023,Monza,1
 2026-12-21,326029,Donyell Malen,Roma,,,15.0,17.0,0.0043,Inter,4
 2026-12-21,326031,Matthijs de Ligt,Manchester United,,,,,0.005,Napoli,9
-2026-12-21,329145,Diego Carlos,Parma,problema alla gamba,2026-12-22,,,,,0
+2026-12-21,329145,Diego Carlos,Parma,muscolare (pettineo),2027-01-10,,,,,0
 2026-12-21,330126,Karol Świderski,Panathinaikos Athlitikos Omilos,,,,,0.0021,Monza,1
 2026-12-21,330208,Alessandro Vogliacco,Panthessalonikios Athlitikos Omilos Konstantinoupoliton,,,,,0.0037,Cagliari,6
 2026-12-21,330659,Justin Kluivert,AFC Bournemouth,,,,,0.0045,Napoli,12
@@ -4980,7 +4980,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,342046,Axel Tuanzebe,Burnley FC,,,,,0.0026,Lazio,9
 2026-12-21,342405,Mattias Svanberg,VfL Wolfsburg,,,,,0.003,Sassuolo,15
 2026-12-21,342877,Enzo Ebosse,Udinese,,,,,0.0041,Frosinone,1
-2026-12-21,343537,Artem Dovbyk,Bologna,,,13.0,1.0,0.0041,Milan,6
+2026-12-21,343537,Artem Dovbyk,Bologna,problema fisico,non indicato,13.0,1.0,0.0041,Milan,6
 2026-12-21,344072,Kelvin Amian,FC Nantes,,,,,0.005,Lecce,5
 2026-12-21,344381,Christopher Nkunku,ha lasciato Milan,,,,,0.0049,Roma,8
 2026-12-21,345452,Bartosz Mrozek,Udinese,,,,,,,0
@@ -4996,11 +4996,11 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,347253,Dany Mota,Monza,,,,0.0,,,0
 2026-12-21,347900,Jerdy Schouten,PSV Eindhoven,,,,,0.0044,Roma,9
 2026-12-21,348601,Mehdi Léris,Pisa Sporting Club,,,,,0.0037,Monza,3
-2026-12-21,349599,Pervis Estupiñán,Milan,problema al ginocchio,2026-12-22,,,0.0051,Bologna,12
+2026-12-21,349599,Pervis Estupiñán,Milan,problema fisico,2027-01-04,,,0.0051,Bologna,12
 2026-12-21,350219,Fabián Ruiz,Paris Saint-Germain,,,,,0.0049,Roma,8
 2026-12-21,351816,Ismaël Bennacer,GNK Dinamo Zagreb,,,,,0.0024,Torino,5
 2026-12-21,351955,Federico Baschirotto,US Cremonese,,,,,0.0069,Genoa,10
-2026-12-21,352041,Lucas Perri,Torino,contusione al ginocchio,2026-12-22,,,,,0
+2026-12-21,352041,Lucas Perri,Torino,,,,,,,0
 2026-12-21,353366,Benjamin Pavard,Inter,,,,,0.0049,Genoa,4
 2026-12-21,353922,Mert Müldür,Fenerbahce,,,,,0.002,Fiorentina,1
 2026-12-21,354352,Frédéric Guilbert,FC Nantes,,,,,0.0018,Lecce,1
@@ -5009,7 +5009,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,354814,M'Bala Nzola,Cagliari,,,10.0,2.0,0.0037,Monza,2
 2026-12-21,355915,Cristian Romero,Tottenham Hotspur,,,,,0.004,Juventus,5
 2026-12-21,356141,Daichi Kamada,Crystal Palace,,,,,0.0031,Lazio,13
-2026-12-21,356197,Alfonso Pedraza,Lazio,,,,,,,0
+2026-12-21,356197,Alfonso Pedraza,Lazio,muscolare,2027-01-04,,,,,0
 2026-12-21,357117,Alban Lafont,Panathinaikos Athlitikos Omilos,,,,,0.0026,Monza,12
 2026-12-21,357147,Diogo Dalot,Manchester United,,,,,0.0056,Napoli,10
 2026-12-21,357158,Rúben Vinagre,Legia Warszawa,,,,,0.0015,Frosinone,1
@@ -5019,8 +5019,8 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,357796,Domagoj Bradarić,Hellas Verona,,,,,0.0038,Lecce,7
 2026-12-21,357992,Raoul Bellanova,Atalanta,,,,,0.0101,Milan,18
 2026-12-21,358003,Simone Canestrelli,Pisa Sporting Club,,,,,0.0113,Monza,14
-2026-12-21,358008,Gianluca Gaetano,Atalanta,sindrome influenzale,2026-12-22,,,0.0097,Napoli,17
-2026-12-21,358032,Cyril Ngonge,Monza,muscolare,2026-12-22,,0.0,0.0052,Napoli,12
+2026-12-21,358008,Gianluca Gaetano,Atalanta,,,,,0.0097,Napoli,17
+2026-12-21,358032,Cyril Ngonge,Monza,muscolare,2027-01-04,,0.0,0.0052,Napoli,12
 2026-12-21,358166,Eldor Shomurodov,Basaksehir FK,,,,,0.0018,Torino,1
 2026-12-21,360518,Teun Koopmeiners,Juventus,,,,,0.0068,Fiorentina,5
 2026-12-21,361065,Mitchel Bakker,ha lasciato Atalanta,,,,,0.0056,Cagliari,9
@@ -5028,21 +5028,21 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,361104,Sergiño Dest,PSV Eindhoven,,,,,0.006,Roma,17
 2026-12-21,361256,Berke Özer,LOSC Lille,,,,,0.0012,Juventus,4
 2026-12-21,364133,Pietro Pellegri,Torino,,,11.0,1.0,,,0
-2026-12-21,364135,Moise Kean,Como,problema osseo alla tibia,nessuna data,,0.0,0.013,Juventus,12
+2026-12-21,364135,Moise Kean,Como,problema osseo alla tibia,2027-03-01,,0.0,0.013,Juventus,12
 2026-12-21,364206,Andrea Adorante,Venezia,,,4.0,2.0,,,0
 2026-12-21,365108,Dan Ndoye,Nottingham Forest,,,,,0.005,Juventus,10
-2026-12-21,367284,Leo Østigård,Genoa,dopo un ricovero per influenza,2026-12-31,,,0.0069,Juventus,10
+2026-12-21,367284,Leo Østigård,Genoa,,,,,0.0069,Juventus,10
 2026-12-21,367464,Luís Maximiano,Neom Sports Club,,,,,0.0016,Lecce,10
-2026-12-21,367466,Thierry Correia,Venezia,muscolare (flessori),2026-12-22,,,,,0
+2026-12-21,367466,Thierry Correia,Venezia,,,,,,,0
 2026-12-21,367992,Jesper Karlsson,Aberdeen FC,,,,,0.0022,Lecce,6
-2026-12-21,368482,Riccardo Orsolini,Bologna,,,10.0,2.0,0.0089,Milan,19
+2026-12-21,368482,Riccardo Orsolini,Bologna,contusione al torace,2027-01-04,10.0,2.0,0.0089,Milan,19
 2026-12-21,368887,Loïs Openda,ha lasciato Juventus,,,,,0.006,Fiorentina,9
 2026-12-21,368891,Arthur Theate,Bologna,,,,,,,0
 2026-12-21,369674,Joakim Maehle,VfL Wolfsburg,,,,,0.0027,Sassuolo,10
 2026-12-21,369684,Rasmus Nissen Kristensen,Eintracht Frankfurt,,,,,0.0025,Torino,7
 2026-12-21,370846,Timothy Weah,Olympique Marseille,,,,,0.008,Inter,16
 2026-12-21,370998,Bartol Franjic,Venezia,operato alla spalla,2027-01-05,,,,,0
-2026-12-21,371001,Josip Sutalo,Lazio,muscolare (flessore),2026-12-31,,,,,0
+2026-12-21,371001,Josip Sutalo,Lazio,"muscolare (flessore, secondo grado)",2027-01-04,,,,,0
 2026-12-21,371021,Arijanet Murić,Sassuolo,,,,,0.006,Monza,19
 2026-12-21,371149,Evan Ndicka,Roma,,,,,0.0055,Milan,3
 2026-12-21,371247,Gabriel Brazão,Santos Futebol Clube,,,,,0.0019,Lazio,18
@@ -5055,7 +5055,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,375877,Vakoun Bayo,Udinese,,,,0.0,,,0
 2026-12-21,376514,Mathías Olivera,Napoli,,,,,0.0046,Torino,1
 2026-12-21,377042,Michael Folorunsho,Monza,,,,,0.0073,Venezia,12
-2026-12-21,377243,Jakub Piotrowski,Udinese,muscolare (polpaccio),2026-12-22,,,,,0
+2026-12-21,377243,Jakub Piotrowski,Udinese,,,,,,,0
 2026-12-21,377665,Arnór Sigurdsson,Malmö Fotbollförening,,,,,0.0016,Frosinone,2
 2026-12-21,378260,David Schnegg,Charlotte Football Club,,,,,0.0015,Frosinone,1
 2026-12-21,379163,Marius Marin,Pisa Sporting Club,,,,,0.0044,Monza,1
@@ -5063,7 +5063,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,381950,Alexis Saelemaekers,Milan,operato alla caviglia,2027-02-15,,,0.0065,Atalanta,11
 2026-12-21,384859,Fabien Centonze,FC Nantes,,,,,0.0025,Lecce,2
 2026-12-21,385394,Alberto Dossena,Como,,,,,0.0071,Monza,9
-2026-12-21,386446,Alessandro Buongiorno,Napoli,operato al menisco,2027-01-05,,,0.0069,Atalanta,9
+2026-12-21,386446,Alessandro Buongiorno,Napoli,operato al menisco,2027-01-10,,,0.0069,Atalanta,9
 2026-12-21,386455,Riccardo Sottil,Fiorentina,,,,0.0,0.0072,Frosinone,14
 2026-12-21,386552,Lassana Coulibaly,Lecce,,,,,0.0041,Frosinone,1
 2026-12-21,386914,Sam Lammers,FC Twente Enschede,,,,,0.0037,Parma,12
@@ -5103,7 +5103,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,404418,Dávid Hancko,Atlético de Madrid,,,,,0.0037,Atalanta,2
 2026-12-21,405385,Yukinari Sugawara,Cagliari,,,,,,,0
 2026-12-21,405670,Yannik Engelhardt,Borussia Mönchengladbach,,,,,0.0026,Udinese,13
-2026-12-21,405885,Giacomo Raspadori,Atalanta,muscolare (bicipite femorale),2026-12-22,7.0,1.0,0.0087,Milan,16
+2026-12-21,405885,Giacomo Raspadori,Atalanta,muscolare (bicipite femorale),non indicato,7.0,1.0,0.0087,Milan,16
 2026-12-21,406040,Ademola Lookman,ha lasciato Atalanta,,,,,0.004,Inter,9
 2026-12-21,406151,Zé Pedro,Cagliari,,,,,,,0
 2026-12-21,406625,Lautaro Martínez,Inter,,,11.0,12.0,0.0025,Roma,1
@@ -5112,8 +5112,8 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,410787,Joël Monteiro,Lecce,,,,,,,0
 2026-12-21,412366,Brenner,Club de Regatas Vasco da Gama,,,,,0.002,Udinese,2
 2026-12-21,412616,Giorgi Chakvetadze,Udinese,,,,0.0,,,0
-2026-12-21,412660,Keinan Davis,Udinese,muscolare (bicipite femorale),2027-01-20,,0.0,0.0046,Torino,4
-2026-12-21,412758,Giorgi Kvernadze,Frosinone,muscolare,2026-12-22,15.0,7.0,,,0
+2026-12-21,412660,Keinan Davis,Udinese,muscolare (bicipite femorale),da definire,,0.0,0.0046,Torino,4
+2026-12-21,412758,Giorgi Kvernadze,Frosinone,,,15.0,7.0,,,0
 2026-12-21,413507,Nikola Milenković,Nottingham Forest,,,,,0.0049,Juventus,9
 2026-12-21,413565,Jhon Lucumí,Juventus,,,,,0.0061,Milan,4
 2026-12-21,413605,David Okereke,US Cremonese,,,,,0.0027,Lecce,1
@@ -5126,10 +5126,10 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,422951,Victor Nelsson,Hellas Verona,,,,,0.006,Torino,8
 2026-12-21,423744,Billy Gilmour,Napoli,,,,,0.0049,Torino,6
 2026-12-21,424015,Nathan Patterson,Torino,,,,,,,0
-2026-12-21,424042,Nahuel Molina,Roma,muscolare (flessore),esami in corso,,,0.0037,Atalanta,7
+2026-12-21,424042,Nahuel Molina,Roma,muscolare (bicipite femorale),più tempo degli altri,,,0.0037,Atalanta,7
 2026-12-21,425918,Jakub Kiwior,Arsenal FC,,,,,0.0033,Juventus,1
-2026-12-21,426620,Pedro Gonçalves,Fiorentina,affaticamento,2026-12-22,,0.0,,,0
-2026-12-21,428563,Lewis Ferguson,Bologna,muscolare (retto femorale),2027-02-02,,,0.0063,Milan,8
+2026-12-21,426620,Pedro Gonçalves,Fiorentina,problema alla caviglia,in attesa di esami,,0.0,,,0
+2026-12-21,428563,Lewis Ferguson,Bologna,"muscolare (retto femorale, secondo grado)",2027-02-01,,,0.0063,Milan,8
 2026-12-21,430280,Hans Nicolussi Caviglia,Parma,,,,,0.0084,Venezia,13
 2026-12-21,431811,Ola Solbakken,FC Nordsjaelland,,,,,0.0019,Frosinone,3
 2026-12-21,432090,Nicolò Fagioli,Fiorentina,,,,,0.0156,Juventus,18
@@ -5141,19 +5141,19 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,433188,Curtis Jones,Inter,,,,,,,0
 2026-12-21,433329,Corrie Ndaba,Lecce,,,,,0.0034,Frosinone,1
 2026-12-21,433584,Alessio Zerbin,Frosinone,,,,,0.007,Lecce,10
-2026-12-21,433984,Sam Beukema,Napoli,muscolare,2026-12-22,,,,,0
+2026-12-21,433984,Sam Beukema,Napoli,muscolare (bicipite femorale),2027-01-20,,,,,0
 2026-12-21,434295,Lazar Nikolic,FK Vojvodina Novi Sad,,,,,0.0018,Venezia,2
 2026-12-21,434433,Nikola Krstović,Atalanta,,,16.0,13.0,0.0057,Milan,9
 2026-12-21,434551,Michele Collocolo,US Cremonese,,,,,0.0065,Lecce,8
-2026-12-21,435228,Ardian Ismajli,Torino,,,,,0.0041,Udinese,1
+2026-12-21,435228,Ardian Ismajli,Torino,problema fisico,in attesa di esami,,,0.0041,Udinese,1
 2026-12-21,435406,Demba Thiam,Monza,,,,,,,0
 2026-12-21,435648,Joshua Zirkzee,Manchester United,,,,,0.0063,Napoli,15
 2026-12-21,435772,Charles De Ketelaere,Atalanta,,,16.0,6.0,0.0065,Milan,16
 2026-12-21,439072,Matías Viña,Club Atlético River Plate,,,,,0.0014,Cagliari,3
 2026-12-21,439292,Sydney van Hooijdonk,NAC Breda,,,,,0.0023,Frosinone,1
-2026-12-21,439914,John Yeboah,Venezia,,,15.0,1.0,,,0
+2026-12-21,439914,John Yeboah,Venezia,febbre,2027-01-04,15.0,1.0,,,0
 2026-12-21,441515,Daniel Boloca,Sassuolo,operato al menisco,2027-01-20,,,0.0082,Monza,8
-2026-12-21,441986,Yann Bisseck,Inter,contusioni dopo un incidente,2026-12-22,,,0.0048,Roma,1
+2026-12-21,441986,Yann Bisseck,Inter,,,,,0.0048,Roma,1
 2026-12-21,442703,Ylber Ramadani,ha lasciato Lecce,,,,,0.0042,Frosinone,1
 2026-12-21,444523,Lucas Paquetá,West Ham United,,,,,0.0031,Milan,11
 2026-12-21,445126,Emanuele Valeri,Parma,,,,,0.0095,Venezia,14
@@ -5201,9 +5201,9 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,466802,Adrián Bernabé,Parma,,,,,0.0067,Atalanta,7
 2026-12-21,467563,Armel Bella-Kotchap,Venezia,,,,,0.007,Lazio,8
 2026-12-21,467992,Samuele Ricci,Como,,,,,0.0114,Roma,11
-2026-12-21,468192,Daniel Bîrligea,Frosinone,muscolare (bicipite femorale),2026-12-22,11.0,2.0,,,0
+2026-12-21,468192,Daniel Bîrligea,Frosinone,,,11.0,2.0,,,0
 2026-12-21,468301,Marcos Antônio,São Paulo Futebol Clube,,,,,0.0035,Lazio,3
-2026-12-21,469822,David Neres,Napoli,muscolare,2026-12-22,,0.0,0.0031,Fiorentina,10
+2026-12-21,469822,David Neres,Napoli,,,,0.0,0.0031,Fiorentina,10
 2026-12-21,470394,Kenneth Taylor,Lazio,,,,,0.0078,Juventus,6
 2026-12-21,470794,Ivan Ilić,Lecce,muscolare (retto femorale),2027-03-31,,,0.0054,Napoli,4
 2026-12-21,471004,Luis Binks,Bröndby IF,,,,,0.003,Genoa,10
@@ -5245,7 +5245,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,502670,Khvicha Kvaratskhelia,Paris Saint-Germain,,,,,0.0026,Roma,2
 2026-12-21,502676,Giorgi Mamardashvili,Liverpool FC,,,,,0.0012,Juventus,3
 2026-12-21,502821,Riccardo Calafiori,Arsenal FC,,,,,0.0078,Roma,11
-2026-12-21,503075,Isak Hien,Atalanta,muscolare (tendine),2026-12-31,,,0.0057,Milan,4
+2026-12-21,503075,Isak Hien,Atalanta,tendine del semimembranoso,2027-01-04,,,0.0057,Milan,4
 2026-12-21,503638,Mohamed Ihattaren,Fortuna Sittardia Combinatie,,,,,0.0041,Lecce,13
 2026-12-21,503680,Neco Williams,Nottingham Forest,,,,,0.0015,Juventus,1
 2026-12-21,503866,Albert Grønbaek,Hamburger SV,,,,,0.0025,Genoa,11
@@ -5257,7 +5257,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,504148,Tariq Lamptey,ha lasciato Fiorentina,,,,,0.0055,Lecce,11
 2026-12-21,504209,Gianluca Busio,Venezia,,,,,,,0
 2026-12-21,507479,Darian Males,BSC Young Boys,,,,,0.0018,Venezia,2
-2026-12-21,507486,Simon Sohm,Venezia,,,,,0.0053,Milan,8
+2026-12-21,507486,Simon Sohm,Venezia,affaticamento muscolare,2027-01-04,,,0.0053,Milan,8
 2026-12-21,508371,Emil Konradsen Ceide,Rosenborg Ballklub,,,,,0.002,Frosinone,3
 2026-12-21,509022,Federico Gatti,Juventus,,,,,0.0107,Fiorentina,13
 2026-12-21,510103,Tomas Bobcek,Frosinone,,,14.0,5.0,,,0
@@ -5275,10 +5275,10 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,525299,Miguel Gutiérrez,ha lasciato Napoli,,,,,0.005,Fiorentina,15
 2026-12-21,525704,Nicolò Rovella,Lazio,,,,,0.011,Juventus,10
 2026-12-21,526845,Noah Atubolu,SC Freiburg,,,,,0.0007,Inter,1
-2026-12-21,527698,Kike Pérez,Venezia,,,,,,,0
+2026-12-21,527698,Kike Pérez,Venezia,febbre,2027-01-04,,,,,0
 2026-12-21,528181,Edoardo Corvi,Parma,,,,,0.0077,Venezia,11
 2026-12-21,528833,Lazar Samardžić,Atalanta,,,16.0,1.0,0.007,Milan,17
-2026-12-21,530742,Fisayo Dele-Bashiru,Lazio,,,,,0.0058,Monza,4
+2026-12-21,530742,Fisayo Dele-Bashiru,Lazio,tendine della caviglia,2027-01-04,,,0.0058,Monza,4
 2026-12-21,531065,Oussama El Azzouzi,Bologna,,,,,0.0036,Frosinone,2
 2026-12-21,531957,Cody Drameh,Genoa,,,,,,,0
 2026-12-21,532826,Mason Greenwood,Olympique Marseille,,,,,0.0023,Inter,1
@@ -5298,14 +5298,14 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,540941,Mikkel Damsgaard,Brentford FC,,,,,0.0046,Fiorentina,12
 2026-12-21,542452,Jonathan Fischer,FC Metz,,,,,0.0015,Venezia,2
 2026-12-21,542819,Milutin Osmajic,Genoa,,,15.0,7.0,,,0
-2026-12-21,543666,Stefano Turati,Sassuolo,trauma alla testa,2026-12-22,,,0.0108,Monza,19
+2026-12-21,543666,Stefano Turati,Sassuolo,,,,,0.0108,Monza,19
 2026-12-21,543771,Kristjan Asllani,ha lasciato Torino,,,,,0.008,Napoli,12
 2026-12-21,544149,David Zima,SK Slavia Prague,,,,,0.0024,Torino,1
 2026-12-21,545538,Lameck Banda,ha lasciato Lecce,,,,,0.0052,Frosinone,13
 2026-12-21,546880,Brandon Soppy,Football Club Lausanne-Sport,,,,,0.0021,Frosinone,4
 2026-12-21,546926,Jay Idzes,Sassuolo,,,,,0.0068,Como,10
 2026-12-21,547786,Louis Munteanu,CFR Cluj,,,,,0.0038,Torino,13
-2026-12-21,547985,Fabiano Parisi,Fiorentina,riabilitazione dal crociato,da definire,,0.0,0.0093,Monza,18
+2026-12-21,547985,Fabiano Parisi,Fiorentina,riabilitazione dal crociato,2026-12-31,,0.0,0.0093,Monza,18
 2026-12-21,550106,Matteo Cancellieri,Lazio,,,14.0,2.0,0.0109,Monza,19
 2026-12-21,550108,Nicola Zalewski,Atalanta,,,,,0.0077,Milan,16
 2026-12-21,550116,Ilario Monterisi,Frosinone,,,,,,,0
@@ -5321,7 +5321,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,555820,Martín Payero,US Cremonese,,,,,0.0051,Genoa,3
 2026-12-21,556385,Destiny Udogie,Tottenham Hotspur,,,,,0.0116,Juventus,17
 2026-12-21,557149,Kang-in Lee,Paris Saint-Germain,,,,,0.0019,Roma,2
-2026-12-21,557407,Devyne Rensch,Roma,in recupero,2026-12-22,,,0.0074,Genoa,18
+2026-12-21,557407,Devyne Rensch,Roma,,,,,0.0074,Genoa,18
 2026-12-21,557613,Quentin Merlin,Stade Rennais FC,,,,,0.0018,Genoa,4
 2026-12-21,559333,Kian Fitz-Jim,Torino,,,,,,,0
 2026-12-21,561613,Joan García,FC Barcelona,,,,,0.001,Como,1
@@ -5334,7 +5334,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,566626,Elias Havel,Genoa,,,,0.0,,,0
 2026-12-21,566799,James Trafford,Manchester City,,,,,0.0013,Como,3
 2026-12-21,567129,Josh Doig,Sassuolo,,,,,0.0086,Monza,19
-2026-12-21,567454,Lorenzo Lucchesi,Monza,infiammazione al ginocchio,2026-12-22,,,,,0
+2026-12-21,567454,Lorenzo Lucchesi,Monza,,,,,,,0
 2026-12-21,567465,Sebastiano Desplanches,Frosinone,,,,,,,0
 2026-12-21,568005,Jeremy Sarmiento,US Cremonese,,,,,0.0061,Genoa,18
 2026-12-21,568333,Adam Obert,Cagliari,,,,,0.0084,Napoli,19
@@ -5367,7 +5367,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,583404,Marcus Pedersen,ha lasciato Torino,,,,,0.0055,Cagliari,12
 2026-12-21,585323,Filip Jørgensen,Chelsea FC,,,,,0.0016,Milan,5
 2026-12-21,585949,Pierre Kalulu,Juventus,,,,,0.0074,Fiorentina,7
-2026-12-21,585982,Carlos Augusto,Inter,muscolare (soleo),2026-12-22,,,0.005,Atalanta,3
+2026-12-21,585982,Carlos Augusto,Inter,muscolare (soleo),2027-01-04,,,0.005,Atalanta,3
 2026-12-21,586756,Festy Ebosele,Basaksehir FK,,,,,0.0026,Lecce,2
 2026-12-21,586853,Vitinha,Genoa,,,,0.0,0.0069,Venezia,15
 2026-12-21,586984,Daniel Oyegoke,Hellas Verona,,,,,0.0035,Frosinone,2
@@ -5405,7 +5405,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,616228,Filippo Neri,Venezia,,,,,,,0
 2026-12-21,616628,Giorgio Cittadini,Frosinone,,,,,,,0
 2026-12-21,616631,Matteo Ruggeri,Atlético de Madrid,,,,,0.0097,Atalanta,16
-2026-12-21,618341,Mario Gila,Milan,,,,,0.0071,Juventus,2
+2026-12-21,618341,Mario Gila,Milan,operato al ginocchio (tendine rotuleo),2027-05-31,,,0.0071,Juventus,2
 2026-12-21,620295,Mio Backhaus,SV Werder Bremen,,,,,0.0011,Juventus,2
 2026-12-21,620313,Lucas Gourna-Douath,Le Havre AC,,,,,0.0074,Parma,18
 2026-12-21,620322,Malo Gusto,Chelsea FC,,,,,0.0019,Milan,4
@@ -5425,7 +5425,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,628558,Riccardo Ciervo,Cagliari,,,,0.0,,,0
 2026-12-21,631007,Filippo Terracciano,Milan,,,,,0.0146,Genoa,16
 2026-12-21,631927,Saud Abdulhamid,RC Lens,,,,,0.0046,Fiorentina,19
-2026-12-21,632831,Nicolò Bertola,Udinese,muscolare (semimembranoso),2026-12-22,,,0.0128,Torino,18
+2026-12-21,632831,Nicolò Bertola,Udinese,,,,,0.0128,Torino,18
 2026-12-21,633306,Iván Azón,ha lasciato Como,,,,,0.0068,Cagliari,8
 2026-12-21,633530,Jordan Zemura,ha lasciato Udinese,,,,,0.0049,Torino,14
 2026-12-21,633668,Giovanni Fabbian,Parma,,,13.0,3.0,0.0116,Milan,19
@@ -5490,8 +5490,8 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,671915,Enzo Barrenechea,SL Benfica,,,,,0.0031,Roma,7
 2026-12-21,672381,Jonathan Rowe,Atalanta,,,,0.0,0.0078,Milan,10
 2026-12-21,673514,Abdoulaye Ndiaye,Parma,,,,,0.0061,Venezia,3
-2026-12-21,674806,Santiago Pierotti,Lecce,frattura al malleolo,2027-01-20,,0.0,0.0055,Frosinone,15
-2026-12-21,678035,Jay Enem,Bologna,tendine d'Achille,da valutare,6.0,1.0,,,0
+2026-12-21,674806,Santiago Pierotti,Lecce,"frattura al malleolo, operato",2027-01-20,,0.0,0.0055,Frosinone,15
+2026-12-21,678035,Jay Enem,Bologna,tendine d'Achille,2027-01-31,6.0,1.0,,,0
 2026-12-21,678546,Mexx Meerdink,AZ Alkmaar,,,,,0.002,Bologna,1
 2026-12-21,679423,Tarik Muharemović,ha lasciato Sassuolo,,,,,0.0093,Como,9
 2026-12-21,680218,Matthieu Epolo,Standard Liège,,,,,0.002,Genoa,1
@@ -5522,11 +5522,11 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,709957,Álex Valle,Como,,,,,0.0089,Sassuolo,19
 2026-12-21,710886,Leo Sauer,Feyenoord Rotterdam,,,,,0.0023,Torino,2
 2026-12-21,710968,Uros Kabic,OFK Beograd,,,,,0.0017,Frosinone,1
-2026-12-21,711976,Andy Diouf,Inter,muscolare,2026-12-22,,,0.0065,Atalanta,16
+2026-12-21,711976,Andy Diouf,Inter,,,,,0.0065,Atalanta,16
 2026-12-21,712107,Luiz Júnior,Villarreal CF,,,,,0.001,Lazio,3
 2026-12-21,713644,Bryan Zaragoza,ha lasciato Roma,,,,,0.003,Lazio,14
 2026-12-21,717329,Nicolò Tresoldi,Club Brugge KV,,,,,0.0014,Inter,1
-2026-12-21,718201,Kevin Carlos,Cagliari,,,,0.0,,,0
+2026-12-21,718201,Kevin Carlos,Cagliari,fastidio al flessore,2027-01-04,,0.0,,,0
 2026-12-21,719673,Ben Gannon-Doak,Liverpool FC,,,,,0.002,Napoli,1
 2026-12-21,723485,Léandre Kuavita,Standard Liège,,,,,0.0018,Frosinone,1
 2026-12-21,724069,Kevin Martins,Monza,,,,,,,0
@@ -5562,8 +5562,8 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,746695,Kamaldeen Sulemana,Atalanta,,,,0.0,0.007,Milan,16
 2026-12-21,746711,Alessandro Calligaris,ha lasciato Inter,,,,,0.0034,Frosinone,3
 2026-12-21,746712,Pietro Comuzzo,Torino,,,,,0.0221,Juventus,18
-2026-12-21,746891,Cristian Volpato,Sassuolo,problema fisico,2026-12-22,11.0,1.0,0.0071,Napoli,19
-2026-12-21,747720,Jayden Addai,Como,muscolare,2026-12-22,,0.0,0.0073,Bologna,17
+2026-12-21,746891,Cristian Volpato,Sassuolo,,,11.0,1.0,0.0071,Napoli,19
+2026-12-21,747720,Jayden Addai,Como,muscolare (flessore),da definire,,0.0,0.0073,Bologna,17
 2026-12-21,748319,Carlos Alcaraz,Everton FC,,,,,0.0056,Napoli,18
 2026-12-21,748382,Amin Sarr,Hellas Verona,,,,,0.0048,Monza,9
 2026-12-21,748679,Olaf Gorter,Lecce,,,,,,,0
@@ -5575,7 +5575,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,769063,Luka Romero,CD Cruz Azul,,,,,0.0029,Lecce,11
 2026-12-21,770436,Simon Ebonog,Le Havre AC,,,,,0.0021,Parma,1
 2026-12-21,780136,Aleksandar Stanković,Inter,,,,,0.0058,Milan,4
-2026-12-21,780548,Omri Gandelman,Lecce,problema alla schiena,2026-12-22,,0.0,0.0021,Frosinone,7
+2026-12-21,780548,Omri Gandelman,Lecce,problema alla schiena,2027-01-04,,0.0,0.0021,Frosinone,7
 2026-12-21,780630,Willy Kambwala,Como,,,,,,,0
 2026-12-21,787618,Valentín Carboni,Racing Club Asociación Civil de Avellaneda,,,,,0.0093,Venezia,20
 2026-12-21,787907,Benjamin Tahirović,Bröndby IF,,,,,0.0036,Genoa,14
@@ -5616,7 +5616,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,842338,Enzo Tchato,Frosinone,,,,,,,0
 2026-12-21,843286,Felipe Loyola,Pisa Sporting Club,,,,,0.0047,Monza,3
 2026-12-21,845566,Mihajlo Ilić,RSC Anderlecht,,,,,0.0028,Frosinone,5
-2026-12-21,845654,Kenan Yıldız,Juventus,,,,0.0,0.0063,Roma,8
+2026-12-21,845654,Kenan Yıldız,Juventus,influenza con febbre,2027-01-04,,0.0,0.0063,Roma,8
 2026-12-21,846254,Petar Ratkov,ha lasciato Lazio,,,,,0.0057,Juventus,16
 2026-12-21,848509,Jackson Tchatchoua,Wolverhampton Wanderers,,,,,0.0043,Como,19
 2026-12-21,849520,Santiago Castro,Roma,,,16.0,4.0,0.0101,Milan,10
@@ -5631,7 +5631,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,861981,Alan Matturro,Levante UD,,,,,0.0045,Genoa,13
 2026-12-21,862606,Nesta Elphege,Parma,,,13.0,3.0,0.0054,Venezia,7
 2026-12-21,864112,Başar Önal,NEC Nijmegen,,,,,0.0018,Bologna,1
-2026-12-21,864306,Rafik Belghali,Torino,spalla,2027-02-15,,,0.0072,Lazio,19
+2026-12-21,864306,Rafik Belghali,Torino,operato alla spalla,2027-02-15,,,0.0072,Lazio,19
 2026-12-21,866246,Lucas Bergvall,Tottenham Hotspur,,,,,0.0021,Juventus,3
 2026-12-21,866250,Seydou Fini,Frosinone,,,,0.0,0.0102,Venezia,6
 2026-12-21,866255,Valerio Farcomeni,Lazio,,,,,,,0
@@ -5669,7 +5669,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,904802,Jorrel Hato,Chelsea FC,,,,,0.0022,Inter,4
 2026-12-21,906160,Saba Goglichidze,Monza,,,,,0.0062,Torino,3
 2026-12-21,911224,Alessandro Romano,Cagliari,,,,,,,0
-2026-12-21,911328,Mohamed Kaba,Lecce,muscolare (bicipite femorale),2027-01-10,,,0.0037,Frosinone,1
+2026-12-21,911328,Mohamed Kaba,Lecce,,,,,0.0037,Frosinone,1
 2026-12-21,912902,Guillaume Restes,FC Toulouse,,,,,0.0018,Bologna,15
 2026-12-21,913660,Redouane Halhal,Venezia,,,,,,,0
 2026-12-21,914934,Henrik Meister,Pisa Sporting Club,,,,,0.008,Monza,14
@@ -5690,7 +5690,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,928592,Marvin Young,Sparta Rotterdam,,,,,0.0027,Sassuolo,1
 2026-12-21,929494,Chukwubuikem Ikwuemesi,Oud-Heverlee Leuven,,,,,0.0026,Lecce,2
 2026-12-21,929746,Leonardo Di Tommaso,Lazio,,,,,,,0
-2026-12-21,929899,Rahim Alhassane,Bologna,,,,,,,0
+2026-12-21,929899,Rahim Alhassane,Bologna,influenza,2027-01-04,,,,,0
 2026-12-21,929994,Kerim Alajbegovic,Juventus,,,16.0,3.0,,,0
 2026-12-21,930571,Oscar Gloukh,Fußballclub Red Bull Salzburg,,,,,0.0019,Juventus,2
 2026-12-21,930768,Matteo Spinaccè,ha lasciato Inter,,,,,0.01,Monza,9
@@ -5698,10 +5698,10 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,930781,Pio Esposito,Inter,,,16.0,11.0,0.013,Roma,15
 2026-12-21,931841,Amar Fatah,Lecce,,,15.0,1.0,,,0
 2026-12-21,931900,Gustavo Varela,Monza,,,15.0,14.0,,,0
-2026-12-21,932187,Sascha Britschgi,Parma,muscolare (flessore),2026-12-22,,,0.0092,Genoa,19
+2026-12-21,932187,Sascha Britschgi,Parma,muscolare (flessore),2027-01-04,,,0.0092,Genoa,19
 2026-12-21,934159,Tommaso Martinelli,ha lasciato Fiorentina,,,,,0.0153,Lecce,19
 2026-12-21,934514,Riccardo Braschi,ha lasciato Fiorentina,,,,,0.0167,Lecce,15
-2026-12-21,934527,Alieu Njie,Fiorentina,contusione al coccige,2026-12-22,16.0,5.0,0.0072,Frosinone,10
+2026-12-21,934527,Alieu Njie,Fiorentina,,,16.0,5.0,0.0072,Frosinone,10
 2026-12-21,934878,Jeff Ekhator,Juventus,,,,0.0,0.02,Atalanta,19
 2026-12-21,935760,Rafiu Durosinmi,Pisa Sporting Club,,,,,0.0056,Monza,13
 2026-12-21,936536,João Costa,Al-Ettifaq Football Club,,,,,0.003,Frosinone,10
@@ -5720,7 +5720,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,948278,Jacobo Ramón,Como,,,,,0.0071,Milan,10
 2026-12-21,948294,Nico Paz,Como,,,16.0,10.0,0.004,Inter,8
 2026-12-21,950091,Stefanos Tzimas,Brighton & Hove Albion,,,,,0.0017,Napoli,1
-2026-12-21,950393,Viery,Fiorentina,muscolare (bicipite femorale),2026-12-22,,,,,0
+2026-12-21,950393,Viery,Fiorentina,,,,,,,0
 2026-12-21,950593,Damián Pizarro,Le Havre AC,,,,,0.0048,Frosinone,11
 2026-12-21,952282,Afonso Moreira,Olympique Lyon,,,,,0.0019,Como,1
 2026-12-21,955281,Nhoa Sangui,Paris FC,,,,,0.0021,Bologna,4
@@ -5733,7 +5733,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,961022,Benja Domínguez,Sassuolo,,,16.0,1.0,0.0071,Milan,18
 2026-12-21,962125,Buba Sangaré,ha lasciato Roma,,,,,0.006,Lecce,13
 2026-12-21,964087,Alphadjo Cissè,Milan,,,16.0,6.0,,,0
-2026-12-21,964580,Wesley,Roma,muscolare (adduttore),2027-01-10,,,0.008,Inter,10
+2026-12-21,964580,Wesley,Roma,muscolare (adduttore),2026-12-27,,,0.008,Inter,10
 2026-12-21,967346,Eliezer Mayenda,Sunderland AFC,,,,,0.0018,Roma,1
 2026-12-21,969192,Ebenezer Akinsanmiro,Monza,,,,,0.008,Bologna,14
 2026-12-21,972475,Matteo Lavelli,ha lasciato Inter,,,,,0.0048,Frosinone,2
@@ -5771,7 +5771,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,1004619,Dehmaine Tabibou,FC Nantes,,,,,0.002,Lecce,1
 2026-12-21,1004723,Fellipe Jack,ha lasciato Como,,,,,0.0151,Frosinone,10
 2026-12-21,1004834,George Ilenikhena,Al-Ittihad Football Club,,,,,0.0025,Torino,2
-2026-12-21,1005165,Giovane,Napoli,,,,0.0,0.009,Fiorentina,17
+2026-12-21,1005165,Giovane,Napoli,muscolare (bicipite femorale),da definire,,0.0,0.009,Fiorentina,17
 2026-12-21,1008570,Mattia Mosconi,Inter,,,,0.0,,,0
 2026-12-21,1009030,Lorran,Clube de Regatas do Flamengo,,,,,0.0089,Monza,19
 2026-12-21,1009616,Dominik Drobnic,Parma,,,,,,,0
@@ -5783,7 +5783,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,1015822,Eman Košpo,ha lasciato Fiorentina,,,,,0.0097,Lecce,5
 2026-12-21,1016015,Ngal'ayel Mukau,LOSC Lille,,,,,0.0024,Juventus,4
 2026-12-21,1017950,Vernon Addo,Lecce,,,,,,,0
-2026-12-21,1018026,Ukko Happonen,Bologna,distorsione a un dito della mano,2026-12-20,,,,,0
+2026-12-21,1018026,Ukko Happonen,Bologna,,,,,,,0
 2026-12-21,1018259,Gift Orban,Hellas Verona,,,,,0.008,Lazio,17
 2026-12-21,1018395,Adrian Przyborek,Lazio,,,,0.0,0.0094,Monza,19
 2026-12-21,1019116,Giorgio Vezzosi,Sassuolo,,,,,,,0
@@ -5843,7 +5843,7 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,1111589,El Hadji Malick Diouf,West Ham United,,,,,0.0019,Milan,3
 2026-12-21,1111663,Kingstone Mutandwa,SV Ried,,,,,0.0041,Cagliari,10
 2026-12-21,1111777,Sadibou Sané,FC Metz,,,,,0.0028,Udinese,1
-2026-12-21,1112449,Tiago Gabriel,Lecce,muscolare,2026-12-22,,,0.0123,Fiorentina,14
+2026-12-21,1112449,Tiago Gabriel,Lecce,,,,,0.0123,Fiorentina,14
 2026-12-21,1118086,Sebastian Esposito,Lecce,,,,,,,0
 2026-12-21,1118347,Juan Arizala,Udinese,,,,,0.0069,Torino,15
 2026-12-21,1119453,Herba Guirassy,FC Nantes,,,,,0.0018,Lecce,1
@@ -5874,13 +5874,13 @@ settimana,tm_id,giocatore,club,indisponibile,rientro,partite,gol_assist,probabil
 2026-12-21,1178695,Kenny Quetant,Le Havre AC,,,,,0.0018,Parma,1
 2026-12-21,1185888,Ibrahim Mbaye,Paris Saint-Germain,,,,,0.0037,Roma,6
 2026-12-21,1185980,Matteo Pittarella,Milan,,,,,,,0
-2026-12-21,1186245,Víctor Valdepeñas,Fiorentina,muscolare,da definire,,,,,0
+2026-12-21,1186245,Víctor Valdepeñas,Fiorentina,muscolare (bicipite femorale),da definire,,,,,0
 2026-12-21,1187629,Max Dowman,Arsenal FC,,,,,0.0027,Roma,7
 2026-12-21,1187942,Khalis Merah,Olympique Lyon,,,,,0.0021,Como,5
-2026-12-21,1188619,Alessio Cacciamani,Torino,muscolare (bicipite femorale),2026-12-22,,0.0,,,0
+2026-12-21,1188619,Alessio Cacciamani,Torino,,,,0.0,,,0
 2026-12-21,1188667,Elia Spicuglia,Genoa,,,,0.0,,,0
 2026-12-21,1189172,Ruud Nijstad,FC Twente Enschede,,,,,0.0029,Parma,1
-2026-12-21,1190411,Jesús Rodríguez,Como,muscolare (secondo grado),2026-12-31,,0.0,0.0072,Milan,15
+2026-12-21,1190411,Jesús Rodríguez,Como,muscolare (quadricipite),2027-01-04,,0.0,0.0072,Milan,15
 2026-12-21,1191444,Dayann Methalie,FC Toulouse,,,,,0.0018,Bologna,9
 2026-12-21,1191520,Nils Zätterström,ha lasciato Genoa,,,,,0.0109,Venezia,6
 2026-12-21,1200423,Rémi Himbert,Olympique Lyon,,,,,0.002,Sassuolo,2

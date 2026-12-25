@@ -1458,52 +1458,52 @@ Como,ALI,Esterno d'attacco,Lameck Banda,545538,25.9,ha lasciato Lecce,Serie A,3.
 Como,ALI,Esterno d'attacco,Brahim Díaz,314678,27.4,Real Madrid,Liga,35.0,0.37,1,8,2027-06-30,titolare,0.0019,41,True,True,0,0.307,bassa,0.06
 Como,ALI,Esterno d'attacco,Afonso Moreira,952282,21.8,Olympique Lyon,Ligue 1,20.0,0.56,4,8,2031-06-30,rotazione,0.0019,42,False,True,1,0.357,media,0.0
 Como,ALI,Esterno d'attacco,Ibrahim Mbaye,1185888,18.9,Paris Saint-Germain,Ligue 1,30.0,0.33,3,2,2028-06-30,titolare,0.0017,43,False,True,0,0.21,bassa,0.0
-Como,ATT,Centravanti,Francesco Camarda,1058368,18.8,Milan,Serie A,15.0,0.2,1,0,2028-06-30,riserva,0.0199,1,True,False,6,0.366,media,0.0
+Como,ATT,Centravanti,Francesco Camarda,1058368,18.8,Milan,Serie A,15.0,0.2,1,0,2028-06-30,rotazione,0.0199,1,True,False,6,0.223,bassa,0.0
 Como,ATT,Centravanti,Jeff Ekhator,934878,20.1,Juventus,Serie A,18.0,0.28,3,0,2031-06-30,rotazione,0.0115,2,True,False,1,0.256,bassa,0.0
-Como,ATT,Centravanti,Andrea Pinamonti,315865,27.6,Lazio,Serie A,15.0,0.75,9,4,2027-06-30,riserva,0.0101,3,True,False,7,0.544,alta,0.0
+Como,ATT,Centravanti,Andrea Pinamonti,315865,27.6,Lazio,Serie A,15.0,0.75,9,4,2027-06-30,rotazione,0.0101,3,True,False,7,0.372,media,0.0
 Como,ATT,Centravanti,Semih Kılıçsoy,875334,21.4,Beşiktaş Jimnastik Kulübü,Serie A,11.0,0.29,4,0,2028-06-30,riserva,0.0097,4,True,False,10,0.375,media,0.0
 Como,ATT,Centravanti,Santiago Castro,849520,22.3,Roma,Serie A,32.0,0.69,7,3,2030-06-30,titolare,0.009,5,True,False,5,0.247,bassa,0.0
 Como,ATT,Centravanti,Paul Mendy,1371793,20.0,Cagliari,Serie A,7.0,0.1,2,0,2031-06-30,riserva,0.0078,6,True,False,10,0.304,bassa,0.0
-Como,ATT,Centravanti,Roberto Piccoli,432092,25.9,Bologna,Serie A,14.0,0.49,4,1,2030-06-30,riserva,0.0074,7,True,False,2,0.491,media,0.0
+Como,ATT,Centravanti,Roberto Piccoli,432092,25.9,Bologna,Serie A,14.0,0.49,4,1,2030-06-30,rotazione,0.0074,7,True,False,2,0.324,bassa,0.0
 Como,ATT,Centravanti,Pio Esposito,930781,21.5,Inter,Serie A,45.0,0.46,7,4,2030-06-30,titolare,0.0066,8,True,False,0,0.233,bassa,0.15
 Como,ATT,Centravanti,Lorenzo Colombo,487843,24.8,Genoa,Serie A,10.0,0.69,7,2,2029-06-30,riserva,0.0066,9,True,False,1,0.465,media,0.0
 Como,ATT,Centravanti,Robinio Vaz,1131161,19.9,Olympique Marseille,Ligue 1,18.0,0.09,4,2,2030-06-30,rotazione,0.0062,10,True,True,0,0.244,bassa,0.0
-Como,ATT,Centravanti,Mateo Pellegrino,856530,25.2,Fiorentina,Serie A,15.0,0.88,9,1,2030-06-30,riserva,0.0055,11,True,False,2,0.542,alta,0.0
+Como,ATT,Centravanti,Mateo Pellegrino,856530,25.2,Fiorentina,Serie A,15.0,0.88,9,1,2030-06-30,rotazione,0.0055,11,True,False,2,0.37,media,0.0
 Como,ATT,Centravanti,Evan Ferguson,648046,22.2,ha lasciato Roma,Serie A,20.0,0.23,3,2,2029-06-30,rotazione,0.0054,12,True,False,1,0.273,bassa,0.0
 Como,ATT,Centravanti,Santiago Gimenez,552955,25.7,ha lasciato Milan,Serie A,18.0,0.26,0,2,2029-06-30,rotazione,0.0044,13,True,False,2,0.321,bassa,0.0
 Como,ATT,Centravanti,Lorenzo Lucca,572265,26.3,Napoli,Serie A,20.0,0.08,1,0,2030-06-30,rotazione,0.0042,14,True,False,0,0.324,bassa,0.0
 Como,ATT,Centravanti,Rafiu Durosinmi,935760,24.0,Pisa Sporting Club,Serie A,7.0,0.07,1,1,2030-06-30,riserva,0.0041,15,True,False,6,0.352,media,0.0
-Como,ATT,Centravanti,Gianluca Scamacca,315867,28.0,Atalanta,Serie A,25.0,0.39,10,1,2028-06-30,rotazione,0.0041,16,True,False,0,0.369,media,0.0
+Como,ATT,Centravanti,Gianluca Scamacca,315867,28.0,Atalanta,Serie A,25.0,0.39,10,1,2028-06-30,titolare,0.0041,16,True,False,0,0.236,bassa,0.0
 Como,ATT,Centravanti,Thijs Dallinga,538964,26.4,ha lasciato Bologna,Serie A,9.0,0.24,2,3,2028-06-30,riserva,0.004,17,True,False,5,0.402,media,0.0
 Como,ATT,Centravanti,Daniel Maldini,539134,25.2,Cagliari,Serie A,9.0,0.14,2,1,2029-06-30,riserva,0.0037,18,True,False,0,0.375,media,0.0
-Como,ATT,Centravanti,Jonathan David,533738,27.0,ha lasciato Juventus,Serie A,30.0,0.52,6,4,2030-06-30,rotazione,0.0036,19,True,False,1,0.405,media,0.0
+Como,ATT,Centravanti,Jonathan David,533738,27.0,ha lasciato Juventus,Serie A,30.0,0.52,6,4,2030-06-30,titolare,0.0036,19,True,False,1,0.265,bassa,0.0
 Como,ATT,Centravanti,Ange-Yoan Bonny,827734,23.2,Inter,Serie A,35.0,0.33,5,6,2030-06-30,titolare,0.0036,20,True,False,0,0.211,bassa,0.04
 Como,ATT,Centravanti,Giovane,1005165,23.1,Napoli,Serie A,12.0,0.27,3,4,2030-06-30,riserva,0.0034,21,True,False,0,0.389,media,0.0
 Como,ATT,Centravanti,Idrissa Gueye,1178488,20.3,Udinese,Serie A,8.0,0.08,1,0,2030-06-30,riserva,0.0034,22,True,False,0,0.318,bassa,0.0
-Como,ATT,Centravanti,Christopher Nkunku,344381,29.1,ha lasciato Milan,Serie A,25.0,0.4,7,3,2030-06-30,rotazione,0.0034,23,True,False,2,0.384,media,0.0
+Como,ATT,Centravanti,Christopher Nkunku,344381,29.1,ha lasciato Milan,Serie A,25.0,0.4,7,3,2030-06-30,titolare,0.0034,23,True,False,2,0.248,bassa,0.0
 Como,ATT,Centravanti,Cyril Ngonge,358032,26.6,Monza,Serie A,7.0,0.21,1,1,2028-06-30,riserva,0.0032,24,True,False,5,0.388,media,0.0
 Como,ATT,Centravanti,Joshua Zirkzee,435648,25.6,Manchester United,Premier League,20.0,0.18,2,1,2029-06-30,rotazione,0.0031,25,True,True,0,0.31,bassa,0.0
 Como,ATT,Centravanti,Rafael Leão,357164,27.6,ha lasciato Milan,Serie A,50.0,0.54,9,3,2028-06-30,titolare,0.0031,26,True,False,2,0.315,bassa,0.21
-Como,ATT,Centravanti,Loïs Openda,368887,26.9,ha lasciato Juventus,Serie A,25.0,0.11,1,0,2030-06-30,rotazione,0.0031,27,True,False,1,0.356,media,0.0
+Como,ATT,Centravanti,Loïs Openda,368887,26.9,ha lasciato Juventus,Serie A,25.0,0.11,1,0,2030-06-30,titolare,0.0031,27,True,False,1,0.226,bassa,0.0
 Como,ATT,Centravanti,Dušan Vlahović,357498,26.9,ha lasciato Juventus,Serie A,35.0,0.28,7,1,,titolare,0.0031,28,True,False,1,0.243,bassa,0.04
 Como,ATT,Centravanti,Samuele Mulattieri,457422,26.2,ha lasciato Sassuolo,Serie A,4.0,0.0,0,0,2028-06-30,riserva,0.0031,29,True,False,7,0.314,bassa,0.0
 Como,ATT,Centravanti,Rasmus Højlund,610442,23.9,Napoli,Serie A,60.0,0.81,12,6,2030-06-30,titolare,0.0028,30,True,False,0,0.326,bassa,0.32
 Como,ATT,Centravanti,Randal Kolo Muani,487969,28.1,Juventus,Premier League,20.0,0.49,1,1,2028-06-30,rotazione,0.0028,31,True,False,0,0.389,media,0.0
-Como,ATT,Centravanti,Nikola Krstović,434433,26.7,Atalanta,Serie A,30.0,0.52,10,5,2030-06-30,rotazione,0.0028,32,True,False,0,0.39,media,0.0
+Como,ATT,Centravanti,Nikola Krstović,434433,26.7,Atalanta,Serie A,30.0,0.52,10,5,2030-06-30,titolare,0.0028,32,True,False,0,0.253,bassa,0.0
 Como,ATT,Centravanti,Henrik Meister,914934,23.1,Pisa Sporting Club,Serie A,3.8,0.44,2,0,2028-06-30,riserva,0.0028,33,True,False,6,0.323,bassa,0.0
 Como,ATT,Centravanti,Vitinha,586853,26.8,Genoa,Serie A,8.0,0.66,5,2,2028-06-30,riserva,0.0028,34,True,False,1,0.463,media,0.0
 Como,ATT,Centravanti,Gennaro Borrelli,459988,26.8,ha lasciato Cagliari,Serie A,3.0,0.37,5,1,2029-06-30,riserva,0.0026,35,True,False,10,0.32,bassa,0.0
-Como,ATT,Centravanti,Mateo Retegui,554903,27.7,Al-Qadsiah Saudi Football Club,SA1,30.0,0.0,0,0,2028-06-30,rotazione,0.0026,36,True,True,0,0.37,media,0.0
+Como,ATT,Centravanti,Mateo Retegui,554903,27.7,Al-Qadsiah Saudi Football Club,SA1,30.0,0.0,0,0,2028-06-30,titolare,0.0026,36,True,True,0,0.237,bassa,0.0
 Como,ATT,Centravanti,Beto,595809,28.9,Fiorentina,Premier League,18.0,0.46,9,1,2027-06-30,rotazione,0.0026,37,True,False,0,0.36,media,0.0
 Como,ATT,Centravanti,Petar Ratkov,846254,23.4,ha lasciato Lazio,Serie A,9.0,0.04,0,0,2030-06-30,riserva,0.0025,38,True,False,0,0.366,media,0.0
 Como,ATT,Centravanti,Donyell Malen,326029,28.0,Roma,Serie A,45.0,0.31,14,2,2030-06-30,titolare,0.0025,39,True,False,1,0.253,bassa,0.15
-Como,ATT,Centravanti,Taty Castellanos,522784,28.2,West Ham United,Premier League,28.0,0.31,6,0,2030-06-30,rotazione,0.0025,40,True,True,0,0.382,media,0.0
+Como,ATT,Centravanti,Taty Castellanos,522784,28.2,West Ham United,Premier League,28.0,0.31,6,0,2030-06-30,titolare,0.0025,40,True,True,0,0.247,bassa,0.0
 Como,ATT,Centravanti,Kader Meïté,1141560,19.2,Stade Rennais FC,Ligue 1,18.0,0.09,3,2,2029-06-30,rotazione,0.0024,44,False,True,2,0.236,bassa,0.0
-Como,ATT,Centravanti,Kaio Jorge,620477,24.9,Cruzeiro Esporte Clube,BRA1,25.0,0.0,0,0,2030-12-31,rotazione,0.0021,46,True,True,0,0.323,bassa,0.0
+Como,ATT,Centravanti,Kaio Jorge,620477,24.9,Cruzeiro Esporte Clube,BRA1,25.0,0.0,0,0,2030-12-31,titolare,0.0021,46,True,True,0,0.202,bassa,0.0
 Como,ATT,Centravanti,Martín Satriano,640109,25.9,Getafe CF,Liga,10.0,0.36,6,1,2030-06-30,riserva,0.0019,48,True,True,0,0.425,media,0.0
 Como,ATT,Centravanti,Kelvin Yeboah,589737,26.7,Minnesota United FC,MLS1,7.0,0.0,0,0,2027-12-31,riserva,0.0019,52,True,True,0,0.376,media,0.0
 Como,ATT,Centravanti,Lucas Beltrán,628366,25.8,Club Atlético River Plate,Liga,8.0,0.4,1,2,2027-06-30,riserva,0.0017,57,True,True,0,0.421,media,0.0
-Como,ATT,Centravanti,Prosper Peter,1103958,19.4,Angers SCO,Ligue 1,15.0,0.41,5,0,2028-06-30,riserva,0.0017,58,False,True,0,0.394,media,0.0
+Como,ATT,Centravanti,Prosper Peter,1103958,19.4,Angers SCO,Ligue 1,15.0,0.41,5,0,2028-06-30,rotazione,0.0017,58,False,True,0,0.244,bassa,0.0
 Como,ATT,Centravanti,Rémi Himbert,1200423,18.8,Olympique Lyon,Ligue 1,10.0,0.04,1,0,2028-06-30,riserva,0.0017,59,False,True,1,0.313,bassa,0.0
 Como,ATT,Centravanti,Brian Madjo,1226357,18.0,FC Metz,Ligue 1,12.0,0.05,0,0,2032-06-30,riserva,0.0016,60,False,True,0,0.319,bassa,0.0
 Como,ATT,Centravanti,Patrik Schick,242086,30.9,Bayer 04 Leverkusen,Bundesliga,18.0,0.65,16,3,2030-06-30,rotazione,0.0016,61,True,True,0,0.392,media,0.0
@@ -4183,26 +4183,26 @@ Milan,POR,Portiere,Antonín Kinský,725912,23.8,Tottenham Hotspur,Premier League
 Milan,POR,Portiere,Bart Verbruggen,565093,24.4,Brighton & Hove Albion,Premier League,40.0,1.0,0,0,2028-06-30,titolare,0.0011,38,False,True,1,0.372,media,0.34
 Milan,POR,Portiere,Robin Roefs,646991,24.0,Sunderland AFC,Premier League,28.0,0.92,0,0,2030-06-30,titolare,0.001,39,False,True,0,0.323,bassa,0.14
 Milan,POR,Portiere,Rome-Jayden Owusu-Oduro,704772,22.5,AZ Alkmaar,Olanda,6.0,0.67,0,1,2030-06-30,riserva,0.001,40,False,True,1,0.428,media,0.0
-Milan,DC,Difensore centrale,Honest Ahanor,1077175,18.9,ha lasciato Atalanta,Serie A,30.0,0.4,0,0,2028-06-30,rotazione,0.0213,1,True,False,7,0.466,media,0.12
+Milan,DC,Difensore centrale,Honest Ahanor,1077175,18.9,ha lasciato Atalanta,Serie A,30.0,0.4,0,0,2028-06-30,titolare,0.0213,1,True,False,7,0.316,bassa,0.12
 Milan,DC,Difensore centrale,Pietro Comuzzo,746712,21.9,Torino,Serie A,18.0,0.5,1,0,2029-06-30,rotazione,0.0165,2,True,False,6,0.47,media,0.0
-Milan,DC,Difensore centrale,Alessandro Marcandalli,818448,24.2,Genoa,Serie A,14.0,0.76,0,2,2029-06-30,riserva,0.0145,3,True,False,7,0.676,alta,0.0
+Milan,DC,Difensore centrale,Alessandro Marcandalli,818448,24.2,Genoa,Serie A,14.0,0.76,0,2,2029-06-30,rotazione,0.0145,3,True,False,7,0.509,alta,0.0
 Milan,DC,Difensore centrale,Daniele Ghilardi,701819,24.0,Roma,Serie A,18.0,0.32,0,0,2030-06-30,rotazione,0.0128,4,True,False,7,0.477,media,0.0
 Milan,DC,Difensore centrale,Giorgio Scalvini,571604,23.1,Atalanta,Serie A,38.0,0.53,3,1,2028-06-30,titolare,0.0123,5,True,False,7,0.407,media,0.26
 Milan,DC,Difensore centrale,Giovanni Leoni,1086619,20.0,Liverpool FC,Premier League,25.0,0.0,0,0,2031-06-30,rotazione,0.0108,6,True,True,1,0.411,media,0.04
-Milan,DC,Difensore centrale,Tiago Gabriel,1112449,22.0,Lecce,Serie A,15.0,0.94,2,0,2027-06-30,riserva,0.0098,7,True,False,4,0.678,alta,0.0
+Milan,DC,Difensore centrale,Tiago Gabriel,1112449,22.0,Lecce,Serie A,15.0,0.94,2,0,2027-06-30,rotazione,0.0098,7,True,False,4,0.512,alta,0.0
 Milan,DC,Difensore centrale,Jan Ziolkowski,1046867,21.6,Monza,Serie A,12.0,0.08,0,0,2030-06-30,riserva,0.0085,8,True,False,7,0.541,alta,0.0
-Milan,DC,Difensore centrale,Martin Vitík,652054,23.9,Bologna,Serie A,13.0,0.39,0,0,2029-06-30,riserva,0.0084,9,True,False,9,0.622,alta,0.0
-Milan,DC,Difensore centrale,Gianluca Mancini,256448,30.7,Roma,Serie A,15.0,0.9,4,2,2027-06-30,riserva,0.0083,10,True,False,7,0.75,alta,0.0
+Milan,DC,Difensore centrale,Martin Vitík,652054,23.9,Bologna,Serie A,13.0,0.39,0,0,2029-06-30,rotazione,0.0084,9,True,False,9,0.45,media,0.0
+Milan,DC,Difensore centrale,Gianluca Mancini,256448,30.7,Roma,Serie A,15.0,0.9,4,2,2027-06-30,rotazione,0.0083,10,True,False,7,0.599,alta,0.0
 Milan,DC,Difensore centrale,Eivind Helland,1129198,21.7,Bologna,Serie A,8.0,0.14,0,0,2030-06-30,riserva,0.0079,11,True,False,9,0.507,alta,0.0
 Milan,DC,Difensore centrale,Diego Coppola,660860,23.0,Paris FC,Ligue 1,18.0,0.21,0,2,2030-06-30,rotazione,0.0077,12,True,True,0,0.436,media,0.0
-Milan,DC,Difensore centrale,Jacobo Ramón,948278,22.0,Como,Serie A,30.0,0.8,2,0,2030-06-30,rotazione,0.0071,13,True,False,2,0.567,alta,0.12
+Milan,DC,Difensore centrale,Jacobo Ramón,948278,22.0,Como,Serie A,30.0,0.8,2,0,2030-06-30,titolare,0.0071,13,True,False,2,0.409,media,0.12
 Milan,DC,Difensore centrale,Luca Marianucci,814446,22.4,Napoli,Serie A,7.0,0.1,0,0,2030-06-30,riserva,0.0069,14,True,False,2,0.497,media,0.0
-Milan,DC,Difensore centrale,Alessandro Buongiorno,386446,27.6,Napoli,Serie A,30.0,0.74,0,1,2029-06-30,rotazione,0.0066,15,True,False,2,0.628,alta,0.12
-Milan,DC,Difensore centrale,Leo Østigård,367284,27.1,Genoa,Serie A,13.0,0.77,5,1,2030-06-30,riserva,0.0065,16,True,False,7,0.695,alta,0.0
+Milan,DC,Difensore centrale,Alessandro Buongiorno,386446,27.6,Napoli,Serie A,30.0,0.74,0,1,2029-06-30,titolare,0.0066,15,True,False,2,0.472,media,0.12
+Milan,DC,Difensore centrale,Leo Østigård,367284,27.1,Genoa,Serie A,13.0,0.77,5,1,2030-06-30,rotazione,0.0065,16,True,False,7,0.531,alta,0.0
 Milan,DC,Difensore centrale,Luca Ranieri,346561,27.7,Fiorentina,Serie A,6.0,0.72,1,0,2028-06-30,riserva,0.0064,17,True,False,6,0.627,alta,0.0
-Milan,DC,Difensore centrale,Federico Gatti,509022,28.5,Juventus,Serie A,14.0,0.32,2,0,2030-06-30,riserva,0.0063,18,True,False,3,0.662,alta,0.0
-Milan,DC,Difensore centrale,Torbjørn Heggem,464469,28.0,Bologna,Serie A,13.0,0.62,0,0,2029-06-30,riserva,0.0062,19,True,False,9,0.694,alta,0.0
-Milan,DC,Difensore centrale,Odilon Kossounou,644771,26.0,Atalanta,Serie A,15.0,0.29,1,0,2029-06-30,riserva,0.0062,20,True,False,7,0.644,alta,0.0
+Milan,DC,Difensore centrale,Federico Gatti,509022,28.5,Juventus,Serie A,14.0,0.32,2,0,2030-06-30,rotazione,0.0063,18,True,False,3,0.494,media,0.0
+Milan,DC,Difensore centrale,Torbjørn Heggem,464469,28.0,Bologna,Serie A,13.0,0.62,0,0,2029-06-30,rotazione,0.0062,19,True,False,9,0.53,alta,0.0
+Milan,DC,Difensore centrale,Odilon Kossounou,644771,26.0,Atalanta,Serie A,15.0,0.29,1,0,2029-06-30,rotazione,0.0062,20,True,False,7,0.474,media,0.0
 Milan,DC,Difensore centrale,Jhon Lucumí,413565,28.5,Juventus,Serie A,22.0,0.67,1,0,2027-06-30,rotazione,0.0061,21,True,False,9,0.596,alta,0.0
 Milan,DC,Difensore centrale,Johan Vásquez,532937,28.2,Genoa,Serie A,12.0,0.94,1,0,2028-06-30,riserva,0.006,22,True,False,7,0.723,alta,0.0
 Milan,DC,Difensore centrale,Oliver Provstgaard,644408,23.6,Lazio,Serie A,16.0,0.45,0,0,2029-06-30,rotazione,0.0059,23,True,False,2,0.477,media,0.0
@@ -4221,7 +4221,7 @@ Milan,DC,Difensore centrale,Lorenzo Pirola,487834,24.9,Olympiakos Syndesmos Fila
 Milan,DC,Difensore centrale,Radu Drăgușin,568559,24.9,Fiorentina,Premier League,16.0,0.15,0,0,2027-06-30,rotazione,0.0043,36,True,False,1,0.452,media,0.0
 Milan,DC,Difensore centrale,Juan Rodríguez,1228231,21.6,Cagliari,Serie A,10.0,0.38,1,0,2030-06-30,riserva,0.0042,37,True,False,0,0.559,alta,0.0
 Milan,DC,Difensore centrale,Tarik Muharemović,679423,23.8,ha lasciato Sassuolo,Serie A,25.0,0.83,2,2,2031-06-30,rotazione,0.0042,38,True,False,0,0.573,alta,0.04
-Milan,DC,Difensore centrale,Nikola Milenković,413507,29.2,Nottingham Forest,Premier League,28.0,0.99,0,0,2029-06-30,rotazione,0.0041,39,True,True,2,0.668,alta,0.09
+Milan,DC,Difensore centrale,Nikola Milenković,413507,29.2,Nottingham Forest,Premier League,28.0,0.99,0,0,2029-06-30,titolare,0.0041,39,True,True,2,0.516,alta,0.09
 Milan,DC,Difensore centrale,Denis Zakaria,334526,30.1,AS Monaco,Ligue 1,25.0,0.66,2,1,2028-06-30,rotazione,0.004,40,True,True,2,0.618,alta,0.04
 Milan,DC,Difensore centrale,Jaka Bijol,371851,27.9,Leeds United,Premier League,20.0,0.55,1,2,2030-06-30,rotazione,0.0038,42,True,True,1,0.558,alta,0.0
 Milan,DC,Difensore centrale,Jan-Carlo Simić,800948,21.7,RSC Anderlecht,Belgio,12.0,0.03,0,0,,riserva,0.0038,43,True,True,1,0.538,alta,0.0
@@ -4229,7 +4229,7 @@ Milan,DC,Difensore centrale,Dean Huijsen,890290,21.7,Real Madrid,Liga,60.0,0.6,2
 Milan,DC,Difensore centrale,Igor Julio,380350,28.9,West Ham United,Premier League,10.0,0.02,0,0,2027-06-30,riserva,0.0028,68,True,True,2,0.601,alta,0.0
 Milan,DC,Difensore centrale,Natan,735568,25.9,Real Betis Balompié,Liga,25.0,0.82,0,0,2030-06-30,rotazione,0.0027,71,True,True,0,0.603,alta,0.04
 Milan,DC,Difensore centrale,Jerdy Schouten,347900,30.0,PSV Eindhoven,Olanda,20.0,0.78,1,2,2030-06-30,rotazione,0.0026,72,True,True,0,0.613,alta,0.0
-Milan,DC,Difensore centrale,Matthijs de Ligt,326031,27.4,Manchester United,Premier League,30.0,0.34,1,0,2029-06-30,rotazione,0.0026,74,True,True,0,0.571,alta,0.12
+Milan,DC,Difensore centrale,Matthijs de Ligt,326031,27.4,Manchester United,Premier League,30.0,0.34,1,0,2029-06-30,titolare,0.0026,74,True,True,0,0.413,media,0.12
 Milan,TD,Terzino o esterno destro,Raoul Bellanova,357992,26.6,Atalanta,Serie A,15.0,0.4,0,1,2029-06-30,titolare,0.0101,1,True,False,7,0.317,bassa,0.0
 Milan,TD,Terzino o esterno destro,Nicolò Savona,708072,23.8,Nottingham Forest,Premier League,15.0,0.3,2,0,2030-06-30,titolare,0.0099,2,True,True,2,0.273,bassa,0.0
 Milan,TD,Terzino o esterno destro,Brooke Norton-Cuffy,728733,23.0,ha lasciato Genoa,Serie A,15.0,0.65,2,1,2029-06-30,titolare,0.0097,3,True,False,7,0.305,bassa,0.0
