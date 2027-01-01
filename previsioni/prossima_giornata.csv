@@ -1,11 +1,11 @@
 match_id,giornata,utc,home,away,p_home,p_draw,p_away,gol_casa,gol_trasferta,previsto_il,tipo,assenti_casa,assenti_trasferta
-558473,17,2027-01-02 11:30:00+00:00,Cagliari,Genoa,0.3318,0.3189,0.3493,1.01,1.05,2026-12-31T13:28+00:00,pubblicata,"Joseph Liteta, Yerry Mina",Lorenzo Colombo
-558474,17,2027-01-02 14:00:00+00:00,Torino,Venezia,0.4499,0.2821,0.2681,1.41,1.03,2026-12-31T13:28+00:00,pubblicata,"Nikola Vlašić, Ardian Ismajli","Simon Sohm, Bartol Franjic"
-558478,17,2027-01-02 14:00:00+00:00,Fiorentina,Lazio,0.3506,0.2657,0.3836,1.37,1.44,2026-12-31T13:28+00:00,pubblicata,"Pedro Gonçalves, Marin Pongracic, Víctor Valdepeñas",
-558471,17,2027-01-02 17:00:00+00:00,Roma,Frosinone,0.7113,0.1623,0.1265,2.76,1.13,2026-12-31T13:28+00:00,pubblicata,Nahuel Molina,
-558475,17,2027-01-02 19:45:00+00:00,Monza,Milan,0.2028,0.2413,0.5559,1.02,1.82,2026-12-31T13:28+00:00,pubblicata,Cyril Ngonge,"Mario Gila, Alexis Saelemaekers, Adrien Rabiot"
-558476,17,2027-01-03 11:30:00+00:00,Inter,Sassuolo,0.8024,0.1257,0.0719,3.06,0.88,2026-12-31T13:28+00:00,pubblicata,Carlos Augusto,"Ismaël Koné, Fedde Leysen"
-558469,17,2027-01-03 14:00:00+00:00,Udinese,Atalanta,0.2706,0.2574,0.472,1.19,1.64,2026-12-31T13:28+00:00,pubblicata,"Keinan Davis, Alessandro Zanoli","Marco Carnesecchi, Isak Hien, Giacomo Raspadori"
-558470,17,2027-01-03 14:00:00+00:00,Como,Lecce,0.7906,0.1433,0.0661,2.63,0.66,2026-12-31T13:28+00:00,pubblicata,Moise Kean,"Ivan Ilić, Medon Berisha, Santiago Pierotti"
-558472,17,2027-01-03 17:00:00+00:00,Parma,Napoli,0.137,0.2196,0.6434,0.79,1.96,2026-12-31T13:28+00:00,pubblicata,Sascha Britschgi,"Alessandro Buongiorno, Sam Beukema, Giovanni Di Lorenzo"
-558477,17,2027-01-03 19:45:00+00:00,Bologna,Juventus,0.264,0.2893,0.4467,0.98,1.36,2026-12-31T13:28+00:00,pubblicata,"Riccardo Orsolini, Artem Dovbyk, Lewis Ferguson, Emil Holm","Kenan Yıldız, Khéphren Thuram"
+558473,17,2027-01-02 11:30:00+00:00,Cagliari,Genoa,0.3318,0.3189,0.3493,1.01,1.05,2027-01-01T13:57+00:00,pubblicata,"Joseph Liteta, Yerry Mina",Lorenzo Colombo
+558474,17,2027-01-02 14:00:00+00:00,Torino,Venezia,0.4526,0.2817,0.2657,1.42,1.03,2027-01-01T13:57+00:00,pubblicata,Ardian Ismajli,"Simon Sohm, Bartol Franjic"
+558478,17,2027-01-02 14:00:00+00:00,Fiorentina,Lazio,0.3649,0.2655,0.3695,1.4,1.41,2027-01-01T13:57+00:00,pubblicata,"Pedro Gonçalves, Víctor Valdepeñas","Nicolò Rovella, Danilho Doekhi"
+558471,17,2027-01-02 17:00:00+00:00,Roma,Frosinone,0.7044,0.1649,0.1307,2.74,1.15,2027-01-01T13:57+00:00,pubblicata,"Wesley, Nahuel Molina",
+558475,17,2027-01-02 19:45:00+00:00,Monza,Milan,0.1967,0.2384,0.5649,1.01,1.85,2027-01-01T13:57+00:00,pubblicata,"Cyril Ngonge, Ebenezer Akinsanmiro","Mario Gila, Alexis Saelemaekers, Adrien Rabiot"
+558476,17,2027-01-03 11:30:00+00:00,Inter,Sassuolo,0.7999,0.127,0.0732,3.04,0.88,2027-01-01T13:57+00:00,pubblicata,"Federico Dimarco, Carlos Augusto","Ismaël Koné, Fedde Leysen"
+558469,17,2027-01-03 14:00:00+00:00,Udinese,Atalanta,0.2729,0.2581,0.4691,1.19,1.63,2027-01-01T13:57+00:00,pubblicata,"Keinan Davis, Alessandro Zanoli","Marco Carnesecchi, Isak Hien"
+558470,17,2027-01-03 14:00:00+00:00,Como,Lecce,0.7907,0.1432,0.0661,2.63,0.66,2027-01-01T13:57+00:00,pubblicata,Moise Kean,"Ivan Ilić, Medon Berisha, Santiago Pierotti"
+558472,17,2027-01-03 17:00:00+00:00,Parma,Napoli,0.1366,0.2193,0.6441,0.79,1.97,2027-01-01T13:57+00:00,pubblicata,Sascha Britschgi,"Alessandro Buongiorno, Sam Beukema"
+558477,17,2027-01-03 19:45:00+00:00,Bologna,Juventus,0.2549,0.2876,0.4574,0.96,1.38,2027-01-01T13:57+00:00,pubblicata,"Riccardo Orsolini, Artem Dovbyk, Lewis Ferguson, Emil Holm",Khéphren Thuram
